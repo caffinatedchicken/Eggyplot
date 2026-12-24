@@ -12,6 +12,8 @@ Det, der er sandt på stationen. Én ting pr. linje, så både mennesker og en k
 - Al Norm er alt for normal. Ingen finder nogensinde ud af hvorfor.
 - Al Norms rumskib er en kuglepen, han har tabt. Han mangler en, der trykker på knappen.
 - Grog knækkede en kuglepen. Al Norm havde en til.
+- Når Pothovedet er væk, kommer der engang imellem en vikar. Han er undercover-agent, og alle andre kan se det.
+- Den forkerte Trog trykkede på Al Norms kuglepen og fløj af sted. Han tror, han er i elevatoren.
 - Igor har ventet på en pakke fra PostNok siden februar.
 - Pothovedet leder efter Bill. Bill er en hundreddollarseddel.
 - Skaberen findes. Han lyder mere skandinavisk, end Grog havde regnet med.
