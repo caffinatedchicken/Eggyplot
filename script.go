@@ -205,3 +205,52 @@ func readMemories(raw string, names []string) []found {
 	}
 	return out
 }
+
+// isStory tells whether most of it is told and not said. It waits until there
+// are enough lines to judge by.
+func isStory(w *Words, raw string, names []string, enough int) bool {
+	good, odd := check(w, clean(w, raw, names), names)
+	return good+len(odd) >= enough && good < len(odd)
+}
+
+func sceneForm(w *Words, names []string, lines int) map[string]any {
+	who := append(append([]string{}, names...), "pause", w.sound)
+	return object([]string{"lines"}, map[string]any{"lines": map[string]any{"type": "array", "maxItems": lines + 4,
+		"items": object([]string{"who", "feeling", "says"}, map[string]any{
+			"who": map[string]any{"type": "string", "enum": who}, "feeling": map[string]any{"type": "string", "enum": w.moods}, "says": text()})}})
+}
+
+var reItem = regexp.MustCompile(`\{[^{}]*\}`)
+
+// readScene turns the form into a script. It goes item by item, so an answer
+// that was cut off in the middle can still be used.
+func readScene(w *Words, raw string, names []string) string {
+	var out, said []string
+	for _, x := range reItem.FindAllString(reThink.ReplaceAllString(raw, ""), -1) {
+		var v struct{ Who, Feeling, Says string }
+		if json.Unmarshal([]byte(x), &v) != nil {
+			continue
+		}
+		says := strings.Trim(short(strings.NewReplacer("[", " ", "]", " ").Replace(v.Says), 300), `"“” `)
+		switch {
+		case v.Who == "pause":
+			if len(out) > 0 && !strings.HasPrefix(out[len(out)-1], "[pause") {
+				out = append(out, "[pause 2]")
+			}
+		case !speech(says) || stale(says, said):
+		case v.Who == w.sound:
+			out = append(out, "["+w.sound+": "+says+"]")
+		default:
+			for _, n := range names {
+				if strings.EqualFold(n, v.Who) {
+					said = append(said, says)
+					out = append(out, clean(w, n+" ("+v.Feeling+"): "+says, names))
+				}
+			}
+		}
+	}
+	if len(said) < 2 {
+		return ""
+	}
+	return strings.Join(out, "\n")
+}

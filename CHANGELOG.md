@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1
+- A small brain sometimes writes a short story instead of a script, with nobody named. The program now notices after a few lines, stops it, and asks again in a form where every line must have a name
+
+*Dansk: skriver hjernen en novelle uden navne, så opdager programmet det selv og beder om et rigtigt manuskript.*
+
 ## 0.5.0
 - **Living scene**: a new button. Each character answers alone, one at a time, and only knows what that character knows. Each has a note: how today is, what they want, and what they hide. The brain suggests the notes and you can change them all
 - Things happen along the way, and characters can do something, or say nothing at all

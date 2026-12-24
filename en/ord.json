@@ -54,6 +54,7 @@
   "aloud": " Say something out loud this time.",
   "last": " This is the last thing said today. Keep it short.",
   "avoid": "Do NOT say or do anything like: ",
-  "silent": "%s says nothing"
+  "silent": "%s says nothing",
+  "asForm": "\n\nWrite the scene as JSON, one thing at a time, and nothing else:\n{\"lines\":[{\"who\":\"name\",\"feeling\":\"feeling\",\"says\":\"line\"}]}\n\"who\" is the one speaking: %s. Or \"pause\", with \"says\" empty. Or \"sound\", with \"says\" being what is heard.\n\"says\" is only words spoken out loud. Never tell what someone does. Do not say the same thing twice."
  }
 }

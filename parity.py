@@ -82,7 +82,7 @@ def plain(status, text):
         if isinstance(x, dict):
             return {k: go(y) for k, y in x.items() if k not in ("at", "folder") and y not in (None, "", False, 0, [])}
         return [go(y) for y in x] if isinstance(x, list) else x
-    if v and all(set(x) <= {"piece", "text", "error"} for x in v) and "name" not in text:  # pieces may be cut differently
+    if v and all(set(x) <= {"piece", "text", "error", "again"} for x in v) and "name" not in text:  # pieces may be cut differently
         v = ["".join(x.get("piece", "") for x in v)] + [x for x in v if "piece" not in x]
     return status, go(v)
 
@@ -231,6 +231,11 @@ def main(exe):
                     post("forbered", lang=lang, who=["Grog", "Brian"])
                 for answer in (json.dumps(plan), "x " + json.dumps(plan) + " y", '{"place":"x","cast":[{"name":"Grog"}]}', '{"cast":"x"}', '{"cast":[{"name":"Grog","today":1}]}', "{}", "400"):
                     post("forbered", lang=lang, who=["Grog", "Brian"], idea="Facebook", memory=True)
+                story = "Grog så på koppen.\nDer var stille.\nHvor er panter?\nHan gik.\nIngen sagde noget.\nSå kom Google.\nSlut."
+                scene = json.dumps({"lines": [{"who": "pause"}, {"who": "Grog", "feeling": "sur", "says": "Google [dum] i dag."}, {"who": "pause", "says": ""}, {"who": "pause"},
+                    {"who": "sound", "says": "a bell"}, {"who": "lyd", "says": "en klokke"}, {"who": "grog", "feeling": "x", "says": "Google dum i dag!"}, {"who": "Ingen", "says": "x"}, {"who": 1}, {"who": "Trog", "says": "\"Nej.\""}]})
+                for answer in ([story, scene], [story, scene[:-60]], [story, "nej"], [story, story], ["Hej", scene], ["GROG (sur): a\nog så\nGROG (sur): b", scene], [story, scene[:120]]):
+                    post("skriv", lang=lang, who=["Grog", "Trog"], idea="FIST", lines=8)
                 for who in ([], ["Grog"], ["Grog", "Trog", "Brian", "Igor", "Evil Grog"]):
                     post("lev", lang=lang, who=who)
                     post("forbered", lang=lang, who=who)

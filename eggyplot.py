@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 HERE = Path(__file__).resolve().parent
 
 
@@ -664,6 +664,48 @@ def self_prompt(w, f, note, figs, place, mem, firms):
     return s + firm_lines(w, firms) + "\n" + k["turn"] % ", ".join(w["moods"])
 
 
+class Lost(Exception):
+    """The brain has begun to tell a story."""
+
+
+def is_story(w, raw, names, enough):
+    """Is most of it told and not said? Waits until there are enough lines to judge by."""
+    good, odd = check(w, clean(w, raw, names), names)
+    return good + len(odd) >= enough and good < len(odd)
+
+
+def scene_form(w, names, lines):
+    return object_form({"lines": {"type": "array", "maxItems": lines + 4, "items": object_form({
+        "who": {"type": "string", "enum": names + ["pause", w["sound"]]}, "feeling": {"type": "string", "enum": w["moods"]}, "says": TEXT})}})
+
+
+def read_scene(w, raw, names):
+    """Item by item, so an answer that was cut off in the middle can still be used."""
+    out, said = [], []
+    for x in re.findall(r"\{[^{}]*\}", THINK.sub("", raw)):
+        try:
+            v = json.loads(x)
+        except ValueError:
+            continue
+        if not all(isinstance(v.get(k) or "", str) for k in ("who", "feeling", "says")):
+            continue
+        who = v.get("who") or ""
+        says = short((v.get("says") or "").replace("[", " ").replace("]", " "), 300).strip('"“” ')
+        if who == "pause":
+            if out and not out[-1].startswith("[pause"):
+                out.append("[pause 2]")
+        elif not speech(says) or stale(says, said):
+            continue
+        elif who == w["sound"]:
+            out.append("[" + w["sound"] + ": " + says + "]")
+        else:
+            for n in names:
+                if same(n, who):
+                    said.append(says)
+                    out.append(clean(w, n + " (" + (v.get("feeling") or "") + "): " + says, names))
+    return "\n".join(out) if len(said) > 1 else ""
+
+
 # ---------------------------------------------------------------- the program
 
 FIELDS = {"id": 0, "who": [], "idea": "", "text": "", "change": "", "title": "", "what": "", "file": "", "model": "", "address": "", "lang": "", "lines": 0, "on": False, "memory": False}
@@ -749,8 +791,27 @@ class App:
         system, user = build_prompt(w, figs, mem, some, examples, idea, lines)
         if q["change"].strip() and q["text"].strip():
             user = w["change"] % (q["text"], q["change"])
-        raw = ask(b, model, system, user, 0.8, lambda s: out("piece", s))
-        out("text", into_world(clean(w, raw, names), firms))
+        sofar = []
+
+        def piece(s):
+            sofar.append(s)
+            out("piece", s)
+            if "\n" in s and is_story(w, "".join(sofar), names, 5):
+                raise Lost
+        text = None
+        try:
+            raw = ask(b, model, system, user, 0.8, piece)
+            if not is_story(w, raw, names, 1):
+                text = clean(w, raw, names)
+        except Lost:
+            pass
+        if text is None:
+            # It is telling a story, and nobody says the lines. Small brains do
+            # that. Asked in a form, they can only answer with who says what.
+            out("again", "1")
+            raw = ask(b, model, system, user + w["live"]["asForm"] % ", ".join(names), 0.8, form=scene_form(w, names, lines))
+            text = read_scene(w, raw, names) or clean(w, raw, names)
+        out("text", into_world(text, firms))
 
     def few(self, lang, who):
         figs, names = self.cast(lang, who)
