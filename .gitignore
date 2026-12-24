@@ -1,0 +1,8 @@
+
+# Eggyplot
+*.exe
+/eggyplot
+eggyplot-data/
+out/
+try/
+__pycache__/
