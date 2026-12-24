@@ -18,7 +18,7 @@ real name = name here | slogan | running quirk
 Uber Eats = Uber Waits | Your courier is approaching the restaurant. | The same courier has been approaching for three weeks. He seems nice.
 ```
 
-The brain gets the companies the idea is about and a few others. Real names are swapped afterwards, so it does not matter if it forgets. Leave the first part empty for a company that exists only here. It is satire: the companies have nothing to do with it.
+The brain gets the companies the idea is about, or two at random if there are none. Real names are swapped afterwards, so it does not matter if it forgets. Leave the first part empty for a company that exists only here. It is satire: the companies have nothing to do with it.
 
 ## Good to know
 - Characters are ordinary text files in `eggyplot-data/en/figurer` and `eggyplot-data/da/figurer`. Edit them by hand or use them in other programs.
