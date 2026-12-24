@@ -26,7 +26,10 @@
   "Uden navn": "Untitled",
   "Væk.": "Gone.",
   "Vælg mindst én, der skal tænke skævt.": "Pick at least one to do the crooked thinking.",
-  "Vælg mindst én, der skal være med.": "Pick at least one to be in it."
+  "Vælg mindst én, der skal være med.": "Pick at least one to be in it.",
+  "Der skal være mindst to, ellers er det en dagbog.": "There must be at least two, or it is a diary.",
+  "Højst fire ad gangen. Hver af dem skal nå at tænke.": "Four at most. Each of them needs time to think.",
+  "Hjernen fandt på noget, der ikke kunne læses. Prøv igen.": "The brain came up with something that could not be read. Try again."
  },
  "withName": [
   [

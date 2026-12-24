@@ -86,6 +86,7 @@ var (
 	reFence = regexp.MustCompile("(?m)^\\s*```.*$")
 	reLine  = regexp.MustCompile(`^\s*\**\s*([\p{L}\d][\p{L}\d .'-]{0,40}?)\s*\**\s*(?:[\(\[]\s*([^\)\]]{1,40}?)\s*[\)\]])?\s*\**\s*:\s*\**\s*(.+?)\s*$`)
 	rePause = regexp.MustCompile(`(?i)^\s*[\[\(]\s*pause\s*:?\s*(\d+(?:[.,]\d+)?)?[^\]\)]*[\]\)]\s*$`)
+	reAct   = regexp.MustCompile(`(?i)^\s*[\[\(]\s*(gør|sker|does|happens)\s*:\s*(.+?)\s*[\]\)]\s*$`)
 	reSound = regexp.MustCompile(`(?i)^\s*[\[\(]\s*(?:(?:lyd|sound|sfx)\b\s*:?\s*)?(.+?)\s*[\]\)]\s*$`)
 )
 
@@ -124,6 +125,10 @@ func clean(w *Words, raw string, names []string) string {
 				}
 			}
 			out = append(out, strings.TrimSpace(l))
+			continue
+		}
+		if m := reAct.FindStringSubmatch(l); m != nil {
+			out = append(out, "["+strings.ToLower(m[1])+": "+m[2]+"]")
 			continue
 		}
 		if m := reSound.FindStringSubmatch(l); m != nil {

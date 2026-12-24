@@ -59,6 +59,7 @@ type request struct {
 	Lines  int      `json:"lines"`
 	On     bool     `json:"on"`
 	Memory bool     `json:"memory"`
+	Plan   Plan     `json:"plan"`
 }
 
 func (a *App) cast(lang string, who []string) ([]Figure, []string) {
@@ -155,7 +156,7 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 	if strings.TrimSpace(q.Change) != "" && strings.TrimSpace(q.Text) != "" {
 		user = fmt.Sprintf(l.change, q.Text, q.Change)
 	}
-	raw, e := b.ask(r.Context(), model, system, user, 0.8, func(s string) { say("piece", s) })
+	raw, e := b.ask(r.Context(), model, system, user, 0.8, nil, 1800, func(s string) { say("piece", s) })
 	if e != nil {
 		say("error", e.Error())
 		return
@@ -177,11 +178,13 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			return nil, e
 		}
 		system, user := memoryPrompt(w, q.Text, names)
-		raw, e := b.ask(r.Context(), model, system, user, 0.2, nil)
+		raw, e := b.ask(r.Context(), model, system, user, 0.2, nil, 1800, nil)
 		if e != nil {
 			return nil, e
 		}
 		return map[string]any{"found": readMemories(raw, names)}, nil
+	case "forbered":
+		return a.prepare(r, q, w)
 	case "skaevt":
 		figs, _ := a.cast(w.code, q.Who)
 		if len(figs) == 0 {
@@ -198,7 +201,7 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			return nil, e
 		}
 		system, user := crookedPrompt(w, figs, q.Idea)
-		raw, e := b.ask(r.Context(), model, system, user, 1.0, nil)
+		raw, e := b.ask(r.Context(), model, system, user, 1.0, nil, 1800, nil)
 		if e != nil {
 			return nil, e
 		}
@@ -365,6 +368,10 @@ func (a *App) handler(host string) http.Handler {
 		}
 		if r.PathValue("what") == "skriv" {
 			a.write(w, r, q)
+			return
+		}
+		if r.PathValue("what") == "lev" {
+			a.live(w, r, q)
 			return
 		}
 		v, e := a.act(r, r.PathValue("what"), q)

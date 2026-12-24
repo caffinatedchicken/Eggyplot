@@ -41,12 +41,14 @@ class Brain(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         asked.append((self.path, b))
-        if answer == "400" and ("think" in b or "reasoning_effort" in b):
+        if answer == "400" and ("think" in b or "reasoning_effort" in b or "format" in b or "response_format" in b):
             return self.reply(400, b"no switches")
         if answer == "500":
             return self.reply(500, b"  too hot ")
         out = b""
         text = "GROG (sur): x" if answer == "400" else answer
+        if isinstance(answer, list):  # one after another, for the living scene
+            text = answer[(len(asked) - 1) % len(answer)]
         for i in range(0, len(text), 7):
             s = text[i:i + 7]
             out += (json.dumps({"message": {"content": s}}) + "\n" if dialect == "ollama" else "data: " + json.dumps({"choices": [{"delta": {"content": s}}]}) + "\n\n").encode()
@@ -80,7 +82,7 @@ def plain(status, text):
         if isinstance(x, dict):
             return {k: go(y) for k, y in x.items() if k not in ("at", "folder") and y not in (None, "", False, 0, [])}
         return [go(y) for y in x] if isinstance(x, list) else x
-    if v and all(set(x) <= {"piece", "text", "error"} for x in v):  # pieces may be cut differently
+    if v and all(set(x) <= {"piece", "text", "error"} for x in v) and "name" not in text:  # pieces may be cut differently
         v = ["".join(x.get("piece", "") for x in v)] + [x for x in v if "piece" not in x]
     return status, go(v)
 
@@ -206,6 +208,39 @@ def main(exe):
                 for t in scenes[:2]:
                     post("tjek", lang=lang, who=["Grog"], text=t)
         assert "MIN" not in json.dumps(r) and any("RETTET" in json.dumps(x[1]) for x in r[1])
+
+        plan = {"place": "Studiet", "events": ["[Telefonen ringer.]", " ", "Facebook er nede"], "cast": [
+            {"name": "brian", "today": "rolig", "wants": "få Grog til at ringe", "hides": "Trog ringede i går og spurgte til Grog"}, {"name": "Ingen", "today": "x"}, {"name": "Grog", "hides": "savner Trog"}]}
+        turns = [json.dumps(x, ensure_ascii=False) for x in (
+            {"thought": "Google?", "feeling": "calm", "does": "Brian kigger på uret.", "says": "Klokken er tre, Grog."},
+            {"thought": "x", "feeling": "SUR!", "does": "Grog løfter [bænken]", "says": "GROG (sur): Bænk god i dag.\nFacebook dum."},
+            {"thought": "x", "feeling": "rolig", "does": "jeg kigger på uret", "says": "Trog ringede og spurgte til dig i går."},
+            {"thought": "x", "feeling": "sad", "does": "", "says": "..."},
+            {"thought": "x", "feeling": "", "does": "...", "says": "Klokken er tre, Grog!"},
+            {"thought": "x", "feeling": "glad", "does": "I put the cup down", "says": "\"Nej\""},
+            {"thought": "", "feeling": "glad", "says": "Hvad siger Trog og Evil Grog til det med koppen?"})] + ["nej", '{"says":1}', "<think>x</think>{}"]
+        for dialect in ("ollama", "lm"):
+            for lang in ("da", "en"):
+                for answer in (turns, turns[::-1], turns[2:], "400"):
+                    for who in (["Grog", "Brian"], ["Evil Grog", "Grog", "Trog", "Brian"], ["Brian", "Trog", "Grog"]):
+                        r = post("lev", lang=lang, who=who, idea="FIST", lines=12, plan=plan, memory=who[0] == "Brian")
+                        assert "text" in json.dumps(r[0]), r[0]
+                    post("lev", lang=lang, who=["Grog", "Brian"], idea="Uber Eats PostNord")
+                for answer in ("500", "<think>only", "nej"):
+                    post("lev", lang=lang, who=["Grog", "Brian"], plan=plan, lines=4)
+                    post("forbered", lang=lang, who=["Grog", "Brian"])
+                for answer in (json.dumps(plan), "x " + json.dumps(plan) + " y", '{"place":"x","cast":[{"name":"Grog"}]}', '{"cast":"x"}', '{"cast":[{"name":"Grog","today":1}]}', "{}", "400"):
+                    post("forbered", lang=lang, who=["Grog", "Brian"], idea="Facebook", memory=True)
+                for who in ([], ["Grog"], ["Grog", "Trog", "Brian", "Igor", "Evil Grog"]):
+                    post("lev", lang=lang, who=who)
+                    post("forbered", lang=lang, who=who)
+                post("lev", lang=lang, who=["Grog", "Brian"], plan={"place": "ø" * 6001})
+                for t in ("[gør: Grog går]\n(Happens: x)\n[does something]", ):
+                    post("tjek", lang=lang, who=["Grog"], text=t)
+                    answer = t
+                    post("skriv", lang=lang, who=["Grog"], idea="FIST")
+        for b in ({"plan": []}, {"plan": {"cast": [1]}}, {"plan": {"events": [1]}}, {"plan": {"place": 1}}, {"plan": None}):
+            both("POST", "/api/tjek", b)
 
         post("bibel", lang="en", text="Google Maps = Goggle Laps\r\nGoogle = Goggle | x\n# no = x\n = FIST | More.\nrod")
         answer = "GROG (sur): Google Maps, Googles, FIST"

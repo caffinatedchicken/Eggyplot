@@ -143,7 +143,7 @@ func TestMovesOldFolder(t *testing.T) {
 
 // Every message in the code must have an English one.
 func TestAllMessagesInEnglish(t *testing.T) {
-	for _, f := range []string{"main.go", "brain.go", "store.go"} {
+	for _, f := range []string{"main.go", "brain.go", "store.go", "live.go"} {
 		b, _ := os.ReadFile(f)
 		for _, re := range []string{"(?:errors\\.New|say)\\((?:\"error\", )?\"([^\"]+)\"\\)", "errors\\.New\\(`([^`]+)`\\)", "\"ok\"(?:\\]| *:) *=? *\"([^\"]+)\""} {
 			for _, m := range regexp.MustCompile(re).FindAllStringSubmatch(string(b), -1) {
@@ -276,5 +276,27 @@ func TestEnglishForm(t *testing.T) {
 	got := clean(&english, "Sound: a chair falls\ngrog (whispering): no\nTROG [ANGRY]: Yes -\n(sfx: bell)\n[pause]", []string{"Grog", "Trog"})
 	if got != "[sound: a chair falls]\nGROG (calm): no\nTROG (angry): Yes-\n[sound: bell]\n[pause 2]" {
 		t.Fatal(got)
+	}
+}
+
+func TestStaleAndLeaks(t *testing.T) {
+	said := []string{"It is twenty-six minutes to three."}
+	if !stale("It is twenty minutes to three.", said) || stale("The bench is new and clean.", said) || stale("No.", []string{"No.", "x", "y"}) || !stale("no.", []string{"No.", "x"}) {
+		t.Fatal("stale")
+	}
+	hides := "Trog phoned him yesterday and asked if Grog is all right. He promised not to tell."
+	if !leaks("Trog phoned yesterday at ten.", hides, "The studio. Grog Brian") || leaks("The phone is off the hook.", hides, "The phone rings") || leaks("I promise nothing.", hides, "") {
+		t.Fatal("leaks")
+	}
+	if !leaks("Grog savne bror", "savner ham", "") {
+		t.Fatal("a secret with one long word")
+	}
+}
+
+func TestNext(t *testing.T) {
+	n := []string{"Evil Grog", "Grog", "Trog"}
+	w := map[string]int{"Evil Grog": 0, "Grog": 1, "Trog": -1}
+	if next(n, w, "Grog", "", 2) != "Trog" || next(n, w, "Trog", "Hvad siger Evil Grog?", 3) != "Evil Grog" || next(n, w, "Grog", "Evil Grog!", 9) != "Trog" {
+		t.Fatal("wrong turn")
 	}
 }

@@ -23,6 +23,7 @@ type Words struct {
 	memory, crooked, end   string
 	idea, empty            string
 	world                  string
+	live                   map[string]string // for the living scene
 }
 
 func pick(lang string) *Words {
@@ -64,6 +65,10 @@ func loadWords(code string) Words {
 		format: s("format"), rules: s("rules"), only: s("only"), before: s("before"), open: s("open"), done: s("done"),
 		there: s("there"), examples: s("examples"), write: s("write"), engine: s("engine"), change: s("change"),
 		memory: s("memory"), crooked: s("crooked"), end: s("end"), idea: s("idea"), empty: s("empty"), world: s("world")}
+	w.live = map[string]string{}
+	for k, x := range m["live"].(map[string]any) {
+		w.live[k] = x.(string)
+	}
 	for _, x := range m["moods"].([]any) {
 		w.moods = append(w.moods, x.(string))
 	}
@@ -111,14 +116,23 @@ func mentions(text, name string) bool {
 	return regexp.MustCompile(`(^|[^\p{L}\d])` + regexp.QuoteMeta(n) + `(s|'s|’s)?($|[^\p{L}\d])`).MatchString(t)
 }
 
-// companies picks the ones that are talked about. Only when there are none does
-// it draw two at random: a small brain wants to use everything it is handed.
-func companies(all []Firm, talk string, limit int) []Firm {
-	var out, rest []Firm
+func talkedAbout(all []Firm, talk string) []Firm {
+	var out []Firm
 	for _, f := range all {
 		if mentions(talk, f.real) || mentions(talk, f.name) {
 			out = append(out, f)
-		} else if f.slogan != "" {
+		}
+	}
+	return out
+}
+
+// companies picks the ones that are talked about. Only when there are none does
+// it draw two at random: a small brain wants to use everything it is handed.
+func companies(all []Firm, talk string, limit int) []Firm {
+	out := talkedAbout(all, talk)
+	var rest []Firm
+	for _, f := range all {
+		if f.slogan != "" {
 			rest = append(rest, f)
 		}
 	}

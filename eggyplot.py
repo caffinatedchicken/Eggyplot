@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 HERE = Path(__file__).resolve().parent
 
 
@@ -266,9 +266,13 @@ def mentions(text, name):
     return bool(name) and re.search(r"(^|[\W_])" + re.escape(name.lower()) + r"(s|'s|’s)?($|[\W_])", text.lower()) is not None
 
 
+def talked_about(firms, talk):
+    return [f for f in firms if mentions(talk, f["real"]) or mentions(talk, f["name"])]
+
+
 def companies(firms, talk, limit):
     """Those that are talked about. Only when there are none, two at random."""
-    out = [f for f in firms if mentions(talk, f["real"]) or mentions(talk, f["name"])]
+    out = talked_about(firms, talk)
     if out:
         return out[:limit]
     rest = [f for f in firms if f["slogan"]]
@@ -304,7 +308,12 @@ NOISE = re.compile(r"^\s*\**(?:lyd|lyden|lydeffekt|sound|sfx|sound effect)\**\s*
 DASH = re.compile(r"([^\W_])\s*(?:\.{3}\s*)?[-–—]+[ \t]*$", re.M)
 LINE = re.compile(r"^\s*\**\s*([^\W_](?:[^\W_]|[ .'-]){0,40}?)\s*\**\s*(?:[(\[]\s*([^)\]]{1,40}?)\s*[)\]])?\s*\**\s*:\s*\**\s*(.+?)\s*$")
 PAUSE = re.compile(r"^\s*[\[(]\s*pause\s*:?\s*(\d+(?:[.,]\d+)?)?[^\])]*[\])]\s*$", re.I)
+ACT = re.compile(r"^\s*[\[(]\s*(gør|sker|does|happens)\s*:\s*(.+?)\s*[\])]\s*$", re.I)
 SOUND = re.compile(r"^\s*[\[(]\s*(?:(?:lyd|sound|sfx)\b\s*:?\s*)?(.+?)\s*[\])]\s*$", re.I)
+
+
+def memory_lines(w, mem):
+    return "".join("- %s (%s: %s; %s)\n" % (m["what"], w["there"], ", ".join(m["who"]), w["open"] if m.get("open") else w["done"]) for m in mem)
 
 
 def build_prompt(w, figs, mem, firms, examples, idea, lines):
@@ -312,7 +321,7 @@ def build_prompt(w, figs, mem, firms, examples, idea, lines):
     if firms:
         b += w["world"] + "".join("- " + firm_line(f) + "\n" for f in firms) + "\n"
     if mem:
-        b += w["before"] + "".join("- %s (%s: %s; %s)\n" % (m["what"], w["there"], ", ".join(m["who"]), w["open"] if m.get("open") else w["done"]) for m in mem) + "\n"
+        b += w["before"] + memory_lines(w, mem) + "\n"
     if examples:
         b += w["examples"] + "".join("---\n" + x + "\n" for x in examples) + "---\n\n"
     b += w["format"] % ", ".join(w["moods"])
@@ -342,6 +351,10 @@ def clean(w, raw, names):
                     mood = next((x for x in w["moods"] if x in got), w["moods"][0])
                     line = "%s (%s): %s" % (n.upper(), mood, m[3].strip("*"))
             out.append(line.strip())
+            continue
+        m = ACT.match(line)
+        if m:
+            out.append("[" + m[1].lower() + ": " + m[2] + "]")
             continue
         m = SOUND.match(line)
         out.append("[" + w["sound"] + ": " + m[1] + "]" if m else line.strip())
@@ -421,14 +434,20 @@ def find_brain(address):
     raise Oops(NO_BRAIN)
 
 
-def ask(brain, model, system, user, heat, out=None):
+def ask(brain, model, system, user, heat, out=None, form=None, limit=1800):
+    """With a form (a JSON schema) the brain can only answer in that form."""
     body = {"model": model, "stream": True, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
     if brain["ollama"]:
         path = "/api/chat"
-        body.update(think=False, options={"temperature": heat, "num_ctx": 8192, "num_predict": 1800, "repeat_penalty": 1.05})
+        body.update(think=False, options={"temperature": heat, "num_ctx": 8192, "num_predict": limit, "repeat_penalty": 1.05})
     else:
         path = "/v1/chat/completions"
-        body.update(temperature=heat, max_tokens=1800, reasoning_effort="none", chat_template_kwargs={"enable_thinking": False})
+        body.update(temperature=heat, max_tokens=limit, reasoning_effort="none", chat_template_kwargs={"enable_thinking": False})
+
+    if form and brain["ollama"]:
+        body["format"] = form
+    elif form:
+        body["response_format"] = {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": form}}
 
     def send():
         return NET.open(urllib.request.Request(brain["address"] + path, json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=900)
@@ -440,7 +459,14 @@ def ask(brain, model, system, user, heat, out=None):
                 raise
             for k in ("think", "reasoning_effort", "chat_template_kwargs"):  # some do not know the switches for thinking
                 body.pop(k, None)
-            r = send()
+            try:
+                r = send()
+            except urllib.error.HTTPError as e:
+                if e.code != 400 or not form:
+                    raise
+                for k in ("format", "response_format"):  # nor forms: then the prompt must do
+                    body.pop(k, None)
+                r = send()
     except urllib.error.HTTPError as e:
         raise Oops("Hjernen svarede med fejl %d: %s" % (e.code, e.read(400).decode("utf-8", "replace").strip()))
     except (OSError, ValueError):
@@ -478,6 +504,164 @@ def ask(brain, model, system, user, heat, out=None):
     return whole
 
 
+# ---------------------------------------------------------------- the living scene
+
+# The brain is asked once per turn and is only told what that one character
+# knows, so a secret cannot slip out by way of somebody else. Ordinary code, not
+# the brain, watches for repetition and for secrets.
+
+TEXT = {"type": "string"}
+NOTE = ("name", "today", "wants", "hides")
+WHO = re.compile(r"^\s*(?:hvem|who)\s*:\s*(.+?)\s*$", re.I | re.M)
+SELF = re.compile(r"^(?:i|jeg|he|she|han|hun)\s+", re.I)
+
+
+def object_form(props):
+    return {"type": "object", "properties": props, "required": list(props)}
+
+
+def short(s, limit):
+    return " ".join(s.split())[:limit].strip()
+
+
+def read_plan(v):
+    """Raises ValueError unless it has the right form."""
+    if v is None:
+        v = {}
+    if not isinstance(v, dict):
+        raise ValueError
+    p = {"place": v.get("place") or "", "cast": [], "events": v.get("events") or []}
+    cast = v.get("cast") or []
+    if not isinstance(p["place"], str) or not isinstance(p["events"], list) or not all(isinstance(x, str) for x in p["events"]) or not isinstance(cast, list):
+        raise ValueError
+    for x in cast:
+        if not isinstance(x, dict) or not all(isinstance(x.get(k) or "", str) for k in NOTE):
+            raise ValueError
+        p["cast"].append({k: x.get(k) or "" for k in NOTE})
+    return p
+
+
+def public(p):
+    return p["place"] + " " + " ".join(p["events"])
+
+
+def private(n):
+    return " ".join(n[k] for k in NOTE[1:])
+
+
+def tidy_plan(v, names):
+    """Everyone in the scene gets one note, in order, and nobody else."""
+    p, some = {"place": short(v["place"], 400), "cast": [], "events": []}, False
+    for n in names:
+        x = next((x for x in v["cast"] if same(x["name"].strip(), n)), None)
+        note = {"name": n, **{k: short(x[k], 400) if x else "" for k in NOTE[1:]}}
+        some = some or bool(private(note).strip())
+        p["cast"].append(note)
+    p["events"] = [x for x in (short(x.strip().strip("[]"), 300) for x in v["events"]) if x][:3]
+    return p, some
+
+
+def whole_json(raw):
+    raw = THINK.sub("", raw)
+    i, j = raw.find("{"), raw.rfind("}")
+    try:
+        v = json.loads(raw[i:j + 1]) if 0 <= i < j else None
+    except ValueError:
+        v = None
+    return v if isinstance(v, dict) else None
+
+
+def speech(s):
+    return any(c.isalpha() or c.isdigit() for c in s)
+
+
+def read_turn(raw, w, name, firms):
+    """Makes one answer safe to put in a script: one line, no brackets, a known mood."""
+    v = whole_json(raw)
+    if v is None or not all(isinstance(v.get(k) or "", str) for k in ("thought", "feeling", "does", "says")):
+        return None
+
+    def plain(k, limit):
+        s = short((v.get(k) or "").replace("[", " ").replace("]", " ").replace("*", ""), limit)
+        return into_world(s.strip('"“”').strip(), firms)
+    t = {"thought": plain("thought", 300), "does": plain("does", 160), "says": plain("says", 300)}
+    m = LINE.match(t["says"])
+    if m and same(m[1], name):
+        t["says"] = m[3].strip('"“”')
+    got = (v.get("feeling") or "").lower()
+    t["feeling"] = next((x for x in w["moods"] if x in got), w["moods"][0])
+    if same(t["does"][:len(name)], name) and t["does"][len(name):len(name) + 1] == " ":
+        t["does"] = t["does"][len(name):].strip()
+    t["does"] = SELF.sub("", t["does"]).rstrip(". ")
+    for k in ("does", "says"):
+        if not speech(t[k]):
+            t[k] = ""
+    return t
+
+
+def pairs(s):
+    s = [c for c in s.lower() if c.isalpha() or c.isdigit()]
+    m = {}
+    for a, b in zip(s, s[1:]):
+        m[a + b] = m.get(a + b, 0) + 1
+    return m, max(len(s) - 1, 0)
+
+
+def stale(s, old):
+    """Has something much like it been said? Short words such as "No." may come again, but not at once."""
+    if s and any(same(s, o) for o in old[-2:]):
+        return True
+    a, n = pairs(s)
+    if n < 7:
+        return False
+    for o in old:
+        b, m = pairs(o)
+        if 40 * sum(min(x, b.get(k, 0)) for k, x in a.items()) > 13 * (n + m):
+            return True
+    return False
+
+
+def stems(s):
+    """The beginnings of the longer words, so "phoned" and "phone" are the same."""
+    return {x[:5] for x in re.findall(r"[^\W_]+", s.lower()) if len(x) >= 5}
+
+
+def leaks(says, hides, known):
+    """Two of the secret's own words that nobody has said yet give it away."""
+    left = stems(hides) - stems(known)
+    hit = len(left & stems(says))
+    return hit > 0 and hit >= min(2, len(left))
+
+
+def next_up(names, waited, last, says, turn):
+    """The one just called by name, or the one who has waited the longest."""
+    long = min((n for n in names if n != last), key=lambda n: waited[n])
+    if turn - waited[long] > 2 * len(names):
+        return long
+    called = [n for n in names if n != last and mentions(says, n)]
+    return max(called, key=size) if called else long
+
+
+def firm_lines(w, firms):
+    return "\n" + w["world"] + "".join("- " + firm_line(f) + "\n" for f in firms[:4]) if firms else ""
+
+
+def self_prompt(w, f, note, figs, place, mem, firms):
+    k = w["live"]
+    s = k["you"] % f["name"] + f["text"].strip() + "\n\n"
+    for head, x in ((k["today"], note["today"]), (k["wants"], note["wants"]), (k["hides"], note["hides"]), (k["place"], place)):
+        if x:
+            s += head + x + "\n"
+    s += "\n" + k["others"]
+    for o in figs:
+        if o["name"] != f["name"]:
+            m = WHO.search(o["text"])
+            s += "- " + o["name"] + (": " + m[1] if m else "") + "\n"
+    if mem:
+        s += "\n" + k["remember"] + memory_lines(w, mem)
+    return s + firm_lines(w, firms) + "\n" + k["turn"] % ", ".join(w["moods"])
+
+
 # ---------------------------------------------------------------- the program
 
 FIELDS = {"id": 0, "who": [], "idea": "", "text": "", "change": "", "title": "", "what": "", "file": "", "model": "", "address": "", "lang": "", "lines": 0, "on": False, "memory": False}
@@ -495,6 +679,7 @@ def read_request(raw):
         if type(x) is not type(empty) or k == "who" and not all(isinstance(n, str) for n in x):
             raise ValueError(k)
         q[k] = x
+    q["plan"] = read_plan(v.get("plan"))
     return q
 
 
@@ -565,6 +750,113 @@ class App:
         raw = ask(b, model, system, user, 0.8, lambda s: out("piece", s))
         out("text", into_world(clean(w, raw, names), firms))
 
+    def few(self, lang, who):
+        figs, names = self.cast(lang, who)
+        if len(figs) < 2:
+            raise Oops("Der skal være mindst to, ellers er det en dagbog.")
+        if len(figs) > 4:
+            raise Oops("Højst fire ad gangen. Hver af dem skal nå at tænke.")
+        return figs, names
+
+    def prepare(self, q, w):
+        """The brain suggests what each of them carries around. The user can change it all."""
+        figs, names = self.few(w["code"], q["who"])
+        if size(q["idea"]) > 4000:
+            raise Oops("Det er for langt.")
+        idea = q["idea"] if q["idea"].strip() else w["empty"]
+        b, model = self.brain(q["model"])
+        s = w["live"]["director"] + "".join("\n" + f["text"].strip() + "\n" for f in figs)
+        s += firm_lines(w, talked_about(read_bible(bible(self.dir, w["code"])), idea))
+        mem = recall(self.s["memories"], w["code"], names, 4) if q["memory"] else []
+        if mem:
+            s += "\n" + w["before"] + memory_lines(w, mem)
+        form = object_form({"place": TEXT, "cast": {"type": "array", "items": object_form(
+            {"name": {"type": "string", "enum": names}, "today": TEXT, "wants": TEXT, "hides": TEXT})}, "events": {"type": "array", "items": TEXT}})
+        raw = ask(b, model, s + w["live"]["directorEnd"], w["idea"] + idea, 0.9, form=form, limit=1200)
+        try:
+            plan, some = tidy_plan(read_plan(whole_json(raw)), names)
+        except ValueError:
+            some = False
+        if not some:
+            raise Oops("Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
+        return {"plan": plan}
+
+    def live(self, q, send):
+        w = pick(q["lang"])
+        k = w["live"]
+        figs, names = self.few(w["code"], q["who"])
+        plan = q["plan"]
+        if size(q["idea"]) > 4000 or size(public(plan) + "".join(" " + private(n) for n in plan["cast"])) > 12000:
+            raise Oops("Det er for langt.")
+        b, model = self.brain(q["model"])
+        turns = q["lines"] if 4 <= q["lines"] <= 40 else 14
+        plan, _ = tidy_plan(plan, names)
+        place = plan["place"] = plan["place"] or short(q["idea"], 400)
+        notes = {n["name"]: n for n in plan["cast"]}
+        firms = read_bible(bible(self.dir, w["code"]))
+        with self.lock:
+            self.s["model"] = model
+            mem = {n: recall(self.s["memories"], w["code"], [n], 3) if q["memory"] else [] for n in names}
+            for m in {m["id"]: m for ms in mem.values() for m in ms}.values():
+                m["used"] = m.get("used", 0) + 1
+            self.save()
+        system = {}
+        for f in figs:
+            n = f["name"]
+            talk = " ".join([public(plan), private(notes[n])] + [m["what"] for m in mem[n]])
+            system[n] = self_prompt(w, f, notes[n], figs, place, mem[n], talked_about(firms, talk))
+        events = [into_world(x, firms) for x in plan["events"]]
+        at = {(i + 1) * turns // (len(events) + 1): x for i, x in enumerate(events)}
+        form = object_form({"thought": TEXT, "feeling": {"type": "string", "enum": w["moods"]}, "does": TEXT, "says": TEXT})
+        script, seen, said, did = [], [], [], []
+
+        def put(line, more={}):
+            script.append(line)
+            send({"piece": line + "\n", **more})
+        waited = {n: i - len(names) for i, n in enumerate(names)}
+        last, words, quiet = "", "", False
+        for i in range(turns):
+            if i in at:
+                put("[" + k["happens"] + ": " + at[i] + "]")
+                seen.append("[" + at[i] + "]")
+            n = next_up(names, waited, last, words, i)
+            t, good = {"thought": "", "feeling": w["moods"][0], "does": "", "says": ""}, False
+            for heat in (0.8, 0.95, 1.1):
+                u = k["far"] + "\n".join(seen[-24:]) if seen else k["start"]
+                u += "\n\n" + k["react"] + (k["aloud"] if quiet or not said else "") + (k["last"] if i == turns - 1 else "")
+                old = said[-4:] + did[-2:]
+                if heat > 0.8 and old:
+                    u += "\n" + k["avoid"] + " / ".join(old)
+                v = read_turn(ask(b, model, system[n], u, heat, form=form, limit=300), w, n, firms)
+                if v is None:
+                    continue
+                t = v
+                known = " ".join([place] + seen + names)
+                if not (not t["says"] and quiet) and not stale(t["says"], said) and not leaks(t["says"], notes[n]["hides"], known):
+                    good = True
+                    break
+            if not good:
+                t["says"] = ""  # better silent than the same again, or the secret
+            if stale(t["does"], did):
+                t["does"] = ""
+            more = {"name": n, "thought": t["thought"]}
+            if t["does"]:
+                seen.append("[" + n + " " + t["does"] + "]")
+                did.append(t["does"])
+                put("[" + k["does"] + ": " + n + " " + t["does"] + "]", more)
+                more = {}
+            if t["says"]:
+                line = "%s (%s): %s" % (n.upper(), t["feeling"], t["says"])
+                seen.append(line)
+                said.append(t["says"])
+                put(line, more)
+            else:
+                seen.append("[" + k["silent"] % n + "]")
+                if not t["does"]:
+                    put("[pause 2]", more)
+            quiet, last, words, waited[n] = not t["says"], n, t["says"], i
+        send({"text": "\n".join(script)})
+
     def act(self, what, q):
         w = pick(q["lang"])
         folder = self.dir / w["code"] / "figurer"
@@ -575,6 +867,8 @@ class App:
             names = self.cast(w["code"], q["who"])[1]
             b, model = self.brain(q["model"])
             return {"found": read_memories(ask(b, model, w["memory"] + ", ".join(names), q["text"], 0.2), names)}
+        if what == "forbered":
+            return self.prepare(q, w)
         if what == "skaevt":
             figs = self.cast(w["code"], q["who"])[0]
             if not figs:
@@ -738,15 +1032,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(400, {"error": "Forkert format."})
         w = pick(q["lang"])
         what = self.path[len("/api/"):] if self.path.startswith("/api/") else ""
-        if what == "skriv":
+        if what in ("skriv", "lev"):
             self.start(200, "application/x-ndjson")
 
-            def out(kind, text):
-                self.wfile.write((json.dumps({kind: text}, ensure_ascii=False) + "\n").encode("utf-8", "replace"))
+            def out(v):
+                self.wfile.write((json.dumps(v, ensure_ascii=False) + "\n").encode("utf-8", "replace"))
             try:
-                self.app.write(q, out)
+                if what == "lev":
+                    self.app.live(q, out)
+                else:
+                    self.app.write(q, lambda kind, text: out({kind: text}))
             except Oops as e:
-                out("error", say(w, str(e)))
+                out({"error": say(w, str(e))})
             return
         try:
             v = self.app.act(what, q)

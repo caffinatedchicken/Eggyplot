@@ -85,16 +85,22 @@ func findBrain(address string) (Brain, error) {
 	return Brain{}, errNoBrain
 }
 
-// ask streams the answer piece by piece to out and returns all of it.
-func (b Brain) ask(ctx context.Context, model, system, user string, heat float64, out func(string)) (string, error) {
+// ask streams the answer piece by piece to out and returns all of it. With a
+// form (a JSON schema) the brain can only answer in that form.
+func (b Brain) ask(ctx context.Context, model, system, user string, heat float64, form map[string]any, limit int, out func(string)) (string, error) {
 	msgs := []map[string]string{{"role": "system", "content": system}, {"role": "user", "content": user}}
 	path := "/v1/chat/completions"
-	body := map[string]any{"model": model, "messages": msgs, "stream": true, "temperature": heat, "max_tokens": 1800,
+	body := map[string]any{"model": model, "messages": msgs, "stream": true, "temperature": heat, "max_tokens": limit,
 		"reasoning_effort": "none", "chat_template_kwargs": map[string]any{"enable_thinking": false}}
 	if b.Ollama {
 		path = "/api/chat"
 		body = map[string]any{"model": model, "messages": msgs, "stream": true, "think": false,
-			"options": map[string]any{"temperature": heat, "num_ctx": 8192, "num_predict": 1800, "repeat_penalty": 1.05}}
+			"options": map[string]any{"temperature": heat, "num_ctx": 8192, "num_predict": limit, "repeat_penalty": 1.05}}
+	}
+	if form != nil && b.Ollama {
+		body["format"] = form
+	} else if form != nil {
+		body["response_format"] = map[string]any{"type": "json_schema", "json_schema": map[string]any{"name": "answer", "strict": true, "schema": form}}
 	}
 	send := func() (*http.Response, error) {
 		j, _ := json.Marshal(body)
@@ -112,6 +118,12 @@ func (b Brain) ask(ctx context.Context, model, system, user string, heat float64
 		delete(body, "reasoning_effort")
 		delete(body, "chat_template_kwargs")
 		a, e = send()
+		if e == nil && a.StatusCode == 400 && form != nil { // nor forms: then the prompt must do
+			a.Body.Close()
+			delete(body, "format")
+			delete(body, "response_format")
+			a, e = send()
+		}
 	}
 	if e != nil {
 		if ctx.Err() != nil {

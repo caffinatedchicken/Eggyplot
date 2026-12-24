@@ -34,5 +34,26 @@
  "title": "titel",
  "who": "hvem",
  "world": "VERDEN. Disse firmaer findes her, og alle synes, de er helt normale. Brug kun dem, der passer til idéen. Peg aldrig på, at de er sjove:\n",
- "write": "Skriv en scene på cirka %d linjer. Idéen er:\n%s"
+ "write": "Skriv en scene på cirka %d linjer. Idéen er:\n%s",
+ "live": {
+  "does": "gør",
+  "happens": "sker",
+  "director": "Du er instruktør på en fjollet radiostation. Du skriver ikke replikker. Du bestemmer kun, hvad hver figur bærer rundt på lige nu, så der kan ske noget mellem dem.\n\n- Alt skal være konkret og helt almindeligt. Små ting er bedst: en kop, et opkald, en sang.\n- De skal ville noget, der trækker i hver sin retning.\n- Mindst én skjuler noget, som en af de andre ville reagere på.\n- Hvad de skjuler, må ikke stå under \"place\" eller \"events\", for det kan alle se.\n- Hold dig til idéen og til, hvem de er. Ingen rigtige, levende mennesker. Skriv almindeligt, rigtigt dansk.\n\nFIGURER\n",
+  "directorEnd": "\nSvar KUN med JSON:\n{\"place\":\"hvor de er, og hvad alle kan se, i én eller to sætninger\",\"cast\":[{\"name\":\"navn\",\"today\":\"hvordan han har det i dag, og hvorfor\",\"wants\":\"hvad han vil have ud af de andre\",\"hides\":\"hvad han ikke siger højt\"}],\"events\":[\"noget, der sker undervejs, som alle kan se eller høre\",\"noget senere, der rører ved det, nogen skjuler, uden at røbe det\"]}\nSkriv alle figurerne under \"cast\". Hver ting er højst 25 ord.",
+  "you": "Du er %s. Du er ikke en hjælper, og du skriver ikke en historie. Du er kun den her person og svarer kun for dig selv.\n\n",
+  "today": "I DAG: ",
+  "wants": "DET VIL DU: ",
+  "hides": "DET SKJULER DU, og det siger du ikke til nogen: ",
+  "place": "STEDET: ",
+  "others": "DE ANDRE:\n",
+  "remember": "DET HUSKER DU:\n",
+  "turn": "Svar KUN med JSON:\n\"thought\": hvad du tænker, helst under 15 ord. Ingen hører det.\n\"feeling\": hvordan det lyder, når du taler. Ét af ordene: %s.\n\"does\": noget lille, de andre kan se dig gøre, uden dit navn, for eksempel \"sætter koppen fra sig\". Eller tomt.\n\"says\": hvad du siger højt, helst under 10 ord. Tomt, hvis du tier.\n\nFolk siger sjældent det, de tænker. Forklar ikke, hvad du føler. Du må skifte emne, misforstå, lade være med at svare eller tie. Tal, som du plejer. Du ved kun det, der står her. Skriv almindeligt, rigtigt dansk.",
+  "far": "Det her er sket indtil nu:\n",
+  "start": "Der er ikke sket noget endnu. Du begynder.",
+  "react": "Reager på det sidste, der skete, på din egen måde. Gør noget nyt.",
+  "aloud": " Sig noget højt denne gang.",
+  "last": " Det er det sidste, der bliver sagt i dag. Gør det kort.",
+  "avoid": "Sig og gør IKKE noget i retning af: ",
+  "silent": "%s siger ingenting"
+ }
 }
