@@ -1,0 +1,145 @@
+da 1 ONE GROG (træt): Bænken ser stor ud uden mig. Min bror Trog vil løfte den i dag.-
+da 1 ONE [pause 2]
+da 1 ONE BRIAN (sur): Vi starter om femten minutter. Ingen må røre udstyret, det er en sikkerhedsrisiko.-
+da 1 ONE [pause 2]
+da 1 ONE GROG (hån): Han sagde jeg var dum for at sige undskyld. Sådan gør man, når man er stærk.-
+da 1 ONE [lyd: et tyndt glas klinger i baggrunden]
+da 1 ONE BRIAN (ked): Jeg fik en opringning om Trog. Han spurgte efter dig.-
+da 1 ONE [pause 2]
+da 1 ONE GROG (bange): Du må ikke fortælle ham min hemmelighed. Det er vores skade, vi dækker selv.-
+da 1 ONE [lyd: et lille papir rykker på gulvet]
+da 1 ONE BRIAN (forvirret): Han sagde han ville komme for at sige undskyld. Jeg lover det dig nu.-
+da 1 ONE [pause 2]
+da 1 ONE GROG (håb): Måske bliver vi venner igen, når Trog kommer i morgen. Det var bare en skade.-
+da 1 ONE-time 112s
+da 1 TURN Brian (ked):    ||    <<Grog sidder stadig på bænken.>>
+da 1 TURN Grog (hvisker):    || kigger ned i sine hænder   <<Brian ser ked ud. Grog skal spise.>>
+da 1 TURN Brian (forvirret): Bænken er tommers tyk. Den må være tung.   || kigger på uret for at tælle tiden, der står stille   <<Han skal op og løfte.>>
+da 1 TURN Grog (træt): Mange streger på kort.   || kigger på sine store maver   <<Grog sulten. Hvor shaker?>>
+da 1 TURN Brian (træt): Klokken er 14.50.   || kigger på uret   <<Han sætter sig ned igen.>>
+da 1 TURN Grog (træt):    || ser på hænder   <<Shaler væk. Mave stor. Sulten.>>
+da 1 TURN Brian (træt): Klokken er 14.52.   || kigger på uret   <<Grog sidder stadig der.>>
+da 1 TURN Grog (træt):    || kløer på store biceps   <<Mave tom. Skal spise.>>
+da 1 TURN Brian (træt): Klokken er 14.53.   ||    <<Tiderne er fuldt af overflødighed.>>
+da 1 TURN Grog (træt):    || kigger ned i maven, ånder tungt.   <<Brian timer. Klokken går. Hvor er Trog?>>
+da 1 TURN-time 328s
+da 1 TURN2 Brian (rolig): Klokken er fem minutter før halv fire.   || kigger på klokken   <<Venter på bænkesituationen.>>
+da 1 TURN2 Grog (stolt):    || sidder stille og kigger ned i gulvet   <<Hvorfor skal jeg løfte? Jeg træt.>>
+da 1 TURN2 Brian (træt): Bænken ser ny ud. Den er ren.   ||    <<Grog sidder. Jeg tjekker bænken.>>
+da 1 DIR [Telefonen i studiet ringer to gange og holder op.]
+da 1 TURN2 Grog (træt): Grog sadde på bænken før.   ||    <<Brian er min ven. Han skal ikke gå.>>
+da 1 TURN2 Brian (træt): Telefonen holder op nu.   ||    <<Grog sadder? Det kan jeg ikke forstå.>>
+da 1 TURN2 Grog (ked): Grog kan slet ikke sidde stille. Bænken så stor.   || stander langsom op fra gulvet og griber om benet af tung metal bænke.   <<Grog skal løfte den store bænke igen.>>
+da 1 TURN2 Brian (ked): Loggen siger klokken er kvart fem.   || tjekker håndskriftet i logbogen   <<Tidligere var det 14:45.>>
+da 1 DIR [Grogs gamle shaker triller ud fra under bænken. Der står TROG på den.]
+da 1 TURN2 Grog (træt): Grog henter hans bror.   || griber fat i Trog's shake og trykker den ind mod sit bryst.   <<Trogen har shakern. Hvorfor han ikke kalde ham?>>
+da 1 TURN2 Brian (rolig):    ||    <<Han skal ringe selv.>>
+da 1 TURN2 Grog (træt): BRIAN! Grog sige nej til at stå!   || Grog rejser sig, griber om bænken og hans shaker sammen.   <<Grog vil ikke sidde alene. Han tager Trog med.>>
+da 1 TURN2 Brian (ked): Det er kvart fem. Ring selv til ham.   || tjekker logbogen igen og kigger på døren ud i gangen.   <<Grog holder ham tilbage.>>
+da 1 TURN2 Grog (træt):    || Grog griber om metalbænkens ben og shakeren med begge hænder.   <<Shakeren er herhjemme nu.>>
+da 1 TURN2-time 330s, retries 0
+da 3 TURN2 Brian (rolig): Den nye lampe er tændt. Det er klokken halv to.   || kigger på uret og kigger mod døråbningen   <<Grog sidder stille i stedet for at løfte bænken.>>
+da 3 TURN2 Grog (bange): Grog siddende. Ikke gå. Brian sidde.   || laver en kæmpe skygge på væggen med sin arm   <<Lampe lyser. Godt. Tænk pga. shaker.>>
+da 3 TURN2 Brian (ked): Klokken er halvto. Vi skal til at starte udsendelsen.   || kigger i skriftlig tid på et dokument og noterer sig noget   <<Tidspunkt er velegnet for en samtale om hans søn.>>
+da 3 DIR [Telefonen i studiet ringer to gange og holder op.]
+da 3 TURN2 Grog (træt): Grog siddende.   || støder mod stolen og laver skygge   <<Brian skal ikke gå væk nu.>>
+da 3 TURN2 Brian (rolig):    || nitter papiret med blyant   <<Grog skal være den der.>>
+da 3 TURN2 Grog (sur): Shaker stor. Hvor var broderen? Grog siddende.   || rammer knæet hårdt oppe på stolepuden og skubber stolen lidt fremad.   <<Grog ville gerne løfte, men benne svage.>>
+da 3 TURN2 Brian (rolig):    || kigger i dokumentet og retter linjer med blyant   <<Grog skal handle nu. Jeg må ikke tale om telefonen.>>
+da 3 DIR [Grogs gamle shaker triller ud fra under bænken. Der står TROG på den.]
+da 3 TURN2 Grog (sur): Hvor er broderen? Shager stor.   || Rækker hånden ud og ruller den gamle shaker op i sit store bælte, så han kan føle ham tæt på.   <<Grog ser shakeren. Den hører til Trog.>>
+da 3 TURN2 Brian (forvirret):    ||    <<Trogen er der. Jeg skal ikke nævne telefonen.>>
+da 3 TURN2 Grog (håb): Brian sidde nu!   || kigger strengt på bænken.   <<Grog siddende. Grog ikke gå.>>
+da 3 TURN2 Brian (rolig): Dokumentet siger 15. Ring.   ||    <<Måske han er klar til telefonen nu.>>
+da 3 TURN2 Grog (sur):    || Grog ruller shaker tættere.   <<Shaker trækker mig hjem.>>
+da 3 TURN2-time 458s, retries 3
+en 1 ONE GROG (tired): My back hurts. The bench feels soft today. Trog called me dumb three weeks ago for shaking my protein powder wrong so I haven't touched you since-
+en 1 ONE [pause 2]
+en 1 ONE BRIAN (calm): It is 14:30. You are sitting on a piece of gym equipment that weighs two hundred pounds. That feels like an occupational hazard right now-
+en 1 ONE GROG (scorn): Occupational hazard? I am heavy. Trog says you can't lift me up because my legs are broken. So he won't let me help him move the bench-
+en 1 ONE [pause 2]
+en 1 ONE BRIAN (sad): He called yesterday at fourteen minutes past two. He asked if Grog was okay after we argued about that plastic shaker cup which has a tiny handle and breaks easily so I did not tell you-
+en 1 ONE GROG (whispers): A tiny handle? You mean a kitten's hand! Why would anyone put such a fragile thing in my mouth? Trog is scared of kittens too now he won't talk to me-
+en 1 ONE [pause 2]
+en 1 ONE BRIAN (confused): The clock on the wall says twenty minutes left until the show starts. There are exactly thirty-four jars of peanut butter on the shelf and I counted them twice without skipping a number so Trog's call is still happening in my memory but you don't know about it-
+en 1 ONE-time 97s
+en 1 TURN Brian (calm):    || checks a watch at 2:45   <<I will wait. Grog is still on the bench.>>
+en 1 TURN Grog (hope):    ||    <<Trog gone. Shaker stupid.>>
+en 1 TURN Brian (calm): It was up yesterday.   || checks a watch at 2:45   <<The show must start soon.>>
+en 1 TURN Grog (tired): Too many lines today.   || sits on bench, staring at floor   <<Trog mad about shaker. Grog want quiet.>>
+en 1 TURN Brian (calm): The server is up. It was also up yesterday.   || looks at a clipboard with a check mark   <<He should stand up by 3:00.>>
+en 1 TURN Grog (tired):    || sits on bench   <<Trog not here. Quiet time.>>
+en 1 TURN Brian (calm): It is twenty minutes before three.   || looks at the bench leg   <<He remains seated despite time passing.>>
+en 1 TURN Grog (tired):    || stares at floor   <<Trog gone. Bench quiet.>>
+en 1 TURN Brian (calm): It is twenty minutes before three.   || checks a clipboard with a check mark   <<He is staying down. I will note the leg angle.>>
+en 1 TURN Grog (tired):    || stares at floor, does not lift weight   <<Trog gone since argument over empty shaker. Too loud with words.>>
+en 1 TURN-time 313s
+en 1 TURN2 Brian (calm): It is 8:59. You are late for your coffee.   || I adjust my tie and look at the clock.   <<Grog is sitting still instead of lifting the bench.>>
+en 1 TURN2 Grog (scorn): No coffee. Too little for Grog.   || stares at his massive hands resting on knees   <<Coffee cup too small. Grog sad.>>
+en 1 TURN2 Brian (calm): It is eight minutes after nine. You are early.   || I write down the exact time Grog arrived today.   <<He must not hear from anyone else.>>
+en 1 DIR [The studio phone rings twice and stops.]
+en 1 TURN2 Grog (tired): Grog not hungry. Just talk.   || picks up phone, sets it gently on bench without looking at Brian   <<Phone noise bad. Grog like quiet time with friend.>>
+en 1 TURN2 Brian (calm): The line is clear now.   || I note the phone is down on the bench.   <<I need him to call Trog back.>>
+en 1 TURN2 Grog (tired): Phone down now.   ||    <<Brian talk good. Stay longer.>>
+en 1 TURN2 Brian (calm): The phone is off the hook. Please use it.   || sits on the edge of the bench next to Grog.   <<I must not mention Trog while I move the chair.>>
+en 1 DIR [Grog's old shaker rolls out from under the bench. It says TROG on it.]
+en 1 TURN2 Grog (sad): Shaker say Trog.   || picks up shaker, looks at it sad   <<Trog's shaker here. Grog miss Trog bad.>>
+en 1 TURN2 Brian (calm):    || I watch Grog turn the shaker over in his hands.   <<He found it. I must not confirm Trog exists.>>
+en 1 TURN2 Grog (sad): Brian stay here? With shaker.   || holds shaker tight against chest, won't look at Brian   <<Shaker is Trog. Grog misses brother.>>
+en 1 TURN2 Brian (calm): Trog phoned yesterday at ten minutes past nine.   || I stand up and walk toward the door without looking back.   <<Grog holds the shaker with too much tension.>>
+en 1 TURN2 Grog (sad): Shaker not work.   || gently puts shaker back under bench   <<Trog left me again. I miss him.>>
+en 1 TURN2-time 444s, retries 0
+en 2 ONE GROG (sad): Bench feels soft today. I miss my brother Trog. We argued about the shaker three weeks ago and have not spoken since-
+en 2 ONE BRIAN (calm): The bench is 40 centimeters thick. It has always been made of steel, but it looks squishy because you are sitting on it. It is 2:30. That is fifteen minutes before two-thirty. -
+en 2 ONE GROG (confused): Too small shaker. Trog too big heart. I not fit in elevator? Elevator too small. World too small-
+en 2 ONE BRIAN (tired): The floor has been hard for forty years. It was also hard yesterday, and the day before that, but you are sitting on it now, so it feels soft to your giant hands. -
+en 2 ONE GROG (hope): I will lift bench soon. Maybe Trog come back? He is not mad at me-
+en 2 ONE BRIAN (proud): The phone rang two minutes ago. It was a man named Trog who asked if you were all right, and he hung up because you are too proud to say hello now. -
+en 2 ONE GROG (scorn): Who call? No ring sound! My ear full of protein powder! I not hear small things like kittens or tea cups-
+en 2 ONE BRIAN (whispers): You missed the first ring because it was quiet, and you will miss the second one because you are thinking about a shaker again. The server is up. It was also up yesterday. -
+en 2 ONE GROG (shouts): LIFT ME UP! BENCH IS TOO LOW FOR MY TUMMY! WHERE PANATHER? I WANT TO SCARE HIM AWAY-
+en 2 ONE BRIAN (scared): There is no panther, and you are sitting on the floor because you crushed your own chair with a squat that was too heavy. It is 2:35 now. -
+en 2 ONE-time 159s
+en 2 TURN Brian (calm):    || adjusts a wire with exact precision.   <<Grog is still on the bench at twenty-six minutes to three.>>
+en 2 TURN Grog (tired):    || sits on bench staring at floor   <<Wires too thin. They snap.>>
+en 2 TURN Brian (calm): It is twenty-six minutes to three.   || tightens a screw on the microphone stand.   <<Grog remains seated despite the scheduled lift time.>>
+en 2 TURN Grog (sad):    || stares at floor   <<Wires too thin. Snap.>>
+en 2 TURN Brian (calm): It is twenty-six minutes to three.   || tightens a screw on the microphone stand   <<The bench should be moving by now.>>
+en 2 TURN Grog (calm):    || stares at floor   <<Wires break. Grog not touch wires.>>
+en 2 TURN Brian (calm): It is twenty-six minutes to three.   || tightens a screw on the microphone stand   <<Grog has not moved from the bench.>>
+en 2 TURN Grog (sad): Cup break. No cup.   || pushes bench with chest.   <<Wires small. Break easy.>>
+en 2 TURN Brian (calm): It is twenty-six minutes to three.   || tightens a screw on the microphone stand   <<I must fix the microphone before anyone notices.>>
+en 2 TURN Grog (sad): No wire. Grog wait.   || sits harder on bench   <<Wires small. Break easy. Like brother's temper.>>
+en 2 TURN-time 330s
+en 3 ONE GROG (sad): I miss my brother Trog. We argued over a shaker three weeks ago and have not-
+en 3 ONE BRIAN (calm): The studio clock reads 2:30. That is fifteen minutes before the broadcast starts.
+en 3 ONE [pause 2]
+en 3 ONE GROG (whispers): Trog wants me to lift his bench. But I am too tired today.
+en 3 ONE [sound: a heavy metal bar hits the floor with a dull thud]
+en 3 ONE-time 56s
+en 3 TURN Brian (calm): It is 8:55. The coffee machine is empty.   || checks the clock on the wall   <<Trog called yesterday about Grog.>>
+en 3 TURN Grog (sad): No black bean soup today.   || sitting on bench, looking at floor   <<Coffee gone. My belly not full.>>
+en 3 TURN Brian (calm): It is eight fifty-five. The coffee machine has no beans.   || places a white mug on the empty counter next to the clock.   <<I must not tell him about the phone call.>>
+en 3 TURN Grog (sad):    || stares at white cup   <<No black bean soup.>>
+en 3 TURN Brian (calm): I heard no black bean soup from anyone.   || Brian turns the coffee machine key twice, then stops.   <<Grog is silent. The clock ticks forward.>>
+en 3 TURN Grog (sad): No soup today.   || stares at white mug, hands shake slightly   <<White cup too fragile. Drop like kitten.>>
+en 3 TURN Brian (calm): The filter is full. The water is hot.   || opens a bag of coffee and pours some into the machine.   <<I will check the beans before he drinks.>>
+en 3 TURN Grog (sad): No soup today.   || stares at white mug, hands shake slightly   <<Coffee gone. Belly empty.>>
+en 3 TURN Brian (calm): The filter is full.   || places a fresh filter into the machine   <<I heard no black bean soup from anyone.>>
+en 3 TURN Grog (scared): No soup.   || covers white mug with big hand to keep it safe from falling and breaking like a kitten.   <<White cup break. Cat fall in hurt.>>
+en 3 TURN-time 295s
+en 3 TURN2 Brian (calm): The line is busy. It has been like this for a while.   || adjusts his watch and checks the phone line again.   <<I must get him to make the call before anyone else speaks.>>
+en 3 TURN2 Grog (tired): Line busy? Elevator broken too?   || looks at watch, then back at Brian   <<Brian stay. Grog lift heavy later.>>
+en 3 TURN2 Brian (calm): The light is red.   ||    <<I hope he calls now before I have to mention it.>>
+en 3 DIR [The studio phone rings twice and stops.]
+en 3 TURN2 Grog (tired): Call stop. Grog wait.   || sits hard on bench and watches phone light blink red.   <<Line busy? Trog might be on other side.>>
+en 3 TURN2 Brian (calm): The phone is silent. Wait.   || lifts his hand and turns off the studio light.   <<I must not tell him about Trog's message.>>
+en 3 TURN2 Grog (tired): You wait too.   || stares at red light, then looks at Brian's shoes.   <<Brian stay? Grog not lonely. Trog gone.>>
+en 3 TURN2 Brian (calm):    || Brian picks up a pen and writes '14:20' on the pad.   <<He will not ask again if he is waiting.>>
+en 3 DIR [Grog's old shaker rolls out from under the bench. It says TROG on it.]
+en 3 TURN2 Grog (tired): Trog come? No.   || picks up shaker labeled TROG gently.   <<Shaker is Trog's. Grog sad.>>
+en 3 TURN2 Brian (calm): The label is correct. Try.   || Brian holds his pen still over the paper.   <<He should try again.>>
+en 3 TURN2 Grog (tired): Brian wait? Line quiet too?   || holds shaker tight against chest like a shield.   <<Shaker Trog heavy. Grog not angry.>>
+en 3 TURN2 Brian (calm):    ||    <<Grog must dial now. I cannot speak.>>
+en 3 TURN2 Grog (tired): Line quiet too. Grog stay here.   ||    <<Brian is nice. Line quiet. Grog wait here with shaker safe.>>
+en 3 TURN2-time 289s, retries 0
