@@ -669,13 +669,15 @@ class Lost(Exception):
 
 
 def is_story(w, raw, names, enough):
-    """Is most of it told and not said? Waits until there are enough lines to judge by."""
+    """Is most of it told and not said, or said by strangers? Along the way it waits for enough lines to judge by."""
     good, odd = check(w, clean(w, raw, names), names)
-    return good + len(odd) >= enough and good < len(odd)
+    if enough > 1:
+        return good + len(odd) >= enough and good < len(odd)
+    return good < 3 * len(odd)  # done: a quarter without a voice is too much
 
 
 def scene_form(w, names, lines):
-    return object_form({"lines": {"type": "array", "maxItems": lines + 4, "items": object_form({
+    return object_form({"lines": {"type": "array", "minItems": max(4, lines * 2 // 3), "maxItems": lines + 4, "items": object_form({
         "who": {"type": "string", "enum": names + ["pause", w["sound"]]}, "feeling": {"type": "string", "enum": w["moods"]}, "says": TEXT})}})
 
 
@@ -810,7 +812,9 @@ class App:
             # that. Asked in a form, they can only answer with who says what.
             out("again", "1")
             raw = ask(b, model, system, user + w["live"]["asForm"] % ", ".join(names), 0.8, form=scene_form(w, names, lines))
-            text = read_scene(w, raw, names) or clean(w, raw, names)
+            text = read_scene(w, raw, names)
+            if not text:
+                raise Oops("Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
         out("text", into_world(text, firms))
 
     def few(self, lang, who):
