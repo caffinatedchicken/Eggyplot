@@ -8,6 +8,7 @@ Throw in a few words, get a scene, fix it, keep it, and let the characters remem
 ## How
 1. Start **Ollama** or **LM Studio** with a model. Qwen3.5 9B is the best of those tried. 4B makes many more mistakes, mostly in Danish.
 2. Get the zip under [Releases](../../releases), unpack it and run `Eggyplot.exe`. The page opens at `http://127.0.0.1:3691`.
+   - **Does Windows block the exe?** Get the python zip instead. With [Python](https://www.python.org/downloads/) 3.9 or newer installed, open a terminal in the folder and write `py eggyplot.py`. On Linux and Mac: `python3 eggyplot.py`.
 3. Write an idea, pick who is in it, and press **Write a scene**.
 
 ## The Satire Bible
@@ -26,11 +27,11 @@ The brain gets the companies the idea is about, or two at random if there are no
 - The program suggests memories and you decide. Only the characters who were there are told.
 - Nothing is sent anywhere but to the brain you turned on yourself. No account and no telemetry.
 - Run it on the computer where the brain is. Inside Windows Sandbox it cannot see it.
-- The exe is not signed, so Windows may warn about it or block it. You can also build it yourself with `go build`.
+- The exe is not signed, so Windows may warn about it, and Smart App Control may block it. The Python version is the same program: `parity.py` runs the two side by side and compares their answers.
 - A small model writes some nonsense too. That is what the **Change** button is for.
 
 ## Dansk
-Start Ollama eller LM Studio, kør `Eggyplot.exe`, skriv en idé, og tryk **Skriv en scene**. Sproget skiftes øverst på siden. Har du brugt en ældre version, så følger dine figurer, scener og minder med.
+Start Ollama eller LM Studio, kør `Eggyplot.exe`, skriv en idé, og tryk **Skriv en scene**. Sproget skiftes øverst på siden. Blokerer Windows exe-filen, så hent python-zippen, og kør `py eggyplot.py` i stedet. Har du brugt en ældre version, så følger dine figurer, scener og minder med.
 
 Goes with [EggyAI](https://github.com/caffinatedchicken/EggyAI), where the characters get voices. Eggyplot writes the script and works on its own.
 

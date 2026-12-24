@@ -69,6 +69,9 @@ jobs:
           test -n "$version"
           echo "VERSION=$version" >> "$GITHUB_ENV"
           echo "ZIP=Eggyplot-v$version-windows.zip" >> "$GITHUB_ENV"
+          echo "PYZIP=Eggyplot-v$version-python.zip" >> "$GITHUB_ENV"
+      - name: The Python version must answer exactly like the exe
+        run: python parity.py out/Eggyplot/Eggyplot.exe
       - name: Start it, add a memory and a character, restart, check they are kept
         run: |
           set -euo pipefail
@@ -85,9 +88,22 @@ jobs:
           curl -sf $u/api/state | python -c "import json,sys;d=json.load(sys.stdin);s=d['state'];assert d['lang']=='da' and len(d['figures'])==8 and len(s['scripts'])==15 and any(m['what']=='sofa af pizza' for m in s['memories']) and 'PostNok' in d['bible']"
           taskkill //F //IM Eggyplot.exe
           cp README.md CHANGELOG.md LICENSE out/Eggyplot/
+          mkdir -p out/python/Eggyplot
+          cp -r eggyplot.py index.html da en README.md CHANGELOG.md LICENSE out/python/Eggyplot/
       - name: Zip
         shell: pwsh
-        run: Compress-Archive -Path out/Eggyplot -DestinationPath "out/$env:ZIP"
+        run: |
+          Compress-Archive -Path out/Eggyplot -DestinationPath "out/$env:ZIP"
+          Compress-Archive -Path out/python/Eggyplot -DestinationPath "out/$env:PYZIP"
+      - name: Unpack the Python version and start it
+        run: |
+          set -euo pipefail
+          mkdir try2 && unzip -q "out/$PYZIP" -d try2
+          python try2/Eggyplot/eggyplot.py -stille &
+          for i in $(seq 20); do curl -sf http://127.0.0.1:3691/api/state >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:3691/api/state | python -c "import json,sys;assert len(json.load(sys.stdin)['state']['scripts'])==15"
+          curl -sf http://127.0.0.1:3691/ | grep -q 'Satire Bible'
+          kill %1
       - name: Write release text
         run: |
           set -euo pipefail
@@ -95,14 +111,17 @@ jobs:
           grep -q '[^[:space:]]' out/notes.md   # stop if the version has no changelog entry
           cat >> out/notes.md <<EOF
 
-          **Windows:** unpack it and run \`Eggyplot.exe\`. The exe is not signed, so SmartScreen may
-          warn and Smart App Control may block it. You can also build it from source.
+          **Windows:** unpack \`$ZIP\` and run \`Eggyplot.exe\`. The exe is not signed, so SmartScreen
+          may warn and Smart App Control may block it. If it does, use the Python version.
+
+          **Python** (3.9 or newer): unpack \`$PYZIP\` and run \`eggyplot.py\`. It is the same program.
 
           Built from commit $GITHUB_SHA.
-          SHA-256: \`$(sha256sum "out/$ZIP" | cut -d' ' -f1)\`
+          SHA-256, exe: \`$(sha256sum "out/$ZIP" | cut -d' ' -f1)\`
+          SHA-256, Python: \`$(sha256sum "out/$PYZIP" | cut -d' ' -f1)\`
           EOF
           cat out/notes.md
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$VERSION" "out/$ZIP" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Eggyplot v$VERSION" --notes-file out/notes.md --prerelease
+        run: gh release create "v$VERSION" "out/$ZIP" "out/$PYZIP" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Eggyplot v$VERSION" --notes-file out/notes.md --prerelease

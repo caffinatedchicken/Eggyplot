@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"math/rand/v2"
 	"regexp"
 	"slices"
@@ -38,133 +39,35 @@ func (w *Words) t(da, en string) string {
 	return da
 }
 
-var danish = Words{
-	code: "da", name: "navn", who: "hvem", title: "titel", sound: "lyd", mark: "Skæv tanke:",
-	moods: []string{"rolig", "sur", "glad", "forvirret", "hvisker", "hån", "håb", "ked", "stolt", "træt", "bange", "råber"},
-	rules: `Du skriver korte, sjove scener på dansk til en fjollet radiostation.
+// The words themselves lie in da/ord.json and en/ord.json, because the Python
+// version reads them too. A missing one stops the program at once, not in the
+// middle of a scene.
+var danish, english = loadWords("da"), loadWords("en")
 
-SÅDAN BLIVER DET SJOVT
-- Ingen ved, at de er sjove. De mener det alvorligt.
-- Korte replikker. Helst under ti ord.
-- Hver person har én ting, han ikke kan. Lad den ødelægge det for ham.
-- Byg på det, der lige blev sagt. Skift ikke emne.
-- En pause lige efter noget dumt er sjovere end en forklaring. Forklar aldrig en joke.
-- Højst to lyde i hele scenen, og kun almindelige ting, man kan høre.
-- Slut med en kort replik, der vender det hele: lidt rørende eller helt gal.
-- Skriv almindeligt, rigtigt dansk. Find ikke på ord.
-
-`,
-	only:     "Regler: Kun de personer, der står herunder, må tale. Brug deres navne præcis, som de er skrevet. Ingen rigtige, levende mennesker. Skriv dansk.\n\nPERSONER\n",
-	before:   "DET ER SKET FØR. Brug højst én eller to af dem, og kun hvis det passer. Den, der ikke var der, ved det ikke:\n",
-	there:    "var der",
-	open:     "stadig ikke løst",
-	done:     "overstået",
-	examples: "SCENER, DER VAR GODE. Lær rytmen og tonen af dem. Brug ikke deres emner, ting eller replikker igen:\n",
-	world:    "VERDEN. Disse firmaer findes her, og alle synes, de er helt normale. Brug kun dem, der passer til idéen. Peg aldrig på, at de er sjove:\n",
-	format: `FORM
-Skriv KUN manuskriptet, ingen forklaring og ingen overskrift. Hver linje er én af disse:
-NAVN (følelse): replik
-[pause 2]
-[lyd: noget tungt vælter]
-
-Følelsen er ét af disse ord: %s.
-Slut en replik med en bindestreg -, når den næste afbryder.
-
-Sådan ser det ud (det er kun formen, brug ikke indholdet):
-KOKKEN (stolt): Suppen er færdig. Den har stået siden-
-TJENEREN (forvirret): Siden hvornår?
-[pause 2]
-KOKKEN (hvisker): ... Tirsdag.
-[lyd: en ske falder på gulvet]
-`,
-	write:  "Skriv en scene på cirka %d linjer. Idéen er:\n%s",
-	engine: "\n\nDen skæve tanke er motoren i scenen. Figuren tror på den i ramme alvor. Hver gang nogen siger imod, finder han et nyt bevis, som gør det endnu mere forkert. Han får aldrig at vide, at det er sjovt. Til sidst virker det på en eller anden måde.",
-	change: "Her er en scene:\n\n%s\n\nSkriv hele scenen igen med denne rettelse, og lad resten være, som det er:\n%s",
-	memory: `Du fører logbog over en radiostation. Læs scenen, og find højst 3 ting, der er værd at huske næste gang, for eksempel noget, der blev lovet, ødelagt, bestilt eller aldrig løst. Skriv kun, hvad der faktisk sker i scenen, på dansk. Svar KUN med JSON på denne form:
-{"memories":[{"what":"Grog bestilte hundrede pizzaer","who":["Grog"],"open":true}]}
-"open" er true, hvis det ikke er løst endnu. "who" må kun være disse navne: `,
-	crooked: `Du finder skæve tanker til figurer i en radiokomedie. En skæv tanke er IKKE en vittighed. Den er lavet sådan:
-1. Tag én ting, der er SAND og helt almindelig.
-2. Drag en slutning, der lyder logisk, men er helt forkert.
-3. Figuren tror på den og begynder at leve efter den.
-
-Gode skæve tanker:
-- Trog: Der er protein i hvede. Mel er hvede. Altså er en bolle styrketræning, og bageren er et fitnesscenter.
-- Grog: Sneklumper ligner killinger. Killinger er skrøbelige. Altså må ingen skovle fortovet.
-- Nørden: Pladen bliver mere værd, når ingen har rørt den. Altså må ingen høre den, heller ikke ham selv.
-- Brian: Et stoppet ur viser rigtigt to gange i døgnet. Altså har han købt tolv, så det passer hver time.
-
-Brug kun disse figurer:
-`,
-	end: `
-Skriv 6 nye på rigtigt dansk, hver på højst 35 ord. De skal være konkrete og handle om idéen. Gentag ikke eksemplerne. Svar KUN med JSON:
-{"thoughts":["Navn: Sand ting. Altså forkert slutning, og hvad han gør ved det."]}`,
-	idea:  "Idéen er: ",
-	empty: "Find selv på noget. Noget helt almindeligt går galt.",
-}
-
-var english = Words{
-	code: "en", name: "name", who: "who", title: "title", sound: "sound", mark: "Crooked thought:",
-	moods: []string{"calm", "angry", "happy", "confused", "whispers", "scorn", "hope", "sad", "proud", "tired", "scared", "shouts"},
-	rules: `You write short, funny scenes in English for a silly radio station.
-
-WHAT MAKES IT FUNNY
-- Nobody knows they are funny. They mean every word.
-- Short lines. Under ten words if you can.
-- Everyone has one thing they cannot do. Let it ruin things for them.
-- Build on what was just said. Do not change the subject.
-- A pause right after something stupid is funnier than an explanation. Never explain a joke.
-- Two sounds at most in the whole scene, and only ordinary things you can hear.
-- End on one short line that turns everything around: a little touching, or completely mad.
-
-`,
-	only:     "Rules: Only the characters below may speak. Use their names exactly as written. No real, living people. Write in English.\n\nCHARACTERS\n",
-	before:   "THIS HAS HAPPENED. Use one or two at most, and only if it fits. Anyone who was not there does not know:\n",
-	there:    "present",
-	open:     "still not settled",
-	done:     "over",
-	examples: "SCENES THAT WORKED. Learn the rhythm and tone. Do not reuse their subjects, things or lines:\n",
-	world:    "THE WORLD. These companies exist here, and everyone finds them perfectly normal. Only use one if it fits the idea. Never point out that they are funny:\n",
-	format: `FORM
-Write ONLY the script, no explanation and no heading. Each line is one of these:
-NAME (feeling): line
-[pause 2]
-[sound: something heavy falls over]
-
-The feeling is one of these words: %s.
-End a line with a hyphen - when the next one interrupts.
-
-It looks like this (only the form, do not use the content):
-THE COOK (proud): The soup is ready. It has been standing since-
-THE WAITER (confused): Since when?
-[pause 2]
-THE COOK (whispers): ... Tuesday.
-[sound: a spoon drops on the floor]
-`,
-	write:  "Write a scene of about %d lines. The idea is:\n%s",
-	engine: "\n\nThe crooked thought is the engine of the scene. The character believes it in deadly earnest. Every time someone objects, he finds new proof that makes it even more wrong. Nobody ever tells him it is funny. In the end it somehow works.",
-	change: "Here is a scene:\n\n%s\n\nWrite the whole scene again with this change, and leave the rest as it is:\n%s",
-	memory: `You keep the log of a radio station. Read the scene and find at most 3 things worth remembering next time, such as something promised, broken, ordered or never settled. Only write what really happens in the scene, in English. Answer ONLY with JSON in this form:
-{"memories":[{"what":"Grog ordered a hundred pizzas","who":["Grog"],"open":true}]}
-"open" is true if it is not settled yet. "who" may only be these names: `,
-	crooked: `You find crooked thoughts for characters in a radio comedy. A crooked thought is NOT a joke. It is made like this:
-1. Take one thing that is TRUE and perfectly ordinary.
-2. Draw a conclusion that sounds logical but is completely wrong.
-3. The character believes it and starts living by it.
-
-Good crooked thoughts:
-- Trog: Wheat has protein. Flour is wheat. So a bun is weight training, and the bakery is a gym.
-- Grog: Lumps of snow look like kittens. Kittens are fragile. So nobody may shovel the pavement.
-- Keith: A record is worth more if nobody has touched it. So nobody may hear it, not even him.
-- Brian: A stopped clock is right twice a day. So he bought twelve, to be right every hour.
-
-Use only these characters:
-`,
-	end: `
-Write 6 new ones, 35 words each at most. Make them concrete and about the idea. Do not repeat the examples. Answer ONLY with JSON:
-{"thoughts":["Name: True thing. So wrong conclusion, and what he does about it."]}`,
-	idea:  "The idea is: ",
-	empty: "Think of something yourself. Something perfectly ordinary goes wrong.",
+func loadWords(code string) Words {
+	b, e := defaults.ReadFile(code + "/ord.json")
+	var m map[string]any
+	if e == nil {
+		e = json.Unmarshal(b, &m)
+	}
+	if e != nil {
+		panic(code + "/ord.json: " + e.Error())
+	}
+	s := func(k string) string {
+		v, _ := m[k].(string)
+		if v == "" {
+			panic(code + "/ord.json: " + k)
+		}
+		return v
+	}
+	w := Words{code: code, name: s("name"), who: s("who"), title: s("title"), sound: s("sound"), mark: s("mark"),
+		format: s("format"), rules: s("rules"), only: s("only"), before: s("before"), open: s("open"), done: s("done"),
+		there: s("there"), examples: s("examples"), write: s("write"), engine: s("engine"), change: s("change"),
+		memory: s("memory"), crooked: s("crooked"), end: s("end"), idea: s("idea"), empty: s("empty"), world: s("world")}
+	for _, x := range m["moods"].([]any) {
+		w.moods = append(w.moods, x.(string))
+	}
+	return w
 }
 
 // Firm is one line of the Satire Bible.
