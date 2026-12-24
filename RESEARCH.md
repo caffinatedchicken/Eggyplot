@@ -56,6 +56,26 @@ Read on 24 December 2026, to learn and not to copy. No code or prompt text from 
 4. **A few rules that code can check.** `never: I, me, my` for Grog can be checked like a secret is now, with one more try if it fails. Rules that code cannot check stay as text, two or three at most.
 5. **Bring in a character card.** V2 and V3 as JSON first, the PNG kind later. Description, speech examples and reminder can be used. Instructions meant to steer the program are left out, and pictures or links are never fetched. Export is easy, but loses secrets and memories, and should.
 
+## Second round: two desktop companions
+Read the same evening. Ideas only, no code: [Coopanion](https://github.com/Pal-AI-Lab/Coopanion) is AGPL-3.0, and [Capri](https://github.com/lachydotmcg/capri-desktop) is PolyForm Noncommercial, which cannot be mixed with our GPL. Read in part, not run.
+
+**What they do that we do not**
+- **Two lines can be the same in shape.** Capri also refuses a line that opens or ends like a recent one, or brings back the same name, number or pair of words. We compare the letters only, so Brian can tell the time five ways.
+- **Tell it what to stay off, as subjects.** Capri lists the newest lines in full, and older ones only as subjects. Shorter, and there is less to copy.
+- **A tic has a frequency.** Coo's description says the verbal tic is for once in a stretch of talk, not in every sentence. We give the lines and say nothing about how often.
+- **Written as "I".** Coo's personality is the character's own words about itself.
+- **Promises in their own place.** Coo keeps promises and unfinished things apart from other notes, and moves old ones to an archive.
+- **Every change can be undone.** Coo keeps a history of what it writes, and Capri can undo changes to its memories.
+- **A shuffled pile, not a die.** Capri uses each ready-made line once before any comes back.
+
+**Tried on our own saved scenes** (48 scenes, 452 lines, from `lab/`, no new model runs)
+- A check on the first two words finds 19 lines more than today's check. By eye, about half are real repeats, such as Brian's clock. The rest is simply how the character talks: "Grog ikke røre". So it needs care: not for openings that are in the character's own file.
+- 52 lines, more than one in ten, copy the examples in the character file. In 16 of the 48 scenes it happens twice or more. That is a bigger problem than repetition.
+
+**Two more proposals**
+6. **One catchphrase each per scene.** Ordinary code counts lines that copy the character file, and asks for another after the first. "Where panther?" is funny once.
+7. **Shape and subjects.** Look at the opening as well as the letters, and give subjects to stay off instead of whole lines.
+
 ## Not for us
 - **Perchance as a brain.** perchance-api drives a real browser because direct requests are blocked. It can break any day, and the characters' secrets would leave the house.
 - **Asking the model what to remember.** It doubles the calls, and on a small model without a graphics card each one takes many seconds. Keywords first. Embeddings only if keywords turn out not to be enough.
@@ -63,4 +83,4 @@ Read on 24 December 2026, to learn and not to copy. No code or prompt text from 
 - **Rules said many times over.** That suits big models. Small ones repeat them.
 
 ## Suggested order
-Number 2 in the lab, since it is quick to measure. Then 1 and 3 together with the small world, as both need to know what is being talked about. Then 4 and 5.
+6 first. It is small, needs no lab, and hits what we see most. Then 2 in the lab, since it is quick to measure. Then 1 and 3 together with the small world, as both need to know what is being talked about. Then 7, 4 and 5.
