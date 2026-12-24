@@ -1,0 +1,14 @@
+title: The cup
+who: Grog, Igor
+
+IGOR (calm): Tea is served, Master.
+GROG (scared): It so small.
+IGOR (whispers): It has survived three wars, Master.
+GROG (scared): It not survive Grog.
+[pause 2]
+IGOR (calm): Igor will hold it. Master drinks.
+[sound: one very careful sip]
+GROG (happy): Grog do it! Grog not break!
+[sound: a table cracks]
+GROG (sad): ... Cup okay?
+IGOR (proud): The cup is fine, Master.

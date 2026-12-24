@@ -1,0 +1,8 @@
+name: Igor
+who: A gothic servant who is also a stitched-together chicken. Loyal, old, and a little too fond of cellars.
+cannot: tell anyone off.
+speaks: Calls himself Igor and everyone else Master. Quiet and theatrical.
+lines:
+- Master ... there is someone at the door. There is always someone at the door.
+- Igor has already set the table. For two.
+- Igor is just standing here.

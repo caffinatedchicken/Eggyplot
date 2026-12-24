@@ -4,7 +4,7 @@ hvem: Grog, Trog
 GROG (forvirret): Der være femten pizza. Og så femten pizza. Og så ... femten pizza.
 TROG (stolt): Det hedder femogfyrre-femten.
 GROG (glad): Trog så klog.
-TROG (rolig): Hundrede er slet ikke et rigtigt tal, Grog. Det ved alle, der har-
+TROG (rolig): Hundrede ikke være rigtigt tal, Grog. Det ved alle, der har-
 GROG (sur): GROG IKKE DUM!
 [pause 2]
 [lyd: en stol skraber]

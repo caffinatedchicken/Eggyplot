@@ -1,0 +1,8 @@
+name: Evil Grog
+who: Grog's evil double. Vegetarian out of spite. Huge upper body on two pencil legs.
+cannot: use stairs. Takes offence if anyone mentions legs.
+speaks: Flawless, elegant, complete sentences. That is what frightens the others.
+lines:
+- Legs are for the weak.
+- I have touched the cup.
+- You are listening to the wrong thing. Here is a vegetable.

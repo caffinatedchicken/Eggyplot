@@ -7,97 +7,51 @@ import (
 	"strings"
 )
 
-var moods = []string{"rolig", "sur", "glad", "forvirret", "hvisker", "hån", "håb", "ked", "stolt", "træt", "bange", "råber"}
-
-const format = `Skriv KUN manuskriptet, ingen forklaring og ingen overskrift. Hver linje er én af disse:
-NAVN (følelse): replik
-[pause 2]
-[lyd: noget tungt vælter]
-
-Følelsen er ét af disse ord: %s.
-Slut en replik med en bindestreg -, når den næste afbryder.
-
-Sådan ser det ud (det er kun formen, brug ikke indholdet):
-KOKKEN (stolt): Suppen er færdig. Den har stået siden-
-TJENEREN (forvirret): Siden hvornår?
-[pause 2]
-KOKKEN (hvisker): ... Tirsdag.
-[lyd: en ske falder på gulvet]
-`
-
-func moodList() string { return strings.Join(moods, ", ") }
-
-func buildPrompt(figs []Figure, mem []Memory, examples []string, idea string, lines int) (system, user string) {
+func buildPrompt(w *Words, figs []Figure, mem []Memory, firms []Firm, examples []string, idea string, lines int) (system, user string) {
 	var b strings.Builder
-	b.WriteString(`Du skriver korte, sjove scener på dansk til en fjollet radiostation.
-
-SÅDAN BLIVER DET SJOVT
-- Ingen ved, at de er sjove. De mener det alvorligt.
-- Korte replikker. Helst under ti ord.
-- Hver person har én ting, han ikke kan. Lad den ødelægge det for ham.
-- Byg på det, der lige blev sagt. Skift ikke emne.
-- En pause lige efter noget dumt er sjovere end en forklaring. Forklar aldrig en joke.
-- Højst to lyde i hele scenen, og kun almindelige ting, man kan høre.
-- Slut med en kort replik, der vender det hele: lidt rørende eller helt gal.
-- Skriv almindeligt, rigtigt dansk. Find ikke på ord.
-
-`)
-	b.WriteString("Regler: Kun de personer, der står herunder, må tale. Brug deres navne præcis, som de er skrevet. Ingen rigtige, levende mennesker. Skriv dansk.\n\nPERSONER\n")
+	b.WriteString(w.rules + w.only)
 	for _, f := range figs {
 		b.WriteString(strings.TrimSpace(f.Text) + "\n\n")
 	}
+	if len(firms) > 0 {
+		b.WriteString(w.world)
+		for _, f := range firms {
+			b.WriteString("- " + f.String() + "\n")
+		}
+		b.WriteString("\n")
+	}
 	if len(mem) > 0 {
-		b.WriteString("DET ER SKET FØR. Brug højst én eller to af dem, og kun hvis det passer. Den, der ikke var der, ved det ikke:\n")
+		b.WriteString(w.before)
 		for _, m := range mem {
-			s := "overstået"
+			s := w.done
 			if m.Open {
-				s = "stadig ikke løst"
+				s = w.open
 			}
-			fmt.Fprintf(&b, "- %s (var der: %s; %s)\n", m.What, strings.Join(m.Who, ", "), s)
+			fmt.Fprintf(&b, "- %s (%s: %s; %s)\n", m.What, w.there, strings.Join(m.Who, ", "), s)
 		}
 		b.WriteString("\n")
 	}
 	if len(examples) > 0 {
-		b.WriteString("SCENER, DER VAR GODE. Lær rytmen og tonen af dem. Brug ikke deres emner, ting eller replikker igen:\n")
+		b.WriteString(w.examples)
 		for _, x := range examples {
 			b.WriteString("---\n" + x + "\n")
 		}
 		b.WriteString("---\n\n")
 	}
-	fmt.Fprintf(&b, "FORM\n"+format, moodList())
-	if strings.Contains(idea, crookedMark) {
-		idea += "\n\nDen skæve tanke er motoren i scenen. Figuren tror på den i ramme alvor. Hver gang nogen siger imod, finder han et nyt bevis, som gør det endnu mere forkert. Han får aldrig at vide, at det er sjovt. Til sidst virker det på en eller anden måde."
+	fmt.Fprintf(&b, w.format, strings.Join(w.moods, ", "))
+	if strings.Contains(idea, w.mark) {
+		idea += w.engine
 	}
-	user = fmt.Sprintf("Skriv en scene på cirka %d linjer. Idéen er:\n%s", lines, idea)
-	return b.String(), user
+	return b.String(), fmt.Sprintf(w.write, lines, idea)
 }
 
-const crookedMark = "Skæv tanke:"
-
-// crookedPrompt asks for wrong conclusions, not for jokes. A small model is bad
-// at being funny on demand, but good at being wrong in a certain way.
-func crookedPrompt(figs []Figure, idea string) (string, string) {
+func crookedPrompt(w *Words, figs []Figure, idea string) (string, string) {
 	var b strings.Builder
-	b.WriteString(`Du finder skæve tanker til figurer i en radiokomedie. En skæv tanke er IKKE en vittighed. Den er lavet sådan:
-1. Tag én ting, der er SAND og helt almindelig.
-2. Drag en slutning, der lyder logisk, men er helt forkert.
-3. Figuren tror på den og begynder at leve efter den.
-
-Gode skæve tanker:
-- Trog: Der er protein i hvede. Mel er hvede. Altså er en bolle styrketræning, og bageren er et fitnesscenter.
-- Grog: Rabatten er på 110 procent. Altså skal man betale 110 procent, og så sparer man alle pengene.
-- Nørden: Pladen bliver mere værd, når ingen har rørt den. Altså må ingen høre den, heller ikke ham selv.
-- Brian: Et stoppet ur viser rigtigt to gange i døgnet. Altså har han købt tolv, så det passer hver time.
-
-Brug kun disse figurer:
-`)
+	b.WriteString(w.crooked)
 	for _, f := range figs {
 		b.WriteString("\n" + strings.TrimSpace(f.Text) + "\n")
 	}
-	b.WriteString(`
-Skriv 6 nye på rigtigt dansk, hver på højst 35 ord. De skal være konkrete og handle om idéen. Gentag ikke eksemplerne. Svar KUN med JSON:
-{"tanker":["Navn: Sand ting. Altså forkert slutning, og hvad han gør ved det."]}`)
-	return b.String(), "Idéen er: " + idea
+	return b.String() + w.end, w.idea + idea
 }
 
 func readCrooked(raw string) []string {
@@ -108,7 +62,7 @@ func readCrooked(raw string) []string {
 		return out
 	}
 	var v struct {
-		T []string `json:"tanker"`
+		T []string `json:"thoughts"`
 	}
 	if json.Unmarshal([]byte(raw[i:j+1]), &v) != nil {
 		return out
@@ -121,28 +75,26 @@ func readCrooked(raw string) []string {
 	return out[:min(len(out), 8)]
 }
 
-func memoryPrompt(text string, names []string) (string, string) {
-	return `Du fører logbog over en radiostation. Læs scenen, og find højst 3 ting, der er værd at huske næste gang, for eksempel noget, der blev lovet, ødelagt, bestilt eller aldrig løst. Skriv kun, hvad der faktisk sker i scenen. Svar KUN med JSON på denne form:
-{"minder":[{"hvad":"Grog bestilte hundrede pizzaer","hvem":["Grog"],"åben":true}]}
-"åben" er true, hvis det ikke er løst endnu. "hvem" må kun være disse navne: ` + strings.Join(names, ", "), text
+func memoryPrompt(w *Words, text string, names []string) (string, string) {
+	return w.memory + strings.Join(names, ", "), text
 }
 
 var (
-	reNoise = regexp.MustCompile(`(?im)^\s*\**(?:lyd|lyden|lydeffekt)\**\s*(?:\([^)]*\))?\s*:\s*(.+?)\s*$`)
+	reNoise = regexp.MustCompile(`(?im)^\s*\**(?:lyd|lyden|lydeffekt|sound|sfx|sound effect)\**\s*(?:\([^)]*\))?\s*:\s*(.+?)\s*$`)
 	reDash  = regexp.MustCompile(`(?m)([\p{L}\d])\s*(?:\.{3}\s*)?[-–—]+[ \t]*$`)
 	reThink = regexp.MustCompile(`(?s)<think>.*?(?:</think>|$)`)
 	reFence = regexp.MustCompile("(?m)^\\s*```.*$")
 	reLine  = regexp.MustCompile(`^\s*\**\s*([\p{L}\d][\p{L}\d .'-]{0,40}?)\s*\**\s*(?:[\(\[]\s*([^\)\]]{1,40}?)\s*[\)\]])?\s*\**\s*:\s*\**\s*(.+?)\s*$`)
 	rePause = regexp.MustCompile(`(?i)^\s*[\[\(]\s*pause\s*:?\s*(\d+(?:[.,]\d+)?)?[^\]\)]*[\]\)]\s*$`)
-	reSound = regexp.MustCompile(`(?i)^\s*[\[\(]\s*(?:lyd\s*:?\s*)?(.+?)\s*[\]\)]\s*$`)
+	reSound = regexp.MustCompile(`(?i)^\s*[\[\(]\s*(?:(?:lyd|sound|sfx)\b\s*:?\s*)?(.+?)\s*[\]\)]\s*$`)
 )
 
 // clean makes what a small model wrote into the one form that voices can read.
 // It changes the form of a line, never the words that are spoken.
-func clean(raw string, names []string) string {
+func clean(w *Words, raw string, names []string) string {
 	raw = reFence.ReplaceAllString(reThink.ReplaceAllString(raw, ""), "")
 	raw = strings.ReplaceAll(raw, "\r\n", "\n")
-	raw = reNoise.ReplaceAllString(raw, "[lyd: $1]")
+	raw = reNoise.ReplaceAllString(raw, "["+w.sound+": $1]")
 	raw = reDash.ReplaceAllString(raw, "$1-")
 	var out []string
 	for _, l := range strings.Split(raw, "\n") {
@@ -160,9 +112,9 @@ func clean(raw string, names []string) string {
 		if m := reLine.FindStringSubmatch(l); m != nil {
 			for _, n := range names {
 				if strings.EqualFold(m[1], n) {
-					mood := "rolig"
+					mood := w.moods[0]
 					got := strings.ToLower(m[2])
-					for _, x := range moods {
+					for _, x := range w.moods {
 						if strings.Contains(got, x) {
 							mood = x
 							break
@@ -175,7 +127,7 @@ func clean(raw string, names []string) string {
 			continue
 		}
 		if m := reSound.FindStringSubmatch(l); m != nil {
-			out = append(out, "[lyd: "+m[1]+"]")
+			out = append(out, "["+w.sound+": "+m[1]+"]")
 			continue
 		}
 		out = append(out, strings.TrimSpace(l))
@@ -184,7 +136,7 @@ func clean(raw string, names []string) string {
 }
 
 // check tells what a voice program would stumble over.
-func check(text string, names []string) (lines int, odd []string) {
+func check(w *Words, text string, names []string) (lines int, odd []string) {
 	odd = []string{}
 	for i, l := range strings.Split(text, "\n") {
 		if strings.TrimSpace(l) == "" || rePause.MatchString(l) || reSound.MatchString(l) {
@@ -192,7 +144,7 @@ func check(text string, names []string) (lines int, odd []string) {
 		}
 		m := reLine.FindStringSubmatch(l)
 		if m == nil {
-			odd = append(odd, fmt.Sprintf("Linje %d har ingen, der siger den", i+1))
+			odd = append(odd, fmt.Sprintf(w.t("Linje %d har ingen, der siger den", "Nobody says line %d"), i+1))
 			continue
 		}
 		ok := false
@@ -200,7 +152,7 @@ func check(text string, names []string) (lines int, odd []string) {
 			ok = ok || strings.EqualFold(m[1], n)
 		}
 		if !ok {
-			odd = append(odd, fmt.Sprintf("Linje %d: %s er ikke med på holdet", i+1, m[1]))
+			odd = append(odd, fmt.Sprintf(w.t("Linje %d: %s er ikke med på holdet", "Line %d: %s is not in the scene"), i+1, m[1]))
 			continue
 		}
 		lines++
@@ -209,9 +161,9 @@ func check(text string, names []string) (lines int, odd []string) {
 }
 
 type found struct {
-	What string   `json:"hvad"`
-	Who  []string `json:"hvem"`
-	Open bool     `json:"åben"`
+	What string   `json:"what"`
+	Who  []string `json:"who"`
+	Open bool     `json:"open"`
 }
 
 // readMemories takes only what can be trusted: right form, and names that exist.
@@ -223,7 +175,7 @@ func readMemories(raw string, names []string) []found {
 		return out
 	}
 	var v struct {
-		M []found `json:"minder"`
+		M []found `json:"memories"`
 	}
 	if json.Unmarshal([]byte(raw[i:j+1]), &v) != nil {
 		return out

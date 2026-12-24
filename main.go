@@ -55,15 +55,16 @@ type request struct {
 	File   string   `json:"file"`
 	Model  string   `json:"model"`
 	Addr   string   `json:"address"`
+	Lang   string   `json:"lang"`
 	Lines  int      `json:"lines"`
 	On     bool     `json:"on"`
 	Memory bool     `json:"memory"`
 }
 
-func (a *App) cast(who []string) ([]Figure, []string) {
+func (a *App) cast(lang string, who []string) ([]Figure, []string) {
 	var out []Figure
 	names := []string{}
-	for _, f := range figures(a.dir) {
+	for _, f := range figures(a.dir, lang) {
 		if shares([]string{f.Name}, who) > 0 {
 			out = append(out, f)
 			names = append(names, f.Name)
@@ -94,14 +95,18 @@ func (a *App) brain(model string) (Brain, string, error) {
 
 // write makes a new scene, or changes the one on the table.
 func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
+	l := pick(q.Lang)
 	say := func(kind, text string) {
+		if kind == "error" {
+			text = l.say(text)
+		}
 		json.NewEncoder(w).Encode(map[string]string{kind: text})
 		if f, ok := w.(http.Flusher); ok {
 			f.Flush()
 		}
 	}
 	w.Header().Set("Content-Type", "application/x-ndjson")
-	figs, names := a.cast(q.Who)
+	figs, names := a.cast(l.code, q.Who)
 	if len(figs) == 0 {
 		say("error", "Vælg mindst én, der skal være med.")
 		return
@@ -123,7 +128,7 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 	a.s.Model = model
 	var mem []Memory
 	if q.Memory {
-		mem = recall(a.s.Memories, names, 4)
+		mem = recall(a.s.Memories, l.code, names, 4)
 		for _, m := range mem {
 			for i := range a.s.Memories {
 				if a.s.Memories[i].ID == m.ID {
@@ -132,47 +137,53 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 			}
 		}
 	}
-	examples := teach(a.s.Scripts, names, 2)
+	examples := teach(a.s.Scripts, l.code, names, 2)
 	a.save()
 	a.mu.Unlock()
 	if q.Lines < 4 || q.Lines > 40 {
 		q.Lines = 14
 	}
 	if strings.TrimSpace(q.Idea) == "" {
-		q.Idea = "Find selv på noget. Noget helt almindeligt går galt."
+		q.Idea = l.empty
 	}
-	system, user := buildPrompt(figs, mem, examples, q.Idea, q.Lines)
+	firms := readBible(bible(a.dir, l.code))
+	talk := q.Idea
+	for _, m := range mem {
+		talk += " " + m.What
+	}
+	system, user := buildPrompt(l, figs, mem, companies(firms, talk, 4), examples, q.Idea, q.Lines)
 	if strings.TrimSpace(q.Change) != "" && strings.TrimSpace(q.Text) != "" {
-		user = "Her er en scene:\n\n" + q.Text + "\n\nSkriv hele scenen igen med denne rettelse, og lad resten være, som det er:\n" + q.Change
+		user = fmt.Sprintf(l.change, q.Text, q.Change)
 	}
 	raw, e := b.ask(r.Context(), model, system, user, 0.8, func(s string) { say("piece", s) })
 	if e != nil {
 		say("error", e.Error())
 		return
 	}
-	say("text", clean(raw, names))
+	say("text", intoWorld(clean(l, raw, names), firms))
 }
 
 func (a *App) act(r *http.Request, what string, q request) (any, error) {
+	w := pick(q.Lang)
 	switch what {
 	case "tjek":
-		_, names := a.cast(q.Who)
-		n, odd := check(q.Text, names)
+		_, names := a.cast(w.code, q.Who)
+		n, odd := check(w, q.Text, names)
 		return map[string]any{"lines": n, "odd": odd}, nil
 	case "husk": // suggest only; the user decides what is kept
-		_, names := a.cast(q.Who)
+		_, names := a.cast(w.code, q.Who)
 		b, model, e := a.brain(q.Model)
 		if e != nil {
 			return nil, e
 		}
-		system, user := memoryPrompt(q.Text, names)
+		system, user := memoryPrompt(w, q.Text, names)
 		raw, e := b.ask(r.Context(), model, system, user, 0.2, nil)
 		if e != nil {
 			return nil, e
 		}
 		return map[string]any{"found": readMemories(raw, names)}, nil
 	case "skaevt":
-		figs, _ := a.cast(q.Who)
+		figs, _ := a.cast(w.code, q.Who)
 		if len(figs) == 0 {
 			return nil, errors.New("Vælg mindst én, der skal tænke skævt.")
 		}
@@ -180,13 +191,13 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			return nil, errors.New("Det er for langt.")
 		}
 		if strings.TrimSpace(q.Idea) == "" {
-			q.Idea = "noget helt almindeligt fra hverdagen"
+			q.Idea = w.t("noget helt almindeligt fra hverdagen", "something perfectly ordinary")
 		}
 		b, model, e := a.brain(q.Model)
 		if e != nil {
 			return nil, e
 		}
-		system, user := crookedPrompt(figs, q.Idea)
+		system, user := crookedPrompt(w, figs, q.Idea)
 		raw, e := b.ask(r.Context(), model, system, user, 1.0, nil)
 		if e != nil {
 			return nil, e
@@ -205,7 +216,7 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			return nil, errors.New("Den er for lang.")
 		}
 		file := ""
-		for _, f := range figures(a.dir) {
+		for _, f := range figures(a.dir, w.code) {
 			if f.File == q.File {
 				file = f.File
 			} else if strings.EqualFold(f.Name, n) {
@@ -214,15 +225,20 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 		}
 		if file == "" {
 			file = fileName(n)
-			if _, e := os.Stat(filepath.Join(a.dir, "figurer", file)); e == nil {
+			if _, e := os.Stat(filepath.Join(a.dir, w.code, "figurer", file)); e == nil {
 				return nil, errors.New("Navnet ligner en, der er der i forvejen. Vælg et andet.")
 			}
 		}
-		return map[string]string{"ok": n + " er på holdet."}, writeFile(filepath.Join(a.dir, "figurer", file), []byte(q.Text))
+		return map[string]string{"ok": n + " er på holdet."}, writeFile(filepath.Join(a.dir, w.code, "figurer", file), []byte(q.Text))
+	case "bibel":
+		if len(q.Text) > 200000 {
+			return nil, errors.New("Den er for lang.")
+		}
+		return map[string]string{"ok": "Gemt."}, writeFile(biblePath(a.dir, w.code), []byte(q.Text))
 	case "fyr":
-		for _, f := range figures(a.dir) {
+		for _, f := range figures(a.dir, w.code) {
 			if f.File == q.File {
-				return map[string]string{"ok": f.Name + " har pakket sin taske."}, os.Remove(filepath.Join(a.dir, "figurer", f.File))
+				return map[string]string{"ok": f.Name + " har pakket sin taske."}, os.Remove(filepath.Join(a.dir, w.code, "figurer", f.File))
 			}
 		}
 		return nil, errors.New("Den var allerede væk.")
@@ -243,7 +259,7 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			t = strings.Join(strings.Fields(q.Idea), " ")
 		}
 		if t == "" {
-			t = "Uden navn"
+			t = w.say("Uden navn")
 		}
 		if x := []rune(t); len(x) > 80 {
 			t = string(x[:80])
@@ -254,7 +270,7 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 				return map[string]any{"ok": "Gemt.", "id": s.ID}, a.save()
 			}
 		}
-		s := Script{ID: a.s.id(), Title: t, Idea: q.Idea, Who: q.Who, Text: q.Text, At: time.Now()}
+		s := Script{ID: a.s.id(), Lang: w.code, Title: t, Idea: q.Idea, Who: q.Who, Text: q.Text, At: time.Now()}
 		a.s.Scripts = append(a.s.Scripts, s)
 		return map[string]any{"ok": "Lagt i samlingen.", "id": s.ID}, a.save()
 	case "god":
@@ -267,15 +283,15 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			msg["ok"] = "Den lærer de af næste gang."
 		}
 	case "minde":
-		w := strings.TrimSpace(q.What)
-		if w == "" || len([]rune(w)) > 300 {
+		s := strings.TrimSpace(q.What)
+		if s == "" || len([]rune(s)) > 300 {
 			return nil, errors.New("Skriv kort, hvad der skete.")
 		}
-		_, names := a.cast(q.Who)
+		_, names := a.cast(w.code, q.Who)
 		if len(names) == 0 {
 			return nil, errors.New("Nogen skal have været der.")
 		}
-		a.s.Memories = append(a.s.Memories, Memory{ID: a.s.id(), What: w, Who: names, Open: q.On, At: time.Now()})
+		a.s.Memories = append(a.s.Memories, Memory{ID: a.s.id(), Lang: w.code, What: s, Who: names, Open: q.On, At: time.Now()})
 		msg["ok"] = "Det glemmer de ikke."
 	case "luk":
 		for i := range a.s.Memories {
@@ -287,6 +303,8 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 		a.s.Scripts = slices.DeleteFunc(a.s.Scripts, func(x Script) bool { return x.ID == q.ID })
 		a.s.Memories = slices.DeleteFunc(a.s.Memories, func(x Memory) bool { return x.ID == q.ID })
 		msg["ok"] = "Væk."
+	case "sprog":
+		a.s.Lang = w.code
 	case "adresse":
 		q.Addr = strings.TrimSpace(q.Addr)
 		if q.Addr != "" {
@@ -314,9 +332,19 @@ func (a *App) handler(host string) http.Handler {
 		json.NewEncoder(w).Encode(v)
 	}
 	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, r *http.Request) {
-		f := figures(a.dir)
 		a.mu.Lock()
-		b, _ := json.Marshal(map[string]any{"state": a.s, "figures": f, "moods": moods, "version": version, "folder": a.dir})
+		lang := a.s.Lang
+		a.mu.Unlock()
+		if lang == "" { // first time: go by the browser
+			lang = "en"
+			if x := strings.ToLower(r.Header.Get("Accept-Language")); strings.HasPrefix(x, "da") {
+				lang = "da"
+			}
+		}
+		l := pick(lang)
+		f := figures(a.dir, lang)
+		a.mu.Lock()
+		b, _ := json.Marshal(map[string]any{"state": a.s, "figures": f, "moods": l.moods, "lang": lang, "bible": bible(a.dir, lang), "version": version, "folder": a.dir})
 		a.mu.Unlock()
 		w.Header().Set("Content-Type", "application/json")
 		w.Write(b)
@@ -324,7 +352,7 @@ func (a *App) handler(host string) http.Handler {
 	mux.HandleFunc("GET /api/hjerne", func(w http.ResponseWriter, r *http.Request) {
 		b, m, e := a.brain("")
 		if e != nil {
-			send(w, 200, map[string]string{"error": e.Error()})
+			send(w, 200, map[string]string{"error": pick(r.URL.Query().Get("lang")).say(e.Error())})
 			return
 		}
 		send(w, 200, map[string]any{"address": b.Address, "models": b.Models, "model": m, "ollama": b.Ollama})
@@ -341,8 +369,16 @@ func (a *App) handler(host string) http.Handler {
 		}
 		v, e := a.act(r, r.PathValue("what"), q)
 		if e != nil {
-			send(w, 422, map[string]string{"error": e.Error()})
+			send(w, 422, map[string]string{"error": pick(q.Lang).say(e.Error())})
 			return
+		}
+		switch m := v.(type) {
+		case map[string]string:
+			m["ok"] = pick(q.Lang).say(m["ok"])
+		case map[string]any:
+			if s, ok := m["ok"].(string); ok {
+				m["ok"] = pick(q.Lang).say(s)
+			}
 		}
 		send(w, 200, v)
 	})
@@ -378,7 +414,7 @@ func main() {
 	host := fmt.Sprintf("127.0.0.1:%d", *port)
 	ln, e := net.Listen("tcp", host)
 	if e != nil {
-		fmt.Println("Den kører nok allerede på http://" + host)
+		fmt.Println("Den kører nok allerede på / probably running at http://" + host)
 		if !*quiet {
 			openBrowser("http://" + host)
 		}
@@ -387,19 +423,19 @@ func main() {
 	}
 	a := &App{dir: dataDir(), s: State{Scripts: []Script{}, Memories: []Memory{}}}
 	if e = putDefaults(a.dir); e == nil {
-		if _, no := os.Stat(a.file()); os.IsNotExist(no) {
-			school(&a.s)
-			e = a.save()
-		} else {
-			e = readJSON(a.file(), &a.s)
-		}
+		e = readJSON(a.file(), &a.s)
+	}
+	if e == nil {
+		school(&a.s, &danish)
+		school(&a.s, &english)
+		e = a.save()
 	}
 	if e != nil {
-		fmt.Println("Samlingen kunne ikke læses, og den bliver ikke rørt:", a.file(), "\n", e)
+		fmt.Println("Samlingen kunne ikke læses, og den bliver ikke rørt. The collection could not be read and was left alone:", a.file(), "\n", e)
 		time.Sleep(20 * time.Second)
 		return
 	}
-	fmt.Printf("Eggyplot %s\nÅbent på: http://%s\nSamlingen ligger i: %s\nLuk vinduet for at lukke.\n", version, host, a.dir)
+	fmt.Printf("Eggyplot %s\nÅbent på / open at: http://%s\nSamlingen ligger i / files are in: %s\nLuk vinduet for at lukke. Close this window to stop.\n", version, host, a.dir)
 	if !*quiet {
 		openBrowser("http://" + host)
 	}

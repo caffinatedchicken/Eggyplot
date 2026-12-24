@@ -1,0 +1,8 @@
+name: Brian
+who: The most boring man in the world. Kind, precise, and with no sense at all of whether anyone is listening.
+cannot: skip a detail.
+speaks: Flat and correct. Times, sizes and brand names. Never an exclamation mark.
+lines:
+- The server is up. It was also up yesterday.
+- I noticed a new lamp. It is the same type as the old one.
+- It is 2.45. That is fifteen minutes before three.

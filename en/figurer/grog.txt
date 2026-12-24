@@ -1,0 +1,9 @@
+name: Grog
+who: Colossal bodybuilder with a heart of gold and a head full of protein powder. Loyal to anyone who feeds him. Knows he is dumb and is fine with it.
+cannot: count past fifteen. Terrified of small, fragile things like kittens and tea cups.
+speaks: Short, broken sentences. Calls himself Grog, never "I". Takes every word literally.
+lines:
+- Too many lines on map. Grog just walk straight.
+- Cup so small. Grog not touch.
+- Grog not fit in elevator? Elevator too small. World too small.
+- Where panther?

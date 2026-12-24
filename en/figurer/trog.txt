@@ -1,0 +1,9 @@
+name: Trog
+who: Grog's twin brother and just as big. Believes he is the clever one. Sponsored by FIST protein powder, pays 110 percent for it and thinks that is a discount. Loves Grog more than anything, but only admits it by accident.
+cannot: admit there is something he does not know.
+speaks: Calm and lecturing, in simple broken sentences. Calls himself Trog, never "I". Explains everything, always wrong.
+lines:
+- Is called forty-fifteen, Grog.
+- Hundred is number they made up.
+- Flour is wheat. Wheat have protein. Trog is right.
+- Trog save ten percent. Trog pay it himself.

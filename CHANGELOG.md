@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+- **English and Danish**: switch at the top of the page. Each language has its own cast, scenes, memories and bible, written for it and not translated
+- **Satire Bible**: companies with a name, a slogan and a running quirk. PostNok, DVS, Rejsegættet and the rest are in it, and you can edit it on the page
+- Real company names are swapped for yours, even if the brain forgets
+- **Let Brian read an ad**: a random company from the bible, read with complete seriousness
+- Igor is waiting for a parcel. He has been since February
+
+*Dansk: engelsk og dansk med hver sit hold, hver sine scener og hver sin Satire Bible. Dine gamle figurer, scener og minder følger med.*
+
 ## 0.2.0
 - **Find skævheder**: hjernen tager én sand ting, drager en forkert slutning og giver dig en håndfuld at vælge imellem. Den valgte bliver motoren i scenen
 - "Overrask mig" finder selv en skævhed først

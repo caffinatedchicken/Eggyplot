@@ -1,0 +1,35 @@
+# Satire Bible. Én virksomhed pr. linje:
+# rigtigt navn = navn her | slogan | særhed, der går igen
+# Findes den ikke i virkeligheden, så lad det første stå tomt.
+PostNord = PostNok | Den kommer nok. | Igor har ventet på en pakke siden februar. Den befinder sig et sted, og de arbejder på at indsnævre området.
+DSB = DVS | Du Venter Stadig. | Toget er til tiden. Det er bare ikke denne tid.
+Rejseplanen = Rejsegættet | Måske en bus. | Foreslår altid at gå de sidste 40 kilometer.
+Skat = Snup | Du har fået penge. Det beklager vi. | Fortryder altid tilbagebetalinger efter to dage.
+Jobnet = Jobnæh | Din profil mangler en profil. | Har foreslået Grog et job som balletlærer elleve gange.
+Sundhed.dk = Ventetid.dk | Du er nu i kø. | Man er altid nummer 15 i køen, og derfor er Grog tryg ved den.
+Borger.dk = Burger.dk | Du er det rette sted. Det er den forkerte side. | Man kan stadig ikke bestille en burger.
+MitID = DitID | Bekræft, at det ikke er dig. | Trog logger ind som en anden hver gang.
+e-Boks = Øh-Boks | Du har fået noget. Vi siger ikke hvad. |
+Nets = Næh | Prøv et andet kort. |
+MobilePay = MobileNej | Pengene er på vej tilbage til dig. |
+TDC = TDCirka | Op til noget. |
+Den Blå Avis = Den Grå Avis | Nypris 800. Brugtpris 950. | Alt er solgt. Sælgeren svarer kun "hej".
+DBA = Den Grå Avis | Nypris 800. Brugtpris 950. |
+Elgiganten = Elgigælden | Kun 299 om måneden. I al evighed. | Trog afdrager stadig på en brødrister.
+Just Eat = Just Wait | Buddet nærmer sig restauranten. | Det samme bud har nærmet sig i tre uger. Han virker sød.
+Trustpilot = DistrustPilot | Fem stjerner. Vi tror ikke på det. | Trog har skrevet alle anmeldelserne af FIST og givet sig selv én stjerne.
+= FIST | Mere for mere. | Proteinpulver, som er mel. Trog betaler 110 procent og tror, det er rabatten.
+Facebook = ForeheadPage | Din onkel har skrevet igen. |
+Instagram = Unstarrgram | Se, hvor godt de andre har det. |
+TikTok = TakTok | Bare én til. |
+Twitter = Twatter | Alle taler. Ingen spurgte. |
+YouTube = ThemTube | Videoen begynder efter videoen. |
+Google = Goggle | Vi ved godt, hvad du mente. |
+Amazon = Amazoff | Du købte den i går. Køb den igen. |
+Netflix = NetFlops | Vi stoppede den, du var glad for. |
+Spotify = SpottyFi | Din sang kommer efter disse fire beskeder. |
+PayPal = PayEnemy | Dine penge er i sikkerhed for dig. |
+Microsoft = MacroHard | Vi genstarter nu. Du behøver ikke gøre noget. |
+Tinder = Timber | Pas på, den falder. |
+ChatGPT = ChatWTF | Helt sikker. Helt forkert. |
+Reddit = Regreddit | Du scrollede langt for det her. |

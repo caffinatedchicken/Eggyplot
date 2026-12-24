@@ -78,10 +78,11 @@ jobs:
           p() { curl -sf -H "X-Eggy: 1" -H "Origin: $u" -d "$2" $u/api/$1; }
           try/Eggyplot.exe -stille & up
           p minde '{"what":"sofa af pizza","who":["Trog"],"on":true}'
+          p sprog '{"lang":"da"}'
           p figur '{"text":"navn: Con\nhvem: en, Windows ikke kan lide"}'
           taskkill //F //IM Eggyplot.exe; sleep 1
           try/Eggyplot.exe -stille & up
-          curl -sf $u/api/state | python -c "import json,sys;d=json.load(sys.stdin);s=d['state'];assert len(d['figures'])==8 and len(s['scripts'])==7 and s['memories'][0]['what']=='sofa af pizza'"
+          curl -sf $u/api/state | python -c "import json,sys;d=json.load(sys.stdin);s=d['state'];assert d['lang']=='da' and len(d['figures'])==8 and len(s['scripts'])==15 and any(m['what']=='sofa af pizza' for m in s['memories']) and 'PostNok' in d['bible']"
           taskkill //F //IM Eggyplot.exe
           cp README.md CHANGELOG.md LICENSE out/Eggyplot/
       - name: Zip

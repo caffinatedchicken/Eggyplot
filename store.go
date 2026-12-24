@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-//go:embed figurer/*.txt skole/*.txt
+//go:embed da en
 var defaults embed.FS
 
 // Figure is one character. It lives in an ordinary text file, so it can be
@@ -27,6 +27,7 @@ type Figure struct {
 
 type Script struct {
 	ID     int       `json:"id"`
+	Lang   string    `json:"lang,omitempty"` // empty is Danish, from before there were two
 	Title  string    `json:"title"`
 	Idea   string    `json:"idea"`
 	Who    []string  `json:"who"`
@@ -39,6 +40,7 @@ type Script struct {
 // Memory is something that happened. Only those who were there may mention it.
 type Memory struct {
 	ID   int       `json:"id"`
+	Lang string    `json:"lang,omitempty"`
 	What string    `json:"what"`
 	Who  []string  `json:"who"`
 	Open bool      `json:"open"`
@@ -50,6 +52,8 @@ type State struct {
 	Next     int      `json:"next"`
 	Scripts  []Script `json:"scripts"`
 	Memories []Memory `json:"memories"`
+	Lang     string   `json:"lang"`
+	Schooled []string `json:"schooled"`
 	Address  string   `json:"address"`
 	Model    string   `json:"model"`
 }
@@ -94,35 +98,71 @@ func dataDir() string {
 	return d
 }
 
-// putDefaults gives a new user the first cast. It never touches a folder that is already there.
+// putDefaults gives a new user the first cast and the bible, in both languages.
+// It never touches what is already there. Before 0.3 all was Danish, and lay one level up.
 func putDefaults(dir string) error {
-	d := filepath.Join(dir, "figurer")
-	if _, e := os.Stat(d); e == nil {
-		return nil
+	old, now := filepath.Join(dir, "figurer"), filepath.Join(dir, "da", "figurer")
+	if _, e := os.Stat(old); e == nil {
+		if _, e = os.Stat(now); os.IsNotExist(e) {
+			if e = os.MkdirAll(filepath.Dir(now), 0700); e != nil {
+				return e
+			}
+			if e = os.Rename(old, now); e != nil {
+				return e
+			}
+		}
 	}
-	if e := os.MkdirAll(d, 0700); e != nil {
-		return e
-	}
-	es, _ := defaults.ReadDir("figurer")
-	for _, f := range es {
-		b, _ := defaults.ReadFile("figurer/" + f.Name())
-		if e := os.WriteFile(filepath.Join(d, f.Name()), b, 0600); e != nil {
-			return e
+	for _, l := range []string{"da", "en"} {
+		d := filepath.Join(dir, l, "figurer")
+		if _, e := os.Stat(d); os.IsNotExist(e) {
+			if e := os.MkdirAll(d, 0700); e != nil {
+				return e
+			}
+			es, _ := defaults.ReadDir(l + "/figurer")
+			for _, f := range es {
+				b, _ := defaults.ReadFile(l + "/figurer/" + f.Name())
+				if e := os.WriteFile(filepath.Join(d, f.Name()), b, 0600); e != nil {
+					return e
+				}
+			}
+		}
+		if p := biblePath(dir, l); true {
+			if _, e := os.Stat(p); os.IsNotExist(e) {
+				b, _ := defaults.ReadFile(l + "/bibel.txt")
+				if e := os.WriteFile(p, b, 0600); e != nil {
+					return e
+				}
+			}
 		}
 	}
 	return nil
 }
 
-var reName = regexp.MustCompile(`(?im)^\s*navn\s*:\s*(.+?)\s*$`)
+func biblePath(dir, lang string) string { return filepath.Join(dir, lang, "bibel.txt") }
+
+func bible(dir, lang string) string {
+	b, e := os.ReadFile(biblePath(dir, lang))
+	if e != nil || len(b) > 200000 {
+		return ""
+	}
+	return strings.ReplaceAll(strings.TrimPrefix(string(b), "\ufeff"), "\r\n", "\n")
+}
+
+var (
+	errName     = errors.New(`Der mangler en linje, hvor der står "navn: ..."`)
+	errNameForm = errors.New("Navnet må højst være 40 tegn og ikke have tegn som : ( ) [ ]")
+)
+
+var reName = regexp.MustCompile(`(?im)^\s*(?:navn|name)\s*:\s*(.+?)\s*$`)
 
 func figureName(text string) (string, error) {
 	m := reName.FindStringSubmatch(text)
 	if m == nil {
-		return "", errors.New(`Der mangler en linje, hvor der står "navn: ..."`)
+		return "", errName
 	}
 	n := strings.TrimSpace(m[1])
 	if len([]rune(n)) > 40 || strings.ContainsAny(n, `:()[]"<>`) {
-		return "", errors.New("Navnet må højst være 40 tegn og ikke have tegn som : ( ) [ ]")
+		return "", errNameForm
 	}
 	return n, nil
 }
@@ -136,9 +176,9 @@ func fileName(name string) string {
 	return "f-" + s + ".txt" // the prefix keeps clear of names Windows has reserved
 }
 
-func figures(dir string) []Figure {
+func figures(dir, lang string) []Figure {
 	out := []Figure{}
-	d := filepath.Join(dir, "figurer")
+	d := filepath.Join(dir, lang, "figurer")
 	es, _ := os.ReadDir(d)
 	for _, f := range es {
 		if f.IsDir() || !strings.HasSuffix(strings.ToLower(f.Name()), ".txt") {
@@ -169,10 +209,10 @@ func shares(a, b []string) int {
 
 // recall picks a few memories for these characters: unfinished business first,
 // then those most of them share, then the least worn and the newest.
-func recall(ms []Memory, who []string, limit int) []Memory {
+func recall(ms []Memory, lang string, who []string, limit int) []Memory {
 	var out []Memory
 	for _, m := range ms {
-		if shares(m.Who, who) > 0 {
+		if inLang(m.Lang, lang) && shares(m.Who, who) > 0 {
 			out = append(out, m)
 		}
 	}
@@ -197,34 +237,43 @@ func recall(ms []Memory, who []string, limit int) []Memory {
 
 // school gives a new collection some scenes written by hand, so the brain has
 // something to learn from on the first day. The user can delete them.
-func school(s *State) {
-	es, _ := defaults.ReadDir("skole")
+func school(s *State, w *Words) {
+	if slices.Contains(s.Schooled, w.code) || w.code == "da" && slices.ContainsFunc(s.Scripts, func(x Script) bool { return x.School }) {
+		return
+	}
+	s.Schooled = append(s.Schooled, w.code)
+	es, _ := defaults.ReadDir(w.code + "/skole")
 	for _, f := range es {
-		b, _ := defaults.ReadFile("skole/" + f.Name())
+		b, _ := defaults.ReadFile(w.code + "/skole/" + f.Name())
 		head, text, _ := strings.Cut(strings.ReplaceAll(string(b), "\r\n", "\n"), "\n\n")
-		x := Script{ID: s.id(), Good: true, School: true, Text: strings.TrimSpace(text), At: time.Now()}
+		x := Script{ID: s.id(), Lang: w.code, Good: true, School: true, Text: strings.TrimSpace(text), At: time.Now()}
 		for _, l := range strings.Split(head, "\n") {
 			k, v, _ := strings.Cut(l, ":")
-			if k == "titel" {
+			if k == w.title {
 				x.Title = strings.TrimSpace(v)
-			} else if k == "hvem" {
-				for _, w := range strings.Split(v, ",") {
-					x.Who = append(x.Who, strings.TrimSpace(w))
+			} else if k == w.who {
+				for _, n := range strings.Split(v, ",") {
+					x.Who = append(x.Who, strings.TrimSpace(n))
 				}
 			}
 		}
 		s.Scripts = append(s.Scripts, x)
 	}
+	s.Memories = append(s.Memories, Memory{ID: s.id(), Lang: w.code, Open: true, At: time.Now(), Who: []string{"Igor"},
+		What: w.t("Igor har ventet på en pakke fra PostNok siden februar. I pakken er der et nyt overvågningskamera til Brian. Igor har ikke sagt det til ham.",
+			"Igor has waited for a parcel from PostMaybe since February. Inside is a new security camera for Brian. Igor has not told him.")})
 }
+
+func inLang(l, want string) bool { return l == want || l == "" && want == "da" }
 
 // teach picks scenes the user has called good, for the brain to learn the tone
 // from. The user's own come before those that came with the program, and those
 // with the same characters before others. Among equals it is a throw of dice,
 // so that the brain does not learn one scene by heart.
-func teach(ss []Script, who []string, limit int) []string {
+func teach(ss []Script, lang string, who []string, limit int) []string {
 	var good []Script
 	for _, s := range ss {
-		if s.Good {
+		if s.Good && inLang(s.Lang, lang) {
 			good = append(good, s)
 		}
 	}

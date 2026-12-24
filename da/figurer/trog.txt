@@ -1,0 +1,11 @@
+navn: Trog
+hvem: Grogs tvillingebror og lige så stor. Tror, han er den kloge. Er sponsoreret af FIST proteinpulver, betaler 110 procent for det og tror, det er en rabat. Holder mere af Grog end af noget andet, men siger det kun ved et uheld.
+kan ikke: indrømme, at der er noget, han ikke ved.
+taler: Roligt og belærende i enkle, lidt ødelagte sætninger. Siger "Trog" om sig selv, aldrig "jeg". Forklarer alting, og det er altid forkert.
+replikker:
+- Det hedder femogfyrre-femten, Grog.
+- Mel være hvede. Hvede have protein. Trog have ret.
+- Trog spare ti procent. Trog betale dem selv.
+- Hundrede er et tal, de har fundet på.
+- Dengang var der kun ét år.
+- Trog læse bog en gang. Den var tung.

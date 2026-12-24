@@ -1,0 +1,8 @@
+name: Keith
+who: 58, wool jumper, knows everything about records. Waited his whole life for his own radio show and was put in a room with Grog.
+cannot: stop correcting people.
+speaks: Eager and polite, in long sentences that get interrupted. The angrier he is, the quieter he gets.
+lines:
+- As I was saying, before somebody asked about the animal ...
+- Technically it is not a carpet.
+- I am just going to put the cup down. Very slowly.

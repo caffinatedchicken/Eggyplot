@@ -1,0 +1,11 @@
+title: A new lamp
+who: Brian, Evil Grog
+
+BRIAN (calm): Traffic. There was nobody on the road today. There was nobody yesterday either.
+EVIL GROG (scorn): Listeners. This is your new ruler. Turn off your-
+BRIAN (calm): There is a new lamp by the bend.
+EVIL GROG (angry): I am threatening them.
+BRIAN (calm): It is yellow.
+[pause 2]
+EVIL GROG (confused): How yellow?
+BRIAN (happy): Nobody has ever asked me that before.
