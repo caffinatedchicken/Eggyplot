@@ -298,9 +298,10 @@ func TestStoryBecomesScript(t *testing.T) {
 	if !isStory(&danish, "Grog så på koppen.\nHan gik.\nGROG (sur): Nej.", n, 1) || isStory(&danish, "Grog så på koppen.", n, 5) || isStory(&danish, "GROG (sur): Nej.\nTROG (sur): Jo.\nGROG (sur): Nej.\n[pause 2]\nHan gik.", n, 1) {
 		t.Fatal("story")
 	}
-	got := readScene(&danish, `{"lines":[{"who":"Grog","feeling":"sur","says":"Kop så lille."},{"who":"pause","says":""},{"who":"lyd","says":"en dør"},{"who":"Trog","feeling":"stolt","says":"Trog har ret."},{"who":"Gr`, n)
-	if got != "GROG (sur): Kop så lille.\n[pause 2]\n[lyd: en dør]\nTROG (stolt): Trog har ret." {
-		t.Fatal(got)
+	taught := spoken([]string{"GROG (rolig): Hvor panter?\n[pause 2]\nNØRDEN (sur): Som jeg sagde, i 1992-"})
+	got, count := readScene(&danish, `{"lines":[{"who":"Grog","feeling":"sur","says":"Kop så lille."},{"who":"Grog","says":"Trog!"},{"who":"Trog","says":"Hvor panter"},{"who":"Trog","says":"Som jeg sagde i 1992."},{"who":"pause","says":""},{"who":"lyd","says":"en dør"},{"who":"Trog","feeling":"stolt","says":"Trog har ret."},{"who":"Gr`, n, taught)
+	if got != "GROG (sur): Kop så lille.\n[pause 2]\n[lyd: en dør]\nTROG (stolt): Trog har ret." || count != 2 {
+		t.Fatal(got, count)
 	}
 }
 

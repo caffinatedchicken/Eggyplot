@@ -234,7 +234,7 @@ def main(exe):
                 story = "Grog så på koppen.\nDer var stille.\nHvor er panter?\nHan gik.\nIngen sagde noget.\nSå kom Google.\nSlut."
                 scene = json.dumps({"lines": [{"who": "pause"}, {"who": "Grog", "feeling": "sur", "says": "Google [dum] i dag."}, {"who": "pause", "says": ""}, {"who": "pause"},
                     {"who": "sound", "says": "a bell"}, {"who": "lyd", "says": "en klokke"}, {"who": "grog", "feeling": "x", "says": "Google dum i dag!"}, {"who": "Ingen", "says": "x"}, {"who": 1}, {"who": "Trog", "says": "\"Nej.\""}]})
-                for answer in ([story, scene], [story, scene[:-60]], [story, "nej"], [story, story], ["Hej", scene], ["GROG (sur): a\nog så\nGROG (sur): b", scene], [story, scene[:120]]):
+                for answer in ([story, scene], [story, scene[:-60]], [story, "nej"], [story, story], ["Hej", scene], ["GROG (sur): a\nog så\nGROG (sur): b", scene], [story, scene[:120]], [story, scene.replace("Nej.", "RETTET"), scene], [story, scene.replace("Nej.", "Grog!")]):
                     post("skriv", lang=lang, who=["Grog", "Trog"], idea="FIST", lines=8)
                 for who in ([], ["Grog"], ["Grog", "Trog", "Brian", "Igor", "Evil Grog"]):
                     post("lev", lang=lang, who=who)

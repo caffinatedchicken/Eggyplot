@@ -7,7 +7,7 @@
  "end": "\nSkriv 6 nye på rigtigt dansk, hver på højst 35 ord. De skal være konkrete og handle om idéen. Gentag ikke eksemplerne. Svar KUN med JSON:\n{\"thoughts\":[\"Navn: Sand ting. Altså forkert slutning, og hvad han gør ved det.\"]}",
  "engine": "\n\nDen skæve tanke er motoren i scenen. Figuren tror på den i ramme alvor. Hver gang nogen siger imod, finder han et nyt bevis, som gør det endnu mere forkert. Han får aldrig at vide, at det er sjovt. Til sidst virker det på en eller anden måde.",
  "examples": "SCENER, DER VAR GODE. Lær rytmen og tonen af dem. Brug ikke deres emner, ting eller replikker igen:\n",
- "format": "FORM\nSkriv KUN manuskriptet, ingen forklaring og ingen overskrift. Hver linje er én af disse:\nNAVN (følelse): replik\n[pause 2]\n[lyd: noget tungt vælter]\n\nFølelsen er ét af disse ord: %s.\nSlut en replik med en bindestreg -, når den næste afbryder.\n\nSådan ser det ud (det er kun formen, brug ikke indholdet):\nKOKKEN (stolt): Suppen er færdig. Den har stået siden-\nTJENEREN (forvirret): Siden hvornår?\n[pause 2]\nKOKKEN (hvisker): ... Tirsdag.\n[lyd: en ske falder på gulvet]\n",
+ "format": "FORM\nSkriv KUN manuskriptet, ingen forklaring og ingen overskrift. Hver linje er én af disse:\nNAVN (følelse): replik\n[pause 2]\n[lyd: noget tungt vælter]\n\nFølelsen er ét af disse ord: %s.\nSlut en replik med en bindestreg -, når den næste afbryder.\n\nSådan ser det ud (det er kun formen, brug ikke indholdet):\n{A} (stolt): Suppen er færdig. Den har stået siden-\n{B} (forvirret): Siden hvornår?\n[pause 2]\n{A} (hvisker): ... Tirsdag.\n[lyd: en ske falder på gulvet]\n",
  "idea": "Idéen er: ",
  "mark": "Skæv tanke:",
  "memory": "Du fører logbog over en radiostation. Læs scenen, og find højst 3 ting, der er værd at huske næste gang, for eksempel noget, der blev lovet, ødelagt, bestilt eller aldrig løst. Skriv kun, hvad der faktisk sker i scenen, på dansk. Svar KUN med JSON på denne form:\n{\"memories\":[{\"what\":\"Grog bestilte hundrede pizzaer\",\"who\":[\"Grog\"],\"open\":true}]}\n\"open\" er true, hvis det ikke er løst endnu. \"who\" må kun være disse navne: ",
@@ -55,6 +55,7 @@
   "last": " Det er det sidste, der bliver sagt i dag. Gør det kort.",
   "avoid": "Sig og gør IKKE noget i retning af: ",
   "silent": "%s siger ingenting",
-  "asForm": "\n\nSkriv scenen som JSON, én ting ad gangen, og intet andet:\n{\"lines\":[{\"who\":\"navn\",\"feeling\":\"følelse\",\"says\":\"replik\"}]}\n\"who\" er den, der taler: %s. Eller \"pause\", hvor \"says\" er tom. Eller \"lyd\", hvor \"says\" er det, man hører.\n\"says\" er kun ord, der bliver sagt højt. Fortæl aldrig, hvad nogen gør. Sig ikke det samme to gange."
+  "asForm": "\n\nSkriv scenen som JSON, én ting ad gangen, og intet andet:\n{\"lines\":[{\"who\":\"navn\",\"feeling\":\"følelse\",\"says\":\"replik\"}]}\n\"who\" er den, der taler: %s. Eller \"pause\", hvor \"says\" er tom. Eller \"lyd\", hvor \"says\" er det, man hører.\n\"says\" er kun ord, der bliver sagt højt. Fortæl aldrig, hvad nogen gør. Sig ikke det samme to gange.",
+  "about": "\n\nScenen handler om: %s\nDe taler om netop det fra første replik, og noget går galt med det. \"says\" er en hel sætning, aldrig kun et navn."
  }
 }

@@ -7,7 +7,7 @@
  "end": "\nWrite 6 new ones, 35 words each at most. Make them concrete and about the idea. Do not repeat the examples. Answer ONLY with JSON:\n{\"thoughts\":[\"Name: True thing. So wrong conclusion, and what he does about it.\"]}",
  "engine": "\n\nThe crooked thought is the engine of the scene. The character believes it in deadly earnest. Every time someone objects, he finds new proof that makes it even more wrong. Nobody ever tells him it is funny. In the end it somehow works.",
  "examples": "SCENES THAT WORKED. Learn the rhythm and tone. Do not reuse their subjects, things or lines:\n",
- "format": "FORM\nWrite ONLY the script, no explanation and no heading. Each line is one of these:\nNAME (feeling): line\n[pause 2]\n[sound: something heavy falls over]\n\nThe feeling is one of these words: %s.\nEnd a line with a hyphen - when the next one interrupts.\n\nIt looks like this (only the form, do not use the content):\nTHE COOK (proud): The soup is ready. It has been standing since-\nTHE WAITER (confused): Since when?\n[pause 2]\nTHE COOK (whispers): ... Tuesday.\n[sound: a spoon drops on the floor]\n",
+ "format": "FORM\nWrite ONLY the script, no explanation and no heading. Each line is one of these:\nNAME (feeling): line\n[pause 2]\n[sound: something heavy falls over]\n\nThe feeling is one of these words: %s.\nEnd a line with a hyphen - when the next one interrupts.\n\nIt looks like this (only the form, do not use the content):\n{A} (proud): The soup is ready. It has been standing since-\n{B} (confused): Since when?\n[pause 2]\n{A} (whispers): ... Tuesday.\n[sound: a spoon drops on the floor]\n",
  "idea": "The idea is: ",
  "mark": "Crooked thought:",
  "memory": "You keep the log of a radio station. Read the scene and find at most 3 things worth remembering next time, such as something promised, broken, ordered or never settled. Only write what really happens in the scene, in English. Answer ONLY with JSON in this form:\n{\"memories\":[{\"what\":\"Grog ordered a hundred pizzas\",\"who\":[\"Grog\"],\"open\":true}]}\n\"open\" is true if it is not settled yet. \"who\" may only be these names: ",
@@ -55,6 +55,7 @@
   "last": " This is the last thing said today. Keep it short.",
   "avoid": "Do NOT say or do anything like: ",
   "silent": "%s says nothing",
-  "asForm": "\n\nWrite the scene as JSON, one thing at a time, and nothing else:\n{\"lines\":[{\"who\":\"name\",\"feeling\":\"feeling\",\"says\":\"line\"}]}\n\"who\" is the one speaking: %s. Or \"pause\", with \"says\" empty. Or \"sound\", with \"says\" being what is heard.\n\"says\" is only words spoken out loud. Never tell what someone does. Do not say the same thing twice."
+  "asForm": "\n\nWrite the scene as JSON, one thing at a time, and nothing else:\n{\"lines\":[{\"who\":\"name\",\"feeling\":\"feeling\",\"says\":\"line\"}]}\n\"who\" is the one speaking: %s. Or \"pause\", with \"says\" empty. Or \"sound\", with \"says\" being what is heard.\n\"says\" is only words spoken out loud. Never tell what someone does. Do not say the same thing twice.",
+  "about": "\n\nThe scene is about: %s\nThey talk about exactly that from the first line, and something goes wrong with it. \"says\" is a whole sentence, never just a name."
  }
 }

@@ -38,7 +38,13 @@ func buildPrompt(w *Words, figs []Figure, mem []Memory, firms []Firm, examples [
 		}
 		b.WriteString("---\n\n")
 	}
-	fmt.Fprintf(&b, w.format, strings.Join(w.moods, ", "))
+	// The example uses the names in this scene. With invented ones, a cook and a
+	// waiter kept walking into other people's scenes.
+	one, two := "GROG", "BRIAN"
+	if len(figs) > 0 {
+		one, two = strings.ToUpper(figs[0].Name), strings.ToUpper(figs[len(figs)-1].Name)
+	}
+	b.WriteString(strings.NewReplacer("{A}", one, "{B}", two).Replace(fmt.Sprintf(w.format, strings.Join(w.moods, ", "))))
 	if strings.Contains(idea, w.mark) {
 		idea += w.engine
 	}
@@ -157,7 +163,7 @@ func check(w *Words, text string, names []string) (lines int, odd []string) {
 			ok = ok || strings.EqualFold(m[1], n)
 		}
 		if !ok {
-			odd = append(odd, fmt.Sprintf(w.t("Linje %d: %s er ikke med på holdet", "Line %d: %s is not in the scene"), i+1, m[1]))
+			odd = append(odd, fmt.Sprintf(w.t("Linje %d: %s er ikke valgt til scenen", "Line %d: %s is not in the scene"), i+1, m[1]))
 			continue
 		}
 		lines++
@@ -227,7 +233,8 @@ var reItem = regexp.MustCompile(`\{[^{}]*\}`)
 
 // readScene turns the form into a script. It goes item by item, so an answer
 // that was cut off in the middle can still be used.
-func readScene(w *Words, raw string, names []string) string {
+// Lines that are only a name, or copied from the scenes it has learned from, are left out.
+func readScene(w *Words, raw string, names, taught []string) (string, int) {
 	var out, said []string
 	for _, x := range reItem.FindAllString(reThink.ReplaceAllString(raw, ""), -1) {
 		var v struct{ Who, Feeling, Says string }
@@ -240,7 +247,7 @@ func readScene(w *Words, raw string, names []string) string {
 			if len(out) > 0 && !strings.HasPrefix(out[len(out)-1], "[pause") {
 				out = append(out, "[pause 2]")
 			}
-		case !speech(says) || stale(says, said):
+		case !speech(says) || stale(says, said) || copied(says, names, taught):
 		case v.Who == w.sound:
 			out = append(out, "["+w.sound+": "+says+"]")
 		default:
@@ -253,7 +260,33 @@ func readScene(w *Words, raw string, names []string) string {
 		}
 	}
 	if len(said) < 2 {
-		return ""
+		return "", 0
 	}
-	return strings.Join(out, "\n")
+	return strings.Join(out, "\n"), len(said)
+}
+
+func copied(says string, names, taught []string) bool {
+	bare := strings.Trim(says, " .,!?:…-")
+	for _, n := range names {
+		if strings.EqualFold(bare, n) {
+			return true
+		}
+	}
+	for _, x := range taught {
+		if strings.EqualFold(bare, strings.Trim(x, " .,!?:…-")) {
+			return true
+		}
+	}
+	return stale(says, taught)
+}
+
+// spoken gives every line that is said in some scenes.
+func spoken(scenes []string) []string {
+	var out []string
+	for _, l := range strings.Split(strings.Join(scenes, "\n"), "\n") {
+		if m := reLine.FindStringSubmatch(l); m != nil {
+			out = append(out, m[3])
+		}
+	}
+	return out
 }
