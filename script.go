@@ -65,8 +65,60 @@ SÅDAN BLIVER DET SJOVT
 		b.WriteString("---\n\n")
 	}
 	fmt.Fprintf(&b, "FORM\n"+format, moodList())
+	if strings.Contains(idea, crookedMark) {
+		idea += "\n\nDen skæve tanke er motoren i scenen. Figuren tror på den i ramme alvor. Hver gang nogen siger imod, finder han et nyt bevis, som gør det endnu mere forkert. Han får aldrig at vide, at det er sjovt. Til sidst virker det på en eller anden måde."
+	}
 	user = fmt.Sprintf("Skriv en scene på cirka %d linjer. Idéen er:\n%s", lines, idea)
 	return b.String(), user
+}
+
+const crookedMark = "Skæv tanke:"
+
+// crookedPrompt asks for wrong conclusions, not for jokes. A small model is bad
+// at being funny on demand, but good at being wrong in a certain way.
+func crookedPrompt(figs []Figure, idea string) (string, string) {
+	var b strings.Builder
+	b.WriteString(`Du finder skæve tanker til figurer i en radiokomedie. En skæv tanke er IKKE en vittighed. Den er lavet sådan:
+1. Tag én ting, der er SAND og helt almindelig.
+2. Drag en slutning, der lyder logisk, men er helt forkert.
+3. Figuren tror på den og begynder at leve efter den.
+
+Gode skæve tanker:
+- Trog: Der er protein i hvede. Mel er hvede. Altså er en bolle styrketræning, og bageren er et fitnesscenter.
+- Grog: Rabatten er på 110 procent. Altså skal man betale 110 procent, og så sparer man alle pengene.
+- Nørden: Pladen bliver mere værd, når ingen har rørt den. Altså må ingen høre den, heller ikke ham selv.
+- Brian: Et stoppet ur viser rigtigt to gange i døgnet. Altså har han købt tolv, så det passer hver time.
+
+Brug kun disse figurer:
+`)
+	for _, f := range figs {
+		b.WriteString("\n" + strings.TrimSpace(f.Text) + "\n")
+	}
+	b.WriteString(`
+Skriv 6 nye på rigtigt dansk, hver på højst 35 ord. De skal være konkrete og handle om idéen. Gentag ikke eksemplerne. Svar KUN med JSON:
+{"tanker":["Navn: Sand ting. Altså forkert slutning, og hvad han gør ved det."]}`)
+	return b.String(), "Idéen er: " + idea
+}
+
+func readCrooked(raw string) []string {
+	raw = reThink.ReplaceAllString(raw, "")
+	out := []string{}
+	i, j := strings.Index(raw, "{"), strings.LastIndex(raw, "}")
+	if i < 0 || j < i {
+		return out
+	}
+	var v struct {
+		T []string `json:"tanker"`
+	}
+	if json.Unmarshal([]byte(raw[i:j+1]), &v) != nil {
+		return out
+	}
+	for _, t := range v.T {
+		if t = strings.Join(strings.Fields(t), " "); t != "" && len([]rune(t)) <= 400 {
+			out = append(out, t)
+		}
+	}
+	return out[:min(len(out), 8)]
 }
 
 func memoryPrompt(text string, names []string) (string, string) {

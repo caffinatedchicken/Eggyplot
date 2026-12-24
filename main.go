@@ -171,6 +171,31 @@ func (a *App) act(r *http.Request, what string, q request) (any, error) {
 			return nil, e
 		}
 		return map[string]any{"found": readMemories(raw, names)}, nil
+	case "skaevt":
+		figs, _ := a.cast(q.Who)
+		if len(figs) == 0 {
+			return nil, errors.New("Vælg mindst én, der skal tænke skævt.")
+		}
+		if len(q.Idea) > 4000 {
+			return nil, errors.New("Det er for langt.")
+		}
+		if strings.TrimSpace(q.Idea) == "" {
+			q.Idea = "noget helt almindeligt fra hverdagen"
+		}
+		b, model, e := a.brain(q.Model)
+		if e != nil {
+			return nil, e
+		}
+		system, user := crookedPrompt(figs, q.Idea)
+		raw, e := b.ask(r.Context(), model, system, user, 1.0, nil)
+		if e != nil {
+			return nil, e
+		}
+		t := readCrooked(raw)
+		if len(t) == 0 {
+			return nil, errors.New("Hjernen tænkte så skævt, at det ikke kunne læses. Prøv igen.")
+		}
+		return map[string]any{"thoughts": t}, nil
 	case "figur":
 		n, e := figureName(q.Text)
 		if e != nil {
