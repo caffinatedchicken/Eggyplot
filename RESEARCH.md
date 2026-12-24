@@ -76,6 +76,14 @@ Read the same evening. Ideas only, no code: [Coopanion](https://github.com/Pal-A
 6. **One catchphrase each per scene.** Ordinary code counts lines that copy the character file, and asks for another after the first. "Where panther?" is funny once.
 7. **Shape and subjects.** Look at the opening as well as the letters, and give subjects to stay off instead of whole lines.
 
+## Third round: things we had not solved
+Christmas Eve, close to midnight. Read in part, not run. [Kazusa](https://github.com/f1yingbanana/kazusa) (Apache 2.0), [Horde Studio](https://github.com/ddkhan24/hordestudio) (no licence file seen, ideas only), [Mimir's Memory Hub](https://github.com/Kronic90/Mimirs-Memory-Hub) (noncommercial, ideas only).
+
+- **They go round in circles.** In Kazusa people *leave*. When the talk repeats itself, a character can lose interest and drift away. We only ever ask who speaks next, never who has had enough.
+- **They sound alike.** Kazusa ends the prompt with who the character is, and asks it to look at its own last lines and leave out whatever it keeps saying. The others' words stay theirs.
+- **Why "Where panther?" sticks.** Horde Studio puts words to it: a phrase that comes back often enough starts to look like proof of how the character talks. So a repeat is not only dull, it teaches.
+- **Memories that bend.** In Mimir the feeling of a memory shifts a little each time it is recalled, and the original is kept beside it. For comedy that is a gift: the cup Grog broke gets bigger every time he tells it, and Brian has the measurements.
+
 ## Not for us
 - **Perchance as a brain.** perchance-api drives a real browser because direct requests are blocked. It can break any day, and the characters' secrets would leave the house.
 - **Asking the model what to remember.** It doubles the calls, and on a small model without a graphics card each one takes many seconds. Keywords first. Embeddings only if keywords turn out not to be enough.
