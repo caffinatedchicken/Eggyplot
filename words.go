@@ -208,8 +208,8 @@ func mentions(text, name string) bool {
 	return regexp.MustCompile(`(^|[^\p{L}\d])` + regexp.QuoteMeta(n) + `(s|'s|’s)?($|[^\p{L}\d])`).MatchString(t)
 }
 
-// companies picks the ones that are talked about, and fills up with a few
-// others, so the brain is not handed the whole book each time.
+// companies picks the ones that are talked about. Only when there are none does
+// it draw two at random: a small brain wants to use everything it is handed.
 func companies(all []Firm, talk string, limit int) []Firm {
 	var out, rest []Firm
 	for _, f := range all {
@@ -219,9 +219,12 @@ func companies(all []Firm, talk string, limit int) []Firm {
 			rest = append(rest, f)
 		}
 	}
+	if len(out) > 0 {
+		return out[:min(limit, len(out))]
+	}
 	rand.Shuffle(len(rest), func(i, j int) { rest[i], rest[j] = rest[j], rest[i] })
 	for _, f := range rest {
-		if len(out) >= limit {
+		if len(out) >= min(limit, 2) {
 			break
 		}
 		out = append(out, f)

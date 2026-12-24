@@ -117,6 +117,9 @@ func TestBible(t *testing.T) {
 	if got := companies(f, "noget med skat og FIST", 2); len(got) != 2 || got[0].name != "Snup" || got[1].name != "FIST" {
 		t.Fatal(got)
 	}
+	if got := companies(f, "en kop te", 4); len(got) != 2 {
+		t.Fatal(got)
+	}
 	if got := intoWorld("x Skat", nil); got != "x Skat" {
 		t.Fatal(got)
 	}
