@@ -204,6 +204,9 @@ func readTurn(raw string, w *Words, name string, firms []Firm) (Turn, bool) {
 		t.Does = strings.TrimSpace(string(r[len([]rune(name)):]))
 	}
 	t.Does = strings.TrimRight(reSelf.ReplaceAllString(t.Does, ""), ". ")
+	if r := []rune(t.Does); len(r) > 1 && unicode.IsUpper(r[0]) && unicode.IsLower(r[1]) {
+		t.Does = strings.ToLower(string(r[0])) + string(r[1:])
+	}
 	if !speech(t.Does) {
 		t.Does = ""
 	}

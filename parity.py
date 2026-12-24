@@ -217,7 +217,7 @@ def main(exe):
             {"thought": "x", "feeling": "rolig", "does": "jeg kigger på uret", "says": "Trog ringede og spurgte til dig i går."},
             {"thought": "x", "feeling": "sad", "does": "", "says": "..."},
             {"thought": "x", "feeling": "", "does": "...", "says": "Klokken er tre, Grog!"},
-            {"thought": "x", "feeling": "glad", "does": "I put the cup down", "says": "\"Nej\""},
+            {"thought": "x", "feeling": "glad", "does": "I Put the cup down", "says": "\"Nej\""},
             {"thought": "", "feeling": "glad", "says": "Hvad siger Trog og Evil Grog til det med koppen?"})] + ["nej", '{"says":1}', "<think>x</think>{}"]
         for dialect in ("ollama", "lm"):
             for lang in ("da", "en"):
