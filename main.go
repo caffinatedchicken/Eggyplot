@@ -2,6 +2,7 @@
 package main
 
 import (
+	"context"
 	_ "embed"
 	"encoding/json"
 	"errors"
@@ -156,12 +157,40 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 	if strings.TrimSpace(q.Change) != "" && strings.TrimSpace(q.Text) != "" {
 		user = fmt.Sprintf(l.change, q.Text, q.Change)
 	}
-	raw, e := b.ask(r.Context(), model, system, user, 0.8, nil, 1800, func(s string) { say("piece", s) })
-	if e != nil {
+	ctx, stop := context.WithCancel(r.Context())
+	defer stop()
+	sofar, lost := "", false
+	raw, e := b.ask(ctx, model, system, user, 0.8, nil, 1800, func(s string) {
+		if lost {
+			return
+		}
+		sofar += s
+		say("piece", s)
+		if strings.Contains(s, "\n") && isStory(l, sofar, names, 5) {
+			lost = true
+			stop()
+		}
+	})
+	if e != nil && !lost {
 		say("error", e.Error())
 		return
 	}
-	say("text", intoWorld(clean(l, raw, names), firms))
+	text := clean(l, raw, names)
+	if lost || isStory(l, raw, names, 1) {
+		// It is telling a story, and nobody says the lines. Small brains do
+		// that. Asked in a form, they can only answer with who says what.
+		say("again", "1")
+		if raw, e = b.ask(r.Context(), model, system, user+fmt.Sprintf(l.live["asForm"], strings.Join(names, ", ")), 0.8, sceneForm(l, names, q.Lines), 1800, nil); e != nil {
+			say("error", e.Error())
+			return
+		}
+		if t := readScene(l, raw, names); t != "" {
+			text = t
+		} else {
+			text = clean(l, raw, names)
+		}
+	}
+	say("text", intoWorld(text, firms))
 }
 
 func (a *App) act(r *http.Request, what string, q request) (any, error) {

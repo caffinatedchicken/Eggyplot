@@ -293,6 +293,17 @@ func TestStaleAndLeaks(t *testing.T) {
 	}
 }
 
+func TestStoryBecomesScript(t *testing.T) {
+	n := []string{"Grog", "Trog"}
+	if !isStory(&danish, "Grog så på koppen.\nHan gik.\nGROG (sur): Nej.", n, 1) || isStory(&danish, "Grog så på koppen.", n, 5) || isStory(&danish, "GROG (sur): Nej.\n[pause 2]\nHan gik.", n, 1) {
+		t.Fatal("story")
+	}
+	got := readScene(&danish, `{"lines":[{"who":"Grog","feeling":"sur","says":"Kop så lille."},{"who":"pause","says":""},{"who":"lyd","says":"en dør"},{"who":"Trog","feeling":"stolt","says":"Trog har ret."},{"who":"Gr`, n)
+	if got != "GROG (sur): Kop så lille.\n[pause 2]\n[lyd: en dør]\nTROG (stolt): Trog har ret." {
+		t.Fatal(got)
+	}
+}
+
 func TestNext(t *testing.T) {
 	n := []string{"Evil Grog", "Grog", "Trog"}
 	w := map[string]int{"Evil Grog": 0, "Grog": 1, "Trog": -1}
