@@ -10,6 +10,6 @@ for n,(l,who,k,idea) in enumerate([
  ("en",["Igor","Brian"],12,"Igor asks PostMaybe about the parcel"),
  ("da",["Igor","Brian"],12,"Igor ringer til PostNord om pakken"),
  ("da",["Grog","Trog"],12,"Trog vil låne penge i Elgiganten til en brødrister")]):
-    t=time.time(); ls=[json.loads(x) for x in post("skriv",{"lang":l,"who":who,"idea":idea,"lines":k,"mem":True}).splitlines() if x]
+    t=time.time(); ls=[json.loads(x) for x in post("skriv",{"lang":l,"who":who,"idea":idea,"lines":k,"memory":True}).splitlines() if x]
     print("OUT",n,l,"==",idea[:60],f"{time.time()-t:.0f}s")
     for x in "".join(x.get("text","")+x.get("error","") for x in ls if x.get("text") or x.get("error")).split("\n"): print("OUT",n,x,flush=True)
