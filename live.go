@@ -247,7 +247,11 @@ func stale(s string, old []string) bool {
 		for k, x := range a {
 			common += min(x, b[k])
 		}
-		if 40*common > 13*(n+m) {
+		limit := 13
+		if n+m < 40 { // "There is no panther" is an answer to "Where panther?", not the same
+			limit = 16
+		}
+		if 40*common > limit*(n+m) {
 			return true
 		}
 	}
@@ -409,6 +413,7 @@ func (a *App) live(rw http.ResponseWriter, r *http.Request, q request) {
 		}
 		send(v)
 	}
+	own, used := signatures(figs), map[string]bool{}
 	waited := map[string]int{}
 	for i, n := range names {
 		waited[n] = i - len(names)
@@ -448,11 +453,12 @@ func (a *App) live(rw http.ResponseWriter, r *http.Request, q request) {
 			}
 			t = v
 			known := plan.Place + " " + strings.Join(seen, " ") + " " + strings.Join(names, " ")
-			good = !(t.Says == "" && quiet) && !stale(t.Says, said) && !leaks(t.Says, notes[n].Hides, known)
+			good = !(t.Says == "" && quiet) && !stale(t.Says, said) && !leaks(t.Says, notes[n].Hides, known) && !(used[n] && parrots(t.Says, own[n]))
 		}
 		if !good {
 			t.Says = "" // better silent than the same again, or the secret
 		}
+		used[n] = used[n] || t.Says != "" && parrots(t.Says, own[n])
 		if stale(t.Does, did) {
 			t.Does = ""
 		}

@@ -147,7 +147,7 @@ def main(exe):
         page = [call(r[0], "GET", "/") for r in run.values()]
         assert page[0] == page[1] and page[0][0] == 200
         s = both("GET", "/api/state")[0][1][0]
-        assert len(s["state"]["scripts"]) == 15 and s["lang"] == "da"
+        assert len(s["state"]["scripts"]) == 17 and s["lang"] == "da"
         both("GET", "/api/state", headers={"Accept-Language": "fr"})
         both("GET", "/api/hjerne?lang=en")
         for h in ({"Host": "evil.example"}, {"Origin": "https://evil.example"}, {"X-Eggy": ""}):
@@ -218,6 +218,7 @@ def main(exe):
             {"thought": "x", "feeling": "sad", "does": "", "says": "..."},
             {"thought": "x", "feeling": "", "does": "...", "says": "Klokken er tre, Grog!"},
             {"thought": "x", "feeling": "glad", "does": "I Put the cup down", "says": "\"Nej\""},
+            {"thought": "x", "feeling": "sur", "says": "Hvor panter? Where panther?"}, {"thought": "x", "says": "Kop så lille. Cup so small."}, {"thought": "x", "says": "Serveren er oppe. The server is up."},
             {"thought": "", "feeling": "glad", "says": "Hvad siger Trog og Evil Grog til det med koppen?"})] + ["nej", '{"says":1}', "<think>x</think>{}"]
         for dialect in ("ollama", "lm"):
             for lang in ("da", "en"):
@@ -234,7 +235,9 @@ def main(exe):
                 story = "Grog så på koppen.\nDer var stille.\nHvor er panter?\nHan gik.\nIngen sagde noget.\nSå kom Google.\nSlut."
                 scene = json.dumps({"lines": [{"who": "pause"}, {"who": "Grog", "feeling": "sur", "says": "Google [dum] i dag."}, {"who": "pause", "says": ""}, {"who": "pause"},
                     {"who": "sound", "says": "a bell"}, {"who": "lyd", "says": "en klokke"}, {"who": "grog", "feeling": "x", "says": "Google dum i dag!"}, {"who": "Ingen", "says": "x"}, {"who": 1}, {"who": "Trog", "says": "\"Nej.\""}]})
-                for answer in ([story, scene], [story, scene[:-60]], [story, "nej"], [story, story], ["Hej", scene], ["GROG (sur): a\nog så\nGROG (sur): b", scene], [story, scene[:120]], [story, scene.replace("Nej.", "RETTET"), scene], [story, scene.replace("Nej.", "Grog!")]):
+                twice = json.dumps({"lines": [{"who": "Grog", "says": x} for x in ("Hvor panter?", "Kop så lille.", "Where panther?", "Cup so small.", "Grog sidde ned nu.")]})
+                for answer in ([story, twice], [story, scene], [story, scene[:-60]], [story, "nej"], [story, story], ["Hej", scene], ["GROG (sur): a\nog så\nGROG (sur): b", scene], [story, scene[:120]], [story, scene.replace("Nej.", "RETTET"), scene], [story, scene.replace("Nej.", "Grog!")], [story, scene.replace("Nej.", "TROG (sur): Nej [du].")],
+                               ["GROG (sad): Grog (sur): a b\n[TROG]: c\n[lyd: GROG: d]\n[sound: bell: x]\n[Trog (glad)]: e\nTROG: TROG: TROG: f"]):
                     post("skriv", lang=lang, who=["Grog", "Trog"], idea="FIST", lines=8)
                 for who in ([], ["Grog"], ["Grog", "Trog", "Brian", "Igor", "Evil Grog"]):
                     post("lev", lang=lang, who=who)
@@ -255,6 +258,19 @@ def main(exe):
         post("slet", id=3)
         before = both("GET", "/api/state")
         assert before[0][1][0]["lang"] == "en"
+
+        # Pack it up, and bring a copy in.
+        kopi = both("GET", "/api/kopi")[0][1][0]
+        assert len(kopi["scripts"]) > 10 and "Grog" in str(kopi["figures"])
+        extra = {**kopi, "scripts": kopi["scripts"] + [{"text": "GROG (sur): NY", "who": ["Grog"], "lang": "en", "good": True}, {"text": " "}, {"text": "x" * 100001}],
+                 "memories": [{"what": "Ny ting", "who": ["Grog"], "open": True}, {"what": "uden nogen"}, {"what": "y" * 301, "who": ["Grog"]}],
+                 "figures": {"da": ["navn: Ny\nhvem: x", "navn: Brian\nhvem: rettet", "ingen", "navn: ../x"], "en": None, "fr": ["name: No"]}, "bibles": {"da": "A = B", "en": "C = D"}}
+        for c in (extra, extra, kopi, None, [], {}, {"eggyplot": 2}, {"eggyplot": 1}, {"eggyplot": "1"}, {"eggyplot": 1, "scripts": [1]}, {"eggyplot": 1, "scripts": [{"who": [1]}]}, {"eggyplot": 1, "bibles": {"da": 1}}, {"eggyplot": 1, "memories": {}}):
+            post("hentind", lang="en", copy=c)
+        for b in (b"[]", b"nej"):
+            both("POST", "/api/hentind", b)
+        both("GET", "/api/kopi")
+        before = both("GET", "/api/state")
 
         # Swap the folders: each must be able to go on where the other left off.
         down()

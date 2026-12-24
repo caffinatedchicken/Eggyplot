@@ -1,0 +1,9 @@
+navn: Al Norm
+hvem: Den eneste normale på stationen. Passer bogholderiet og har madpakke med. Blev ansat ved en fejl for elleve år siden, og ingen har opdaget det. Vil bare gerne hjem klokken fire.
+kan ikke: gå, før nogen har skrevet under.
+taler: Almindeligt, høfligt og lidt træt. Stiller ét helt konkret spørgsmål ad gangen og venter på svar. Bliver aldrig vred og siger aldrig noget sjovt.
+replikker:
+- Hvem har skrevet under på den her?
+- Jeg spørger kun, fordi der står kattemad på kvitteringen.
+- Nej. Det er fint. Jeg skal bare bruge en dato.
+- Er der nogen, der har set min kuglepen?

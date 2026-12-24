@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.0
+- **Al Norm** has been hired. He is the only normal person at the station and he needs a signature. If you already have a cast he joins it by himself, once. Fire him and he stays fired
+- **One catchphrase each**: in a living scene, and when a scene has to be asked for again, a character may use one of its own example lines, not three. In an ordinary scene the brain is asked to make up new ones
+
+*Dansk: Al Norm er ansat, og "Hvor panter?" er sjov én gang.*
+
+## 0.5.5
+- **Take it with you**: *Save a copy* puts scenes, memories, characters and the Satire Bible in one file. *Bring a copy in* adds what is missing somewhere else. Nothing is deleted, and characters you have changed yourself are left alone
+
+*Dansk: Gem en kopi og Hent en kopi ind. Alt ligger i én fil, du kan sende til dig selv.*
+
+## 0.5.4
+- `GROG (happy): Grog (proud): We won` becomes `GROG (proud): We won`, and `[GROG]: Who is there?` is a line again
+
+*Dansk: navnet står kun én gang foran en replik.*
+
 ## 0.5.3
 - When a small brain needs a second try, it no longer gets to copy the example scenes, a name alone no longer counts as a line, and it is reminded what the scene is about
 

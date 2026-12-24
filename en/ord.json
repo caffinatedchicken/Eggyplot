@@ -26,7 +26,7 @@
   "shouts"
  ],
  "name": "name",
- "only": "Rules: Only the characters below may speak. Use their names exactly as written. No real, living people. Write in English.\n\nCHARACTERS\n",
+ "only": "Rules: Only the characters below may speak. Use their names exactly as written. No real, living people. Write in English. The lines under each character only show how they sound. Make up new ones.\n\nCHARACTERS\n",
  "open": "still not settled",
  "rules": "You write short, funny scenes in English for a silly radio station.\n\nWHAT MAKES IT FUNNY\n- Nobody knows they are funny. They mean every word.\n- Short lines. Under ten words if you can.\n- Everyone has one thing they cannot do. Let it ruin things for them.\n- Build on what was just said. Do not change the subject.\n- A pause right after something stupid is funnier than an explanation. Never explain a joke.\n- Two sounds at most in the whole scene, and only ordinary things you can hear.\n- End on one short line that turns everything around: a little touching, or completely mad.\n\n",
  "sound": "sound",
@@ -47,7 +47,7 @@
   "place": "THE PLACE: ",
   "others": "THE OTHERS:\n",
   "remember": "WHAT YOU REMEMBER:\n",
-  "turn": "Answer ONLY with JSON:\n\"thought\": what you think, under 15 words if you can. Nobody hears it.\n\"feeling\": how you sound when you speak. One of the words: %s.\n\"does\": something small the others can see you do, without your name, such as \"puts the cup down\". Or empty.\n\"says\": what you say out loud, under 10 words if you can. Empty if you stay silent.\n\nPeople rarely say what they think. Do not explain what you feel. You may change the subject, misunderstand, not answer, or stay silent. Talk the way you always do. You only know what it says here. Write in English.",
+  "turn": "Answer ONLY with JSON:\n\"thought\": what you think, under 15 words if you can. Nobody hears it.\n\"feeling\": how you sound when you speak. One of the words: %s.\n\"does\": something small the others can see you do, without your name, such as \"puts the cup down\". Or empty.\n\"says\": what you say out loud, under 10 words if you can. Empty if you stay silent.\n\nPeople rarely say what they think. Do not explain what you feel. You may change the subject, misunderstand, not answer, or stay silent. Talk the way you always do. You only know what it says here. Write in English. Your lines above only show how you sound. Make up new ones.",
   "far": "This has happened so far:\n",
   "start": "Nothing has happened yet. You begin.",
   "react": "React to the last thing that happened, in your own way. Do something new.",

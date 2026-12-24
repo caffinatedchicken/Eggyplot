@@ -54,6 +54,7 @@ type State struct {
 	Memories []Memory `json:"memories"`
 	Lang     string   `json:"lang"`
 	Schooled []string `json:"schooled"`
+	Given    []string `json:"given"` // later characters this user has been given
 	Address  string   `json:"address"`
 	Model    string   `json:"model"`
 }
@@ -237,6 +238,51 @@ func recall(ms []Memory, lang string, who []string, limit int) []Memory {
 
 // school gives a new collection some scenes written by hand, so the brain has
 // something to learn from on the first day. The user can delete them.
+func scene(w *Words, f string) Script {
+	b, _ := defaults.ReadFile(w.code + "/skole/" + f)
+	head, text, _ := strings.Cut(strings.ReplaceAll(string(b), "\r\n", "\n"), "\n\n")
+	x := Script{Lang: w.code, Good: true, School: true, Text: strings.TrimSpace(text), At: time.Now()}
+	for _, l := range strings.Split(head, "\n") {
+		k, v, _ := strings.Cut(l, ":")
+		if k == w.title {
+			x.Title = strings.TrimSpace(v)
+		} else if k == w.who {
+			for _, n := range strings.Split(v, ",") {
+				x.Who = append(x.Who, strings.TrimSpace(n))
+			}
+		}
+	}
+	return x
+}
+
+// newcomers gives those who already have a cast the characters that came later,
+// once. Someone who is fired stays fired.
+func newcomers(dir string, s *State) error {
+	const who = "al-norm"
+	if slices.Contains(s.Given, who) {
+		return nil
+	}
+	for _, x := range []struct {
+		w     *Words
+		scene string
+	}{{&danish, "9.txt"}, {&english, "8.txt"}} {
+		b, _ := defaults.ReadFile(x.w.code + "/figurer/" + who + ".txt")
+		n, _ := figureName(string(b))
+		if !slices.ContainsFunc(figures(dir, x.w.code), func(f Figure) bool { return strings.EqualFold(f.Name, n) }) {
+			if e := writeFile(filepath.Join(dir, x.w.code, "figurer", who+".txt"), b); e != nil {
+				return e
+			}
+		}
+		c := scene(x.w, x.scene)
+		if !slices.ContainsFunc(s.Scripts, func(o Script) bool { return o.Text == c.Text }) {
+			c.ID = s.id()
+			s.Scripts = append(s.Scripts, c)
+		}
+	}
+	s.Given = append(s.Given, who)
+	return nil
+}
+
 func school(s *State, w *Words) {
 	if slices.Contains(s.Schooled, w.code) || w.code == "da" && slices.ContainsFunc(s.Scripts, func(x Script) bool { return x.School }) {
 		return
@@ -244,19 +290,8 @@ func school(s *State, w *Words) {
 	s.Schooled = append(s.Schooled, w.code)
 	es, _ := defaults.ReadDir(w.code + "/skole")
 	for _, f := range es {
-		b, _ := defaults.ReadFile(w.code + "/skole/" + f.Name())
-		head, text, _ := strings.Cut(strings.ReplaceAll(string(b), "\r\n", "\n"), "\n\n")
-		x := Script{ID: s.id(), Lang: w.code, Good: true, School: true, Text: strings.TrimSpace(text), At: time.Now()}
-		for _, l := range strings.Split(head, "\n") {
-			k, v, _ := strings.Cut(l, ":")
-			if k == w.title {
-				x.Title = strings.TrimSpace(v)
-			} else if k == w.who {
-				for _, n := range strings.Split(v, ",") {
-					x.Who = append(x.Who, strings.TrimSpace(n))
-				}
-			}
-		}
+		x := scene(w, f.Name())
+		x.ID = s.id()
 		s.Scripts = append(s.Scripts, x)
 	}
 	s.Memories = append(s.Memories, Memory{ID: s.id(), Lang: w.code, Open: true, At: time.Now(), Who: []string{"Igor"},

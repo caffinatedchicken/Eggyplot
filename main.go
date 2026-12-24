@@ -191,7 +191,7 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 				say("error", e.Error())
 				return
 			}
-			if t, n := readScene(l, raw, names, spoken(examples)); n > most {
+			if t, n := readScene(l, raw, names, spoken(examples), signatures(figs)); n > most {
 				text, most = t, n
 			}
 			if most >= max(4, q.Lines/2) {
@@ -402,6 +402,26 @@ func (a *App) handler(host string) http.Handler {
 		}
 		send(w, 200, map[string]any{"address": b.Address, "models": b.Models, "model": m, "ollama": b.Ollama})
 	})
+	mux.HandleFunc("GET /api/kopi", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Disposition", `attachment; filename="eggyplot-kopi.json"`)
+		send(w, 200, a.pack())
+	})
+	mux.HandleFunc("POST /api/hentind", func(w http.ResponseWriter, r *http.Request) {
+		var q struct {
+			Lang string `json:"lang"`
+			Copy Copy   `json:"copy"`
+		}
+		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 32<<20)).Decode(&q) != nil {
+			send(w, 422, map[string]string{"error": pick(q.Lang).say("Det er ikke en kopi fra Eggyplot.")})
+			return
+		}
+		v, e := a.unpack(q.Copy, pick(q.Lang))
+		if e != nil {
+			send(w, 422, map[string]string{"error": pick(q.Lang).say(e.Error())})
+			return
+		}
+		send(w, 200, v)
+	})
 	mux.HandleFunc("POST /api/{what}", func(w http.ResponseWriter, r *http.Request) {
 		var q request
 		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&q) != nil {
@@ -477,6 +497,9 @@ func main() {
 	if e == nil {
 		school(&a.s, &danish)
 		school(&a.s, &english)
+		if e = newcomers(a.dir, &a.s); e != nil {
+			fmt.Println(e)
+		}
 		e = a.save()
 	}
 	if e != nil {

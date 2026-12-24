@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.3"
+VERSION = "0.6.0"
 HERE = Path(__file__).resolve().parent
 
 
@@ -195,6 +195,33 @@ def next_id(s):
     return s["next"]
 
 
+def scene(w, path):
+    head, _, text = path.read_text("utf-8").replace("\r\n", "\n").partition("\n\n")
+    x = {"id": 0, "lang": w["code"], "title": "", "idea": "", "who": [], "text": text.strip(), "good": True, "school": True, "at": now()}
+    for line in head.split("\n"):
+        k, _, v = line.partition(":")
+        if k == w["title"]:
+            x["title"] = v.strip()
+        elif k == w["who"]:
+            x["who"] = [n.strip() for n in v.split(",")]
+    return x
+
+
+def newcomers(dir, s):
+    """Gives those who already have a cast the characters that came later, once. Someone who is fired stays fired."""
+    who = "al-norm"
+    if who in s["given"]:
+        return
+    for code, file in (("da", "9.txt"), ("en", "8.txt")):
+        text = (HERE / code / "figurer" / (who + ".txt")).read_text("utf-8")
+        if not any(same(f["name"], figure_name(text)) for f in figures(dir, code)):
+            write_file(dir / code / "figurer" / (who + ".txt"), text)
+        x = scene(WORDS[code], HERE / code / "skole" / file)
+        if not any(o["text"] == x["text"] for o in s["scripts"]):
+            s["scripts"].append({**x, "id": next_id(s)})
+    s["given"].append(who)
+
+
 def school(s, w):
     """Some scenes written by hand, so the brain has something to learn from on the first day."""
     code = w["code"]
@@ -202,15 +229,7 @@ def school(s, w):
         return
     s["schooled"].append(code)
     for f in sorted((HERE / code / "skole").glob("*.txt")):
-        head, _, text = f.read_text("utf-8").replace("\r\n", "\n").partition("\n\n")
-        x = {"id": next_id(s), "lang": code, "title": "", "idea": "", "who": [], "text": text.strip(), "good": True, "school": True, "at": now()}
-        for line in head.split("\n"):
-            k, _, v = line.partition(":")
-            if k == w["title"]:
-                x["title"] = v.strip()
-            elif k == w["who"]:
-                x["who"] = [n.strip() for n in v.split(",")]
-        s["scripts"].append(x)
+        s["scripts"].append({**scene(w, f), "id": next_id(s)})
     s["memories"].append({"id": next_id(s), "lang": code, "what": tr(
         w, "Igor har ventet på en pakke fra PostNok siden februar. I pakken er der et nyt overvågningskamera til Brian. Igor har ikke sagt det til ham.",
         "Igor has waited for a parcel from PostMaybe since February. Inside is a new security camera for Brian. Igor has not told him."),
@@ -333,6 +352,27 @@ def build_prompt(w, figs, mem, firms, examples, idea, lines):
     return b, w["write"] % (lines, idea)
 
 
+BOXED = re.compile(r"^\s*\[\s*(?:(?:lyd|sound|sfx)\s*:\s*)?([^\[\]:]{1,41}?)\s*(?:\]\s*:|:)\s*(.+?)\s*\]?\s*$", re.I)
+
+
+def unbox(line, names):
+    """Mends "[GROG]: text" and "[sound: GROG: text]"."""
+    m = BOXED.match(line)
+    n = next((n for n in names if same(m[1], n)), None) if m else None
+    return n + ": " + m[2] if n else line
+
+
+def unname(says, name):
+    """Takes the name off a line that begins with it once more, and gives the feeling that stood there."""
+    feeling = ""
+    for _ in range(3):
+        m = LINE.match(says)
+        if not m or not same(m[1], name):
+            break
+        says, feeling = m[3], m[2] or feeling
+    return says, feeling
+
+
 def clean(w, raw, names):
     """Changes the form of a line into the one voices can read, never the words that are spoken."""
     raw = FENCE.sub("", THINK.sub("", raw)).replace("\r\n", "\n")
@@ -342,6 +382,7 @@ def clean(w, raw, names):
     for line in raw.split("\n"):
         if not line.strip():
             continue
+        line = unbox(line, names)
         m = PAUSE.match(line)
         if m:
             out.append("[pause " + (m[1] or "2").replace(",", ".") + "]")
@@ -350,9 +391,10 @@ def clean(w, raw, names):
         if m:
             for n in names:
                 if same(m[1], n):
-                    got = (m[2] or "").lower()
+                    says, inner = unname(m[3].strip("*"), n)
+                    got = (inner or m[2] or "").lower()
                     mood = next((x for x in w["moods"] if x in got), w["moods"][0])
-                    line = "%s (%s): %s" % (n.upper(), mood, m[3].strip("*"))
+                    line = "%s (%s): %s" % (n.upper(), mood, says)
             out.append(line.strip())
             continue
         m = ACT.match(line)
@@ -621,7 +663,8 @@ def stale(s, old):
         return False
     for o in old:
         b, m = pairs(o)
-        if 40 * sum(min(x, b.get(k, 0)) for k, x in a.items()) > 13 * (n + m):
+        limit = 16 if n + m < 40 else 13  # "There is no panther" is an answer to "Where panther?", not the same
+        if 40 * sum(min(x, b.get(k, 0)) for k, x in a.items()) > limit * (n + m):
             return True
     return False
 
@@ -695,11 +738,34 @@ def copied(says, names, taught):
     return any(same(bare(says), bare(x)) for x in names + taught) or stale(says, taught)
 
 
-def read_scene(w, raw, names, taught):
+def signatures(figs):
+    """The example lines in the character files. "Where panther?" is funny once: each may use one of their own per scene."""
+    return {f["name"]: [x.strip()[2:].strip() for x in f["text"].split("\n") if x.strip().startswith("- ")] for f in figs}
+
+
+def bare_words(s):
+    return re.findall(r"[^\W_]+", s.lower())
+
+
+def parrots(says, own):
+    """Is a line, or does it hold, one of the character's own examples?"""
+    every = " " + " ".join(bare_words(says)) + " "
+    for x in own:
+        if stale(says, [x]):
+            return True
+        for part in re.split(r"[.!?…]+", x):
+            p = bare_words(part)
+            q = " " + " ".join(p) + " "
+            if p and (len(p) > 2 and q in every or q == every):
+                return True
+    return False
+
+
+def read_scene(w, raw, names, taught, own):
     """Item by item, so an answer that was cut off in the middle can still be used.
 
     Lines that are only a name, or copied from the scenes it has learned from, are left out."""
-    out, said = [], []
+    out, said, used = [], [], set()
     for x in re.findall(r"\{[^{}]*\}", THINK.sub("", raw)):
         try:
             v = json.loads(x)
@@ -709,6 +775,8 @@ def read_scene(w, raw, names, taught):
             continue
         who = v.get("who") or ""
         says = short((v.get("says") or "").replace("[", " ").replace("]", " "), 300).strip('"“” ')
+        says, inner = unname(says, who)
+        v["feeling"] = inner or (v.get("feeling") or "").strip() or w["moods"][0]
         if who == "pause":
             if out and not out[-1].startswith("[pause"):
                 out.append("[pause 2]")
@@ -719,6 +787,10 @@ def read_scene(w, raw, names, taught):
         else:
             for n in names:
                 if same(n, who):
+                    if parrots(says, own.get(n, [])):
+                        if n in used:
+                            break
+                        used.add(n)
                     said.append(says)
                     out.append(clean(w, n + " (" + (v.get("feeling") or "") + "): " + says, names))
     return ("\n".join(out), len(said)) if len(said) > 1 else ("", 0)
@@ -745,6 +817,34 @@ def read_request(raw):
     return q
 
 
+def shipped(*path):
+    return read_text(HERE.joinpath(*path), 1 << 20) or ""
+
+
+def read_copy(c):
+    """Raises Oops unless every part has the right form."""
+    def like(x, form):
+        if x is None:
+            return type(form)()
+        if type(x) is not type(form):
+            raise ValueError
+        return x
+    try:
+        if like(like(c, {}).get("eggyplot"), 1) != 1:
+            raise ValueError
+        out = {}
+        for kind, form in (("scripts", {"lang": "", "title": "", "idea": "", "who": [], "text": "", "good": False, "school": False, "at": ""}),
+                           ("memories", {"lang": "", "what": "", "who": [], "open": False, "at": "", "used": 0})):
+            out[kind] = [{k: like(like(x, {}).get(k), f) for k, f in form.items()} for x in like(c.get(kind), [])]
+            for x in out[kind]:
+                [like(n, "") for n in x["who"]]
+        out["figures"] = {k: [like(t, "") for t in like(v, [])] for k, v in like(c.get("figures"), {}).items()}
+        out["bibles"] = {k: like(v, "") for k, v in like(c.get("bibles"), {}).items()}
+        return out
+    except ValueError:
+        raise Oops("Det er ikke en kopi fra Eggyplot.")
+
+
 class App:
     def __init__(self, dir):
         self.dir, self.lock = Path(dir), threading.RLock()
@@ -752,10 +852,11 @@ class App:
         put_defaults(self.dir)
         raw = self.file.read_bytes() if self.file.exists() else b""
         got = json.loads(raw) if raw else {}
-        self.s = {"next": 0, "scripts": [], "memories": [], "lang": "", "schooled": [], "address": "", "model": ""}
+        self.s = {"next": 0, "scripts": [], "memories": [], "lang": "", "schooled": [], "given": [], "address": "", "model": ""}
         self.s.update({k: v for k, v in got.items() if v is not None})
         for w in WORDS.values():
             school(self.s, w)
+        newcomers(self.dir, self.s)
         self.save()
 
     def save(self):
@@ -833,7 +934,7 @@ class App:
             text, most = "", 0
             for heat in (0.8, 1.0):
                 raw = ask(b, model, system, user, heat, form=scene_form(w, names, lines))
-                t, n = read_scene(w, raw, names, spoken(examples))
+                t, n = read_scene(w, raw, names, spoken(examples), signatures(figs))
                 if n > most:
                     text, most = t, n
                 if most >= max(4, lines // 2):
@@ -841,6 +942,51 @@ class App:
             if not text:
                 raise Oops("Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
         out("text", into_world(text, firms))
+
+    def pack(self):
+        """Everything in one file, to take along to another computer."""
+        with self.lock:
+            return {"eggyplot": 1, "scripts": self.s["scripts"], "memories": self.s["memories"],
+                    "figures": {c: [f["text"] for f in figures(self.dir, c)] for c in WORDS}, "bibles": {c: bible(self.dir, c) for c in WORDS}}
+
+    def unpack(self, c, w):
+        """Adds what is not here already. Deletes nothing. A character or a bible is only
+        replaced if the one here is still as it came with the program."""
+        c = read_copy(c)
+        with self.lock:
+            cast = 0
+            for lang in WORDS:
+                folder = self.dir / lang / "figurer"
+                for t in c["figures"].get(lang) or []:
+                    try:
+                        n = figure_name(t)
+                    except Oops:
+                        continue
+                    if size(t) > 20000:
+                        continue
+                    file = file_name(n)
+                    for f in figures(self.dir, lang):
+                        if same(f["name"], n):
+                            file = f["file"] if f["text"] != t and f["text"] == shipped(lang, "figurer", f["file"]) else ""
+                    if not file or (folder / file).exists() and not shipped(lang, "figurer", file):
+                        continue
+                    write_file(folder / file, t)
+                    cast += 1
+                b, here = c["bibles"].get(lang) or "", bible(self.dir, lang)
+                if b.strip() and size(b) <= 200000 and b != here and (here == shipped(lang, "bibel.txt") or not here.strip()):
+                    write_file(self.dir / lang / "bibel.txt", b)
+            count = []
+            for kind, key, ok in (("scripts", "text", lambda x: size(x["text"]) <= 100000), ("memories", "what", lambda x: len(x["what"]) <= 300 and x["who"])):
+                have, n = {(pick(x.get("lang"))["code"], x[key]) for x in self.s[kind]}, 0
+                for x in c[kind]:
+                    x["lang"] = pick(x["lang"])["code"]
+                    if x[key].strip() and ok(x) and (x["lang"], x[key]) not in have:
+                        have.add((x["lang"], x[key]))
+                        self.s[kind].append({**x, "id": next_id(self.s), "at": x["at"] if when(x["at"]) else now()})
+                        n += 1
+                count.append(n)
+            self.save()
+        return {"ok": tr(w, "Hentet ind: %d scener, %d minder og %d figurer.", "Brought in: %d scenes, %d memories and %d characters.") % (*count, cast)}
 
     def few(self, lang, who):
         figs, names = self.cast(lang, who)
@@ -905,6 +1051,7 @@ class App:
         def put(line, more={}):
             script.append(line)
             send({"piece": line + "\n", **more})
+        own, used = signatures(figs), set()
         waited = {n: i - len(names) for i, n in enumerate(names)}
         last, words, quiet = "", "", False
         for i in range(turns):
@@ -924,11 +1071,14 @@ class App:
                     continue
                 t = v
                 known = " ".join([place] + seen + names)
-                if not (not t["says"] and quiet) and not stale(t["says"], said) and not leaks(t["says"], notes[n]["hides"], known):
+                again = n in used and parrots(t["says"], own[n])
+                if not (not t["says"] and quiet) and not stale(t["says"], said) and not leaks(t["says"], notes[n]["hides"], known) and not again:
                     good = True
                     break
             if not good:
                 t["says"] = ""  # better silent than the same again, or the secret
+            if t["says"] and parrots(t["says"], own[n]):
+                used.add(n)
             if stale(t["does"], did):
                 t["does"] = ""
             more = {"name": n, "thought": t["thought"]}
@@ -1071,19 +1221,21 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def start(self, code, kind, length=None):
+    def start(self, code, kind, length=None, more=()):
         self.send_response(code)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        for k, v in more:
+            self.send_header(k, v)
         if length is not None:
             self.send_header("Content-Length", str(length))
         self.end_headers()
 
-    def send(self, code, v, kind="application/json"):
+    def send(self, code, v, kind="application/json", more=()):
         b = v if isinstance(v, bytes) else json.dumps(v, ensure_ascii=False).encode("utf-8", "replace")
-        self.start(code, kind, len(b))
+        self.start(code, kind, len(b), more)
         self.wfile.write(b)
 
     def allowed(self):
@@ -1102,6 +1254,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, self.page, "text/html; charset=utf-8")
         elif path == "/api/state":
             self.send(200, self.app.state(self.headers.get("Accept-Language") or ""))
+        elif path == "/api/kopi":
+            self.send(200, self.app.pack(), more=[("Content-Disposition", 'attachment; filename="eggyplot-kopi.json"')])
         elif path == "/api/hjerne":
             try:
                 b, m = self.app.brain("")
@@ -1112,14 +1266,29 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send(404, b"404", "text/plain")
 
+    def bring_in(self, raw):
+        w = pick("")
+        try:
+            v = json.loads(raw)
+            w = pick(v.get("lang"))
+            self.send(200, self.app.unpack(v.get("copy"), w))
+        except (ValueError, AttributeError, RecursionError):
+            self.send(422, {"error": say(w, "Det er ikke en kopi fra Eggyplot.")})
+        except Oops as e:
+            self.send(422, {"error": say(w, str(e))})
+
     def do_POST(self):
         if not self.allowed():
             return
         try:
             n = int(self.headers.get("Content-Length") or 0)
-            if not 0 < n <= 1 << 20:
+            bring = self.path == "/api/hentind"
+            if not 0 < n <= (32 << 20 if bring else 1 << 20):
                 raise ValueError
-            q = read_request(self.rfile.read(n))
+            raw = self.rfile.read(n)
+            if bring:
+                return self.bring_in(raw)
+            q = read_request(raw)
         except (ValueError, RecursionError):
             return self.send(400, {"error": "Forkert format."})
         w = pick(q["lang"])
