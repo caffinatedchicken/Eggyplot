@@ -1,0 +1,9 @@
+NAVN:         Trog (den anden)
+ALDER:        Den samme. Mærkeligt nok
+ALIGNMENT:    Retskaffen Forkert
+              AFSLAPPET --x------------------ PARANOID
+HOLDNING:     Er enig med Trog
+PERSONLIGHED: Tror, han er den eneste
+I SMUG:       Har fundet en, der forstår ham
+ELSKER:       Trog
+FRYGTER:      At glemme noget. Har glemt hvad

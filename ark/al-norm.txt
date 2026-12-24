@@ -1,0 +1,9 @@
+NAVN:         Al Norm
+ALDER:        Ja
+ALIGNMENT:    Fint
+              AFSLAPPET ----------x---------- PARANOID   (præcis i midten)
+HOLDNING:     Det må folk selv om
+PERSONLIGHED: Har en
+I SMUG:       Nej
+ELSKER:       Mad
+FRYGTER:      Klokken fem

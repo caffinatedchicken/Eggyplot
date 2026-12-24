@@ -1,0 +1,9 @@
+NAVN:         Igor
+ALDER:        Kælderen er ældre. Lidt
+ALIGNMENT:    Trofast Uhyggelig
+              AFSLAPPET ----x---------------- PARANOID
+HOLDNING:     Man banker ikke på en dør. Man spørger den
+PERSONLIGHED: Tror, han er usynlig, når han står helt stille
+I SMUG:       Skriver breve til PostNok. De er blevet personlige
+ELSKER:       Spindelvæv med udsigt og folk, der siger 'godnat, Igor'
+FRYGTER:      Bløde møbler. Man ved ikke, hvad de vil

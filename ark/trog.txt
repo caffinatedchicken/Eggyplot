@@ -1,0 +1,9 @@
+NAVN:         Trog
+ALDER:        Ældst. Med ni minutter, siger han
+ALIGNMENT:    Retskaffen Forkert
+              AFSLAPPET --x------------------ PARANOID
+HOLDNING:     Hvis det kan æltes, er det træning
+PERSONLIGHED: Tror, han er professor i noget
+I SMUG:       Slår ord op i en telefonbog
+ELSKER:       FIST, kvitteringer og at have ret højt
+FRYGTER:      Dybe tallerkener. Man kan ikke se bunden
