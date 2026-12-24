@@ -57,5 +57,7 @@ Each one is released alone and must be better than the one before, in the lab, b
 - **Wrong on purpose, never by accident.** A rumour is stored as what somebody believes, beside the truth and never instead of it.
 - **Rules before brain.** Repetition, pauses, unknown names and who knows what are checked by ordinary code. A small brain is a poor judge of itself.
 
+See [RESEARCH.md](RESEARCH.md) for how others do it, and five proposals.
+
 ## Later
 Fine-tuning, free association, live conversation with voices, and one character format for all BAWK programs. The text files are a start on the last one, and it should be agreed with EggyAI first.
