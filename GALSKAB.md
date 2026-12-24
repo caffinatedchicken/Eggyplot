@@ -57,3 +57,9 @@ Ikke kanon. Det er ikke sket endnu, og måske sker det aldrig.
 - Sok: ondt geni, der vil have verdensherredømmet, men Grog er for dum til at blive styret, så Sok er deprimeret. Kan kun tale, når Grog har ham på. Al Norm kalder ham "kollega".
 - Grene: Grog -> væggen -> Sok -> Al Norm. En ny gren må gerne vokse ud af en gammel.
 - Reflekser: hver person har én ting, de gør, før de tænker, og én sjælden ting, der slår den fra.
+- Trog skylder 340 kroner og siger til inkassoen, at han hedder Grog. Nu ved Grog ikke, hvem han er. Trog prøver at forklare det. Det går galt.
+- Brian spiser en af Pothovedets brownies og spørger, om han bare er en generator. Bagefter fører han logbog over små spor. Han får aldrig svaret.
+- Sporene kan være ægte: programmet blev lukket, hjernen blev skiftet, nogen gentog sig selv.
+- I går var det den 27., i dag den 29. Hvor blev den 28. af, og hvor bor Brian? Trog har spist den. Den lå i kalenderen.
+- Gadeinterviews: en, der ikke er med i scenen, går forbi langt væk. Intervieweren opdager det ikke, men det gør lytteren.
+- Grog slår spejlet, fordi det provokerer. Nu er der mange af ham.
