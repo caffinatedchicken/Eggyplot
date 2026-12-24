@@ -46,3 +46,9 @@ Ikke en plan. Ingen rækkefølge og ingen frist.
 - **Radioen laver sig selv:** terningen vælger indslag, og ud kommer lydfiler. Rigtige aftaler bliver læst op af de forkerte personer, men Brian siger dem rigtigt.
 - **To kurve til virkeligheden:** må fjolles med, og bare husk det.
 - **Døren:** en figur må gå, når han har fået nok.
+
+## Frø
+Ikke kanon. Det er ikke sket endnu, og måske sker det aldrig.
+- Mænd i sort leder efter Al Norm og hans kuglepenne. Grog sælger dem tre for 32 kroner. De kommer tilbage og siger, de kun fik to.
+- Grog kan kun tælle til femten. Hvem har fortalt ham tallet 32?
+- To ting på bordet: læg en gammel idé ved siden af en ny, og spørg, om de hører sammen.
