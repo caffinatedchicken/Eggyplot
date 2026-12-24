@@ -55,6 +55,7 @@
   "last": " Det er det sidste, der bliver sagt i dag. Gør det kort.",
   "avoid": "Sig og gør IKKE noget i retning af: ",
   "silent": "%s siger ingenting",
-  "asForm": "\n\nSkriv scenen som JSON, én ting ad gangen, og intet andet:\n{\"lines\":[{\"who\":\"navn\",\"feeling\":\"følelse\",\"says\":\"replik\"}]}\n\"who\" er den, der taler: %s. Eller \"pause\", hvor \"says\" er tom. Eller \"lyd\", hvor \"says\" er det, man hører.\n\"says\" er kun ord, der bliver sagt højt. Fortæl aldrig, hvad nogen gør. Sig ikke det samme to gange."
+  "asForm": "\n\nSkriv scenen som JSON, én ting ad gangen, og intet andet:\n{\"lines\":[{\"who\":\"navn\",\"feeling\":\"følelse\",\"says\":\"replik\"}]}\n\"who\" er den, der taler: %s. Eller \"pause\", hvor \"says\" er tom. Eller \"lyd\", hvor \"says\" er det, man hører.\n\"says\" er kun ord, der bliver sagt højt. Fortæl aldrig, hvad nogen gør. Sig ikke det samme to gange.",
+  "about": "\n\nScenen handler om: %s\nDe taler om netop det fra første replik, og noget går galt med det. \"says\" er en hel sætning, aldrig kun et navn."
  }
 }

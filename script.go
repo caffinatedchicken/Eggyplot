@@ -233,7 +233,8 @@ var reItem = regexp.MustCompile(`\{[^{}]*\}`)
 
 // readScene turns the form into a script. It goes item by item, so an answer
 // that was cut off in the middle can still be used.
-func readScene(w *Words, raw string, names []string) string {
+// Lines that are only a name, or copied from the scenes it has learned from, are left out.
+func readScene(w *Words, raw string, names, taught []string) (string, int) {
 	var out, said []string
 	for _, x := range reItem.FindAllString(reThink.ReplaceAllString(raw, ""), -1) {
 		var v struct{ Who, Feeling, Says string }
@@ -246,7 +247,7 @@ func readScene(w *Words, raw string, names []string) string {
 			if len(out) > 0 && !strings.HasPrefix(out[len(out)-1], "[pause") {
 				out = append(out, "[pause 2]")
 			}
-		case !speech(says) || stale(says, said):
+		case !speech(says) || stale(says, said) || copied(says, names, taught):
 		case v.Who == w.sound:
 			out = append(out, "["+w.sound+": "+says+"]")
 		default:
@@ -259,7 +260,33 @@ func readScene(w *Words, raw string, names []string) string {
 		}
 	}
 	if len(said) < 2 {
-		return ""
+		return "", 0
 	}
-	return strings.Join(out, "\n")
+	return strings.Join(out, "\n"), len(said)
+}
+
+func copied(says string, names, taught []string) bool {
+	bare := strings.Trim(says, " .,!?:…-")
+	for _, n := range names {
+		if strings.EqualFold(bare, n) {
+			return true
+		}
+	}
+	for _, x := range taught {
+		if strings.EqualFold(bare, strings.Trim(x, " .,!?:…-")) {
+			return true
+		}
+	}
+	return stale(says, taught)
+}
+
+// spoken gives every line that is said in some scenes.
+func spoken(scenes []string) []string {
+	var out []string
+	for _, l := range strings.Split(strings.Join(scenes, "\n"), "\n") {
+		if m := reLine.FindStringSubmatch(l); m != nil {
+			out = append(out, m[3])
+		}
+	}
+	return out
 }

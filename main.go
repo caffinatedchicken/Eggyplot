@@ -153,7 +153,8 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 	for _, m := range mem {
 		talk += " " + m.What
 	}
-	system, user := buildPrompt(l, figs, mem, companies(firms, talk, 4), examples, q.Idea, q.Lines)
+	some := companies(firms, talk, 4)
+	system, user := buildPrompt(l, figs, mem, some, examples, q.Idea, q.Lines)
 	if strings.TrimSpace(q.Change) != "" && strings.TrimSpace(q.Text) != "" {
 		user = fmt.Sprintf(l.change, q.Text, q.Change)
 	}
@@ -180,11 +181,24 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 		// It is telling a story, and nobody says the lines. Small brains do
 		// that. Asked in a form, they can only answer with who says what.
 		say("again", "1")
-		if raw, e = b.ask(r.Context(), model, system, user+fmt.Sprintf(l.live["asForm"], strings.Join(names, ", ")), 0.8, sceneForm(l, names, q.Lines), 1800, nil); e != nil {
-			say("error", e.Error())
-			return
+		// The example scenes are left out this time: a small brain copies them.
+		system, _ = buildPrompt(l, figs, mem, some, nil, q.Idea, q.Lines)
+		user += fmt.Sprintf(l.live["asForm"], strings.Join(names, ", ")) + fmt.Sprintf(l.live["about"], q.Idea)
+		text = ""
+		most := 0
+		for _, heat := range []float64{0.8, 1.0} {
+			if raw, e = b.ask(r.Context(), model, system, user, heat, sceneForm(l, names, q.Lines), 1800, nil); e != nil {
+				say("error", e.Error())
+				return
+			}
+			if t, n := readScene(l, raw, names, spoken(examples)); n > most {
+				text, most = t, n
+			}
+			if most >= max(4, q.Lines/2) {
+				break
+			}
 		}
-		if text = readScene(l, raw, names); text == "" {
+		if text == "" {
 			say("error", "Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
 			return
 		}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3
+- When a small brain needs a second try, it no longer gets to copy the example scenes, a name alone no longer counts as a line, and it is reminded what the scene is about
+
+*Dansk: ikke flere scener, hvor alle bare siger deres navn.*
+
 ## 0.5.2
 - A cook and a waiter from an example inside the program kept walking into scenes. They have been let go
 - Clearer message when someone speaks who was not picked for the scene

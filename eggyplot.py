@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.2"
+VERSION = "0.5.3"
 HERE = Path(__file__).resolve().parent
 
 
@@ -684,8 +684,21 @@ def scene_form(w, names, lines):
         "who": {"type": "string", "enum": names + ["pause", w["sound"]]}, "feeling": {"type": "string", "enum": w["moods"]}, "says": TEXT})}})
 
 
-def read_scene(w, raw, names):
-    """Item by item, so an answer that was cut off in the middle can still be used."""
+def spoken(scenes):
+    """Every line that is said in some scenes."""
+    return [m[3] for m in map(LINE.match, "\n".join(scenes).split("\n")) if m]
+
+
+def copied(says, names, taught):
+    def bare(s):
+        return s.strip(" .,!?:…-")
+    return any(same(bare(says), bare(x)) for x in names + taught) or stale(says, taught)
+
+
+def read_scene(w, raw, names, taught):
+    """Item by item, so an answer that was cut off in the middle can still be used.
+
+    Lines that are only a name, or copied from the scenes it has learned from, are left out."""
     out, said = [], []
     for x in re.findall(r"\{[^{}]*\}", THINK.sub("", raw)):
         try:
@@ -699,7 +712,7 @@ def read_scene(w, raw, names):
         if who == "pause":
             if out and not out[-1].startswith("[pause"):
                 out.append("[pause 2]")
-        elif not speech(says) or stale(says, said):
+        elif not speech(says) or stale(says, said) or copied(says, names, taught):
             continue
         elif who == w["sound"]:
             out.append("[" + w["sound"] + ": " + says + "]")
@@ -708,7 +721,7 @@ def read_scene(w, raw, names):
                 if same(n, who):
                     said.append(says)
                     out.append(clean(w, n + " (" + (v.get("feeling") or "") + "): " + says, names))
-    return "\n".join(out) if len(said) > 1 else ""
+    return ("\n".join(out), len(said)) if len(said) > 1 else ("", 0)
 
 
 # ---------------------------------------------------------------- the program
@@ -814,8 +827,17 @@ class App:
             # It is telling a story, and nobody says the lines. Small brains do
             # that. Asked in a form, they can only answer with who says what.
             out("again", "1")
-            raw = ask(b, model, system, user + w["live"]["asForm"] % ", ".join(names), 0.8, form=scene_form(w, names, lines))
-            text = read_scene(w, raw, names)
+            # The example scenes are left out this time: a small brain copies them.
+            system, _ = build_prompt(w, figs, mem, some, [], idea, lines)
+            user += w["live"]["asForm"] % ", ".join(names) + w["live"]["about"] % idea
+            text, most = "", 0
+            for heat in (0.8, 1.0):
+                raw = ask(b, model, system, user, heat, form=scene_form(w, names, lines))
+                t, n = read_scene(w, raw, names, spoken(examples))
+                if n > most:
+                    text, most = t, n
+                if most >= max(4, lines // 2):
+                    break
             if not text:
                 raise Oops("Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
         out("text", into_world(text, firms))
