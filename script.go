@@ -206,16 +206,19 @@ func readMemories(raw string, names []string) []found {
 	return out
 }
 
-// isStory tells whether most of it is told and not said. It waits until there
-// are enough lines to judge by.
+// isStory tells whether most of it is told and not said, or said by strangers.
+// Along the way it waits until there are enough lines to judge by.
 func isStory(w *Words, raw string, names []string, enough int) bool {
 	good, odd := check(w, clean(w, raw, names), names)
-	return good+len(odd) >= enough && good < len(odd)
+	if enough > 1 {
+		return good+len(odd) >= enough && good < len(odd)
+	}
+	return good < 3*len(odd) // done: a quarter without a voice is too much
 }
 
 func sceneForm(w *Words, names []string, lines int) map[string]any {
 	who := append(append([]string{}, names...), "pause", w.sound)
-	return object([]string{"lines"}, map[string]any{"lines": map[string]any{"type": "array", "maxItems": lines + 4,
+	return object([]string{"lines"}, map[string]any{"lines": map[string]any{"type": "array", "minItems": max(4, lines*2/3), "maxItems": lines + 4,
 		"items": object([]string{"who", "feeling", "says"}, map[string]any{
 			"who": map[string]any{"type": "string", "enum": who}, "feeling": map[string]any{"type": "string", "enum": w.moods}, "says": text()})}})
 }

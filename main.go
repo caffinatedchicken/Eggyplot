@@ -184,10 +184,9 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 			say("error", e.Error())
 			return
 		}
-		if t := readScene(l, raw, names); t != "" {
-			text = t
-		} else {
-			text = clean(l, raw, names)
+		if text = readScene(l, raw, names); text == "" {
+			say("error", "Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
+			return
 		}
 	}
 	say("text", intoWorld(text, firms))
