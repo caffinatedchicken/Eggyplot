@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5
+- **Take it with you**: *Save a copy* puts scenes, memories, characters and the Satire Bible in one file. *Bring a copy in* adds what is missing somewhere else. Nothing is deleted, and characters you have changed yourself are left alone
+
+*Dansk: Gem en kopi og Hent en kopi ind. Alt ligger i én fil, du kan sende til dig selv.*
+
 ## 0.5.4
 - `GROG (happy): Grog (proud): We won` becomes `GROG (proud): We won`, and `[GROG]: Who is there?` is a line again
 

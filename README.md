@@ -27,6 +27,7 @@ Uber Eats = Uber Waits | Your courier is approaching the restaurant. | The same 
 The brain gets the companies the idea is about, or two at random if there are none. Real names are swapped afterwards, so it does not matter if it forgets. Leave the first part empty for a company that exists only here. It is satire: the companies have nothing to do with it.
 
 ## Good to know
+- **Save a copy** at the bottom of the page puts everything in one file, for a backup or another computer. In Windows Sandbox, do it before you close the window.
 - Characters are ordinary text files in `eggyplot-data/en/figurer` and `eggyplot-data/da/figurer`. Edit them by hand or use them in other programs.
 - The brain learns the tone from scenes marked **That was a good one**. Some handwritten ones come with it, and your own count the most.
 - The program suggests memories and you decide. Only the characters who were there are told.

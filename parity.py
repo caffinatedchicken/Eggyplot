@@ -257,6 +257,19 @@ def main(exe):
         before = both("GET", "/api/state")
         assert before[0][1][0]["lang"] == "en"
 
+        # Pack it up, and bring a copy in.
+        kopi = both("GET", "/api/kopi")[0][1][0]
+        assert len(kopi["scripts"]) > 10 and "Grog" in str(kopi["figures"])
+        extra = {**kopi, "scripts": kopi["scripts"] + [{"text": "GROG (sur): NY", "who": ["Grog"], "lang": "en", "good": True}, {"text": " "}, {"text": "x" * 100001}],
+                 "memories": [{"what": "Ny ting", "who": ["Grog"], "open": True}, {"what": "uden nogen"}, {"what": "y" * 301, "who": ["Grog"]}],
+                 "figures": {"da": ["navn: Ny\nhvem: x", "navn: Brian\nhvem: rettet", "ingen", "navn: ../x"], "en": None, "fr": ["name: No"]}, "bibles": {"da": "A = B", "en": "C = D"}}
+        for c in (extra, extra, kopi, None, [], {}, {"eggyplot": 2}, {"eggyplot": 1}, {"eggyplot": "1"}, {"eggyplot": 1, "scripts": [1]}, {"eggyplot": 1, "scripts": [{"who": [1]}]}, {"eggyplot": 1, "bibles": {"da": 1}}, {"eggyplot": 1, "memories": {}}):
+            post("hentind", lang="en", copy=c)
+        for b in (b"[]", b"nej"):
+            both("POST", "/api/hentind", b)
+        both("GET", "/api/kopi")
+        before = both("GET", "/api/state")
+
         # Swap the folders: each must be able to go on where the other left off.
         down()
         (root / "go/eggyplot-data").rename(root / "x")

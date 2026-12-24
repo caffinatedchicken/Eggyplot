@@ -402,6 +402,26 @@ func (a *App) handler(host string) http.Handler {
 		}
 		send(w, 200, map[string]any{"address": b.Address, "models": b.Models, "model": m, "ollama": b.Ollama})
 	})
+	mux.HandleFunc("GET /api/kopi", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Disposition", `attachment; filename="eggyplot-kopi.json"`)
+		send(w, 200, a.pack())
+	})
+	mux.HandleFunc("POST /api/hentind", func(w http.ResponseWriter, r *http.Request) {
+		var q struct {
+			Lang string `json:"lang"`
+			Copy Copy   `json:"copy"`
+		}
+		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 32<<20)).Decode(&q) != nil {
+			send(w, 422, map[string]string{"error": pick(q.Lang).say("Det er ikke en kopi fra Eggyplot.")})
+			return
+		}
+		v, e := a.unpack(q.Copy, pick(q.Lang))
+		if e != nil {
+			send(w, 422, map[string]string{"error": pick(q.Lang).say(e.Error())})
+			return
+		}
+		send(w, 200, v)
+	})
 	mux.HandleFunc("POST /api/{what}", func(w http.ResponseWriter, r *http.Request) {
 		var q request
 		if json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20)).Decode(&q) != nil {

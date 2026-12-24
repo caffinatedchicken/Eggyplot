@@ -143,7 +143,7 @@ func TestMovesOldFolder(t *testing.T) {
 
 // Every message in the code must have an English one.
 func TestAllMessagesInEnglish(t *testing.T) {
-	for _, f := range []string{"main.go", "brain.go", "store.go", "live.go"} {
+	for _, f := range []string{"main.go", "brain.go", "store.go", "live.go", "carry.go"} {
 		b, _ := os.ReadFile(f)
 		for _, re := range []string{"(?:errors\\.New|say)\\((?:\"error\", )?\"([^\"]+)\"\\)", "errors\\.New\\(`([^`]+)`\\)", "\"ok\"(?:\\]| *:) *=? *\"([^\"]+)\""} {
 			for _, m := range regexp.MustCompile(re).FindAllStringSubmatch(string(b), -1) {
@@ -323,5 +323,38 @@ func TestNext(t *testing.T) {
 	w := map[string]int{"Evil Grog": 0, "Grog": 1, "Trog": -1}
 	if next(n, w, "Grog", "", 2) != "Trog" || next(n, w, "Trog", "Hvad siger Evil Grog?", 3) != "Evil Grog" || next(n, w, "Grog", "Evil Grog!", 9) != "Trog" {
 		t.Fatal("wrong turn")
+	}
+}
+
+func TestCarry(t *testing.T) {
+	a, b := app(t), app(t)
+	for _, x := range []*App{a, b} {
+		school(&x.s, &danish)
+		school(&x.s, &english)
+	}
+	a.s.Scripts = append(a.s.Scripts, Script{ID: a.s.id(), Lang: "en", Text: "GROG (sad): Cup?", Who: []string{"Grog"}, Good: true})
+	a.s.Memories = append(a.s.Memories, Memory{ID: a.s.id(), Lang: "en", What: "The cup broke", Who: []string{"Grog"}})
+	a.act(nil, "figur", request{Lang: "en", Text: "name: Bob\nwho: new"})
+	a.act(nil, "figur", request{Lang: "en", File: "grog.txt", Text: "name: Grog\nwho: changed"})
+	b.act(nil, "figur", request{Lang: "en", File: "trog.txt", Text: "name: Trog\nwho: mine"})
+	a.act(nil, "bibel", request{Lang: "da", Text: "A = B"})
+	c := a.pack()
+	c.Figures["en"] = append(c.Figures["en"], "name: ../../evil", "nobody")
+	v, e := b.unpack(c, &english)
+	if e != nil || v.(map[string]any)["ok"] != "Brought in: 1 scenes, 1 memories and 3 characters." {
+		t.Fatal(v, e)
+	}
+	got := map[string]string{}
+	for _, f := range figures(b.dir, "en") {
+		got[f.Name] = f.Text
+	}
+	if !strings.Contains(got["Grog"], "changed") || !strings.Contains(got["Trog"], "mine") || got["Bob"] == "" || bible(b.dir, "da") != "A = B" {
+		t.Fatal(got)
+	}
+	if v, _ = b.unpack(c, &english); v.(map[string]any)["ok"] != "Brought in: 0 scenes, 0 memories and 0 characters." {
+		t.Fatal("twice must change nothing", v)
+	}
+	if _, e = b.unpack(Copy{}, &english); e == nil {
+		t.Fatal("anything goes")
 	}
 }

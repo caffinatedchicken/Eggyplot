@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.4"
+VERSION = "0.5.5"
 HERE = Path(__file__).resolve().parent
 
 
@@ -771,6 +771,34 @@ def read_request(raw):
     return q
 
 
+def shipped(*path):
+    return read_text(HERE.joinpath(*path), 1 << 20) or ""
+
+
+def read_copy(c):
+    """Raises Oops unless every part has the right form."""
+    def like(x, form):
+        if x is None:
+            return type(form)()
+        if type(x) is not type(form):
+            raise ValueError
+        return x
+    try:
+        if like(like(c, {}).get("eggyplot"), 1) != 1:
+            raise ValueError
+        out = {}
+        for kind, form in (("scripts", {"lang": "", "title": "", "idea": "", "who": [], "text": "", "good": False, "school": False, "at": ""}),
+                           ("memories", {"lang": "", "what": "", "who": [], "open": False, "at": "", "used": 0})):
+            out[kind] = [{k: like(like(x, {}).get(k), f) for k, f in form.items()} for x in like(c.get(kind), [])]
+            for x in out[kind]:
+                [like(n, "") for n in x["who"]]
+        out["figures"] = {k: [like(t, "") for t in like(v, [])] for k, v in like(c.get("figures"), {}).items()}
+        out["bibles"] = {k: like(v, "") for k, v in like(c.get("bibles"), {}).items()}
+        return out
+    except ValueError:
+        raise Oops("Det er ikke en kopi fra Eggyplot.")
+
+
 class App:
     def __init__(self, dir):
         self.dir, self.lock = Path(dir), threading.RLock()
@@ -867,6 +895,51 @@ class App:
             if not text:
                 raise Oops("Hjernen fandt på noget, der ikke kunne læses. Prøv igen.")
         out("text", into_world(text, firms))
+
+    def pack(self):
+        """Everything in one file, to take along to another computer."""
+        with self.lock:
+            return {"eggyplot": 1, "scripts": self.s["scripts"], "memories": self.s["memories"],
+                    "figures": {c: [f["text"] for f in figures(self.dir, c)] for c in WORDS}, "bibles": {c: bible(self.dir, c) for c in WORDS}}
+
+    def unpack(self, c, w):
+        """Adds what is not here already. Deletes nothing. A character or a bible is only
+        replaced if the one here is still as it came with the program."""
+        c = read_copy(c)
+        with self.lock:
+            cast = 0
+            for lang in WORDS:
+                folder = self.dir / lang / "figurer"
+                for t in c["figures"].get(lang) or []:
+                    try:
+                        n = figure_name(t)
+                    except Oops:
+                        continue
+                    if size(t) > 20000:
+                        continue
+                    file = file_name(n)
+                    for f in figures(self.dir, lang):
+                        if same(f["name"], n):
+                            file = f["file"] if f["text"] != t and f["text"] == shipped(lang, "figurer", f["file"]) else ""
+                    if not file or (folder / file).exists() and not shipped(lang, "figurer", file):
+                        continue
+                    write_file(folder / file, t)
+                    cast += 1
+                b, here = c["bibles"].get(lang) or "", bible(self.dir, lang)
+                if b.strip() and size(b) <= 200000 and b != here and (here == shipped(lang, "bibel.txt") or not here.strip()):
+                    write_file(self.dir / lang / "bibel.txt", b)
+            count = []
+            for kind, key, ok in (("scripts", "text", lambda x: size(x["text"]) <= 100000), ("memories", "what", lambda x: len(x["what"]) <= 300 and x["who"])):
+                have, n = {(pick(x.get("lang"))["code"], x[key]) for x in self.s[kind]}, 0
+                for x in c[kind]:
+                    x["lang"] = pick(x["lang"])["code"]
+                    if x[key].strip() and ok(x) and (x["lang"], x[key]) not in have:
+                        have.add((x["lang"], x[key]))
+                        self.s[kind].append({**x, "id": next_id(self.s), "at": x["at"] if when(x["at"]) else now()})
+                        n += 1
+                count.append(n)
+            self.save()
+        return {"ok": tr(w, "Hentet ind: %d scener, %d minder og %d figurer.", "Brought in: %d scenes, %d memories and %d characters.") % (*count, cast)}
 
     def few(self, lang, who):
         figs, names = self.cast(lang, who)
@@ -1097,19 +1170,21 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def start(self, code, kind, length=None):
+    def start(self, code, kind, length=None, more=()):
         self.send_response(code)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
+        for k, v in more:
+            self.send_header(k, v)
         if length is not None:
             self.send_header("Content-Length", str(length))
         self.end_headers()
 
-    def send(self, code, v, kind="application/json"):
+    def send(self, code, v, kind="application/json", more=()):
         b = v if isinstance(v, bytes) else json.dumps(v, ensure_ascii=False).encode("utf-8", "replace")
-        self.start(code, kind, len(b))
+        self.start(code, kind, len(b), more)
         self.wfile.write(b)
 
     def allowed(self):
@@ -1128,6 +1203,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, self.page, "text/html; charset=utf-8")
         elif path == "/api/state":
             self.send(200, self.app.state(self.headers.get("Accept-Language") or ""))
+        elif path == "/api/kopi":
+            self.send(200, self.app.pack(), more=[("Content-Disposition", 'attachment; filename="eggyplot-kopi.json"')])
         elif path == "/api/hjerne":
             try:
                 b, m = self.app.brain("")
@@ -1138,14 +1215,29 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send(404, b"404", "text/plain")
 
+    def bring_in(self, raw):
+        w = pick("")
+        try:
+            v = json.loads(raw)
+            w = pick(v.get("lang"))
+            self.send(200, self.app.unpack(v.get("copy"), w))
+        except (ValueError, AttributeError, RecursionError):
+            self.send(422, {"error": say(w, "Det er ikke en kopi fra Eggyplot.")})
+        except Oops as e:
+            self.send(422, {"error": say(w, str(e))})
+
     def do_POST(self):
         if not self.allowed():
             return
         try:
             n = int(self.headers.get("Content-Length") or 0)
-            if not 0 < n <= 1 << 20:
+            bring = self.path == "/api/hentind"
+            if not 0 < n <= (32 << 20 if bring else 1 << 20):
                 raise ValueError
-            q = read_request(self.rfile.read(n))
+            raw = self.rfile.read(n)
+            if bring:
+                return self.bring_in(raw)
+            q = read_request(raw)
         except (ValueError, RecursionError):
             return self.send(400, {"error": "Forkert format."})
         w = pick(q["lang"])
