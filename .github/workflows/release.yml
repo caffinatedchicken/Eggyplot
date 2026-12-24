@@ -98,7 +98,7 @@ jobs:
       - name: Unpack the Python version and start it
         run: |
           set -euo pipefail
-          mkdir try2 && unzip -q "out/$PYZIP" -d try2
+          python -m zipfile -e "out/$PYZIP" try2
           python try2/Eggyplot/eggyplot.py -stille &
           for i in $(seq 20); do curl -sf http://127.0.0.1:3691/api/state >/dev/null && break; sleep 1; done
           curl -sf http://127.0.0.1:3691/api/state | python -c "import json,sys;assert len(json.load(sys.stdin)['state']['scripts'])==15"
