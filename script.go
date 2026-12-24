@@ -96,6 +96,37 @@ var (
 	reSound = regexp.MustCompile(`(?i)^\s*[\[\(]\s*(?:(?:lyd|sound|sfx)\b\s*:?\s*)?(.+?)\s*[\]\)]\s*$`)
 )
 
+var reBoxed = regexp.MustCompile(`(?i)^\s*\[\s*(?:(?:lyd|sound|sfx)\s*:\s*)?([^\[\]:]{1,41}?)\s*(?:\]\s*:|:)\s*(.+?)\s*\]?\s*$`)
+
+// unbox mends "[GROG]: text" and "[sound: GROG: text]".
+func unbox(l string, names []string) string {
+	if m := reBoxed.FindStringSubmatch(l); m != nil {
+		for _, n := range names {
+			if strings.EqualFold(m[1], n) {
+				return n + ": " + m[2]
+			}
+		}
+	}
+	return l
+}
+
+// unname takes the name off a line that begins with it once more, as in
+// "Grog (proud): We won", and gives the feeling that stood there.
+func unname(says, name string) (string, string) {
+	feeling := ""
+	for i := 0; i < 3; i++ {
+		m := reLine.FindStringSubmatch(says)
+		if m == nil || !strings.EqualFold(m[1], name) {
+			break
+		}
+		says = m[3]
+		if m[2] != "" {
+			feeling = m[2]
+		}
+	}
+	return says, feeling
+}
+
 // clean makes what a small model wrote into the one form that voices can read.
 // It changes the form of a line, never the words that are spoken.
 func clean(w *Words, raw string, names []string) string {
@@ -108,6 +139,7 @@ func clean(w *Words, raw string, names []string) string {
 		if strings.TrimSpace(l) == "" {
 			continue
 		}
+		l = unbox(l, names)
 		if m := rePause.FindStringSubmatch(l); m != nil {
 			n := strings.ReplaceAll(m[1], ",", ".")
 			if n == "" {
@@ -120,14 +152,18 @@ func clean(w *Words, raw string, names []string) string {
 			for _, n := range names {
 				if strings.EqualFold(m[1], n) {
 					mood := w.moods[0]
-					got := strings.ToLower(m[2])
+					says, inner := unname(strings.Trim(m[3], "*"), n)
+					got := strings.ToLower(inner)
+					if inner == "" {
+						got = strings.ToLower(m[2])
+					}
 					for _, x := range w.moods {
 						if strings.Contains(got, x) {
 							mood = x
 							break
 						}
 					}
-					l = fmt.Sprintf("%s (%s): %s", strings.ToUpper(n), mood, strings.Trim(m[3], "*"))
+					l = fmt.Sprintf("%s (%s): %s", strings.ToUpper(n), mood, says)
 				}
 			}
 			out = append(out, strings.TrimSpace(l))
@@ -242,6 +278,12 @@ func readScene(w *Words, raw string, names, taught []string) (string, int) {
 			continue
 		}
 		says := strings.Trim(short(strings.NewReplacer("[", " ", "]", " ").Replace(v.Says), 300), `"“” `)
+		if s, f := unname(says, v.Who); f != "" || s != says {
+			says = s
+			if f != "" {
+				v.Feeling = f
+			}
+		}
 		switch {
 		case v.Who == "pause":
 			if len(out) > 0 && !strings.HasPrefix(out[len(out)-1], "[pause") {

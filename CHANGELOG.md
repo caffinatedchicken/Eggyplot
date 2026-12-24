@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.4
+- `GROG (happy): Grog (proud): We won` becomes `GROG (proud): We won`, and `[GROG]: Who is there?` is a line again
+
+*Dansk: navnet står kun én gang foran en replik.*
+
 ## 0.5.3
 - When a small brain needs a second try, it no longer gets to copy the example scenes, a name alone no longer counts as a line, and it is reminded what the scene is about
 

@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.3"
+VERSION = "0.5.4"
 HERE = Path(__file__).resolve().parent
 
 
@@ -333,6 +333,27 @@ def build_prompt(w, figs, mem, firms, examples, idea, lines):
     return b, w["write"] % (lines, idea)
 
 
+BOXED = re.compile(r"^\s*\[\s*(?:(?:lyd|sound|sfx)\s*:\s*)?([^\[\]:]{1,41}?)\s*(?:\]\s*:|:)\s*(.+?)\s*\]?\s*$", re.I)
+
+
+def unbox(line, names):
+    """Mends "[GROG]: text" and "[sound: GROG: text]"."""
+    m = BOXED.match(line)
+    n = next((n for n in names if same(m[1], n)), None) if m else None
+    return n + ": " + m[2] if n else line
+
+
+def unname(says, name):
+    """Takes the name off a line that begins with it once more, and gives the feeling that stood there."""
+    feeling = ""
+    for _ in range(3):
+        m = LINE.match(says)
+        if not m or not same(m[1], name):
+            break
+        says, feeling = m[3], m[2] or feeling
+    return says, feeling
+
+
 def clean(w, raw, names):
     """Changes the form of a line into the one voices can read, never the words that are spoken."""
     raw = FENCE.sub("", THINK.sub("", raw)).replace("\r\n", "\n")
@@ -342,6 +363,7 @@ def clean(w, raw, names):
     for line in raw.split("\n"):
         if not line.strip():
             continue
+        line = unbox(line, names)
         m = PAUSE.match(line)
         if m:
             out.append("[pause " + (m[1] or "2").replace(",", ".") + "]")
@@ -350,9 +372,10 @@ def clean(w, raw, names):
         if m:
             for n in names:
                 if same(m[1], n):
-                    got = (m[2] or "").lower()
+                    says, inner = unname(m[3].strip("*"), n)
+                    got = (inner or m[2] or "").lower()
                     mood = next((x for x in w["moods"] if x in got), w["moods"][0])
-                    line = "%s (%s): %s" % (n.upper(), mood, m[3].strip("*"))
+                    line = "%s (%s): %s" % (n.upper(), mood, says)
             out.append(line.strip())
             continue
         m = ACT.match(line)
@@ -709,6 +732,9 @@ def read_scene(w, raw, names, taught):
             continue
         who = v.get("who") or ""
         says = short((v.get("says") or "").replace("[", " ").replace("]", " "), 300).strip('"“” ')
+        says, inner = unname(says, who)
+        if inner:
+            v["feeling"] = inner
         if who == "pause":
             if out and not out[-1].startswith("[pause"):
                 out.append("[pause 2]")

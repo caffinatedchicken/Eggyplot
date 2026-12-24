@@ -305,6 +305,19 @@ func TestStoryBecomesScript(t *testing.T) {
 	}
 }
 
+func TestNamedTwice(t *testing.T) {
+	n := []string{"Grog", "Trog"}
+	in := "GROG (happy): Grog (proud): We found it.\n[GROG]: Who is there?\n[sound: TROG: hole?]\nTROG (angry): TROG: Trog is right.\n[sound: a bell]\nGROG (sad): Trog: he said."
+	want := "GROG (proud): We found it.\nGROG (calm): Who is there?\nTROG (calm): hole?\nTROG (angry): Trog is right.\n[sound: a bell]\nGROG (sad): Trog: he said."
+	if got := clean(&english, in, n); got != want || clean(&english, got, n) != got {
+		t.Fatal(got)
+	}
+	got, _ := readScene(&english, `{"lines":[{"who":"Grog","feeling":"happy","says":"Grog (proud): We found it."},{"who":"Trog","feeling":"angry","says":"TROG (shouts): Impossible."}]}`, n, nil)
+	if got != "GROG (proud): We found it.\nTROG (shouts): Impossible." {
+		t.Fatal(got)
+	}
+}
+
 func TestNext(t *testing.T) {
 	n := []string{"Evil Grog", "Grog", "Trog"}
 	w := map[string]int{"Evil Grog": 0, "Grog": 1, "Trog": -1}
