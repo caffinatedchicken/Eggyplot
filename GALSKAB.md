@@ -35,3 +35,14 @@ Træk to linjer fra kanon og én ting fra virkeligheden, og lad dem mødes på �
 - Nogen har ret, og ingen hører efter.
 - En lille ting bliver behandlet som en katastrofe, eller omvendt.
 - Den ene ting er forklaringen på den anden.
+
+## Idéer, der ligger og modner
+Ikke en plan. Ingen rækkefølge og ingen frist.
+- **Læg i hjernen:** ét felt, hvor man skriver løst. "Grog er allergisk over for ..." ryger på arket, "i dag blev Trog sponsoreret af ..." ryger i databasen med dato.
+- **Kort pr. person:** hvem han er, kender, har oplevet, og hvad han bruger tiden på. Så kan man se, når nogen er gået i selvsving med rullepølse.
+- **Skru ned, læg i dvale, aldrig mere.** Hjernen får ikke at vide, hvad den ikke må nævne. Den får det bare ikke.
+- **Mærker på felterne:** aldrig røre, må vokse, helt frit.
+- **Memeår:** hver figur er nået til sit eget år på nettet. Grog er i 1996.
+- **Radioen laver sig selv:** terningen vælger indslag, og ud kommer lydfiler. Rigtige aftaler bliver læst op af de forkerte personer, men Brian siger dem rigtigt.
+- **To kurve til virkeligheden:** må fjolles med, og bare husk det.
+- **Døren:** en figur må gå, når han har fået nok.
