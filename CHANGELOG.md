@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+- **Find skævheder**: hjernen tager én sand ting, drager en forkert slutning og giver dig en håndfuld at vælge imellem. Den valgte bliver motoren i scenen
+- "Overrask mig" finder selv en skævhed først
+
 ## 0.1.0
 Første version.
 - Smid et par ord ind, vælg hvem der er med, og få en scene. Eller tryk "Overrask mig"

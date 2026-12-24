@@ -188,3 +188,15 @@ func TestOnlyOwnPage(t *testing.T) {
 		}
 	}
 }
+
+func TestCrooked(t *testing.T) {
+	got := readCrooked("ok {\"tanker\":[\"Grog: a.  Altså b.\",\"\",\"" + strings.Repeat("x", 500) + "\"]} slut")
+	if fmt.Sprint(got) != "[Grog: a. Altså b.]" || len(readCrooked("nej")) != 0 {
+		t.Fatal(got)
+	}
+	_, u := buildPrompt(nil, nil, nil, "te\n"+crookedMark+" noget", 8)
+	_, v := buildPrompt(nil, nil, nil, "te", 8)
+	if !strings.Contains(u, "motoren") || strings.Contains(v, "motoren") {
+		t.Fatal(u, v)
+	}
+}
