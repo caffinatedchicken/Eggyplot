@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.5"
+VERSION = "0.6.0"
 HERE = Path(__file__).resolve().parent
 
 
@@ -195,6 +195,33 @@ def next_id(s):
     return s["next"]
 
 
+def scene(w, path):
+    head, _, text = path.read_text("utf-8").replace("\r\n", "\n").partition("\n\n")
+    x = {"id": 0, "lang": w["code"], "title": "", "idea": "", "who": [], "text": text.strip(), "good": True, "school": True, "at": now()}
+    for line in head.split("\n"):
+        k, _, v = line.partition(":")
+        if k == w["title"]:
+            x["title"] = v.strip()
+        elif k == w["who"]:
+            x["who"] = [n.strip() for n in v.split(",")]
+    return x
+
+
+def newcomers(dir, s):
+    """Gives those who already have a cast the characters that came later, once. Someone who is fired stays fired."""
+    who = "al-norm"
+    if who in s["given"]:
+        return
+    for code, file in (("da", "9.txt"), ("en", "8.txt")):
+        text = (HERE / code / "figurer" / (who + ".txt")).read_text("utf-8")
+        if not any(same(f["name"], figure_name(text)) for f in figures(dir, code)):
+            write_file(dir / code / "figurer" / (who + ".txt"), text)
+        x = scene(WORDS[code], HERE / code / "skole" / file)
+        if not any(o["text"] == x["text"] for o in s["scripts"]):
+            s["scripts"].append({**x, "id": next_id(s)})
+    s["given"].append(who)
+
+
 def school(s, w):
     """Some scenes written by hand, so the brain has something to learn from on the first day."""
     code = w["code"]
@@ -202,15 +229,7 @@ def school(s, w):
         return
     s["schooled"].append(code)
     for f in sorted((HERE / code / "skole").glob("*.txt")):
-        head, _, text = f.read_text("utf-8").replace("\r\n", "\n").partition("\n\n")
-        x = {"id": next_id(s), "lang": code, "title": "", "idea": "", "who": [], "text": text.strip(), "good": True, "school": True, "at": now()}
-        for line in head.split("\n"):
-            k, _, v = line.partition(":")
-            if k == w["title"]:
-                x["title"] = v.strip()
-            elif k == w["who"]:
-                x["who"] = [n.strip() for n in v.split(",")]
-        s["scripts"].append(x)
+        s["scripts"].append({**scene(w, f), "id": next_id(s)})
     s["memories"].append({"id": next_id(s), "lang": code, "what": tr(
         w, "Igor har ventet på en pakke fra PostNok siden februar. I pakken er der et nyt overvågningskamera til Brian. Igor har ikke sagt det til ham.",
         "Igor has waited for a parcel from PostMaybe since February. Inside is a new security camera for Brian. Igor has not told him."),
@@ -644,7 +663,8 @@ def stale(s, old):
         return False
     for o in old:
         b, m = pairs(o)
-        if 40 * sum(min(x, b.get(k, 0)) for k, x in a.items()) > 13 * (n + m):
+        limit = 16 if n + m < 40 else 13  # "There is no panther" is an answer to "Where panther?", not the same
+        if 40 * sum(min(x, b.get(k, 0)) for k, x in a.items()) > limit * (n + m):
             return True
     return False
 
@@ -718,11 +738,34 @@ def copied(says, names, taught):
     return any(same(bare(says), bare(x)) for x in names + taught) or stale(says, taught)
 
 
-def read_scene(w, raw, names, taught):
+def signatures(figs):
+    """The example lines in the character files. "Where panther?" is funny once: each may use one of their own per scene."""
+    return {f["name"]: [x.strip()[2:].strip() for x in f["text"].split("\n") if x.strip().startswith("- ")] for f in figs}
+
+
+def bare_words(s):
+    return re.findall(r"[^\W_]+", s.lower())
+
+
+def parrots(says, own):
+    """Is a line, or does it hold, one of the character's own examples?"""
+    every = " " + " ".join(bare_words(says)) + " "
+    for x in own:
+        if stale(says, [x]):
+            return True
+        for part in re.split(r"[.!?…]+", x):
+            p = bare_words(part)
+            q = " " + " ".join(p) + " "
+            if p and (len(p) > 2 and q in every or q == every):
+                return True
+    return False
+
+
+def read_scene(w, raw, names, taught, own):
     """Item by item, so an answer that was cut off in the middle can still be used.
 
     Lines that are only a name, or copied from the scenes it has learned from, are left out."""
-    out, said = [], []
+    out, said, used = [], [], set()
     for x in re.findall(r"\{[^{}]*\}", THINK.sub("", raw)):
         try:
             v = json.loads(x)
@@ -733,8 +776,7 @@ def read_scene(w, raw, names, taught):
         who = v.get("who") or ""
         says = short((v.get("says") or "").replace("[", " ").replace("]", " "), 300).strip('"“” ')
         says, inner = unname(says, who)
-        if inner:
-            v["feeling"] = inner
+        v["feeling"] = inner or (v.get("feeling") or "").strip() or w["moods"][0]
         if who == "pause":
             if out and not out[-1].startswith("[pause"):
                 out.append("[pause 2]")
@@ -745,6 +787,10 @@ def read_scene(w, raw, names, taught):
         else:
             for n in names:
                 if same(n, who):
+                    if parrots(says, own.get(n, [])):
+                        if n in used:
+                            break
+                        used.add(n)
                     said.append(says)
                     out.append(clean(w, n + " (" + (v.get("feeling") or "") + "): " + says, names))
     return ("\n".join(out), len(said)) if len(said) > 1 else ("", 0)
@@ -806,10 +852,11 @@ class App:
         put_defaults(self.dir)
         raw = self.file.read_bytes() if self.file.exists() else b""
         got = json.loads(raw) if raw else {}
-        self.s = {"next": 0, "scripts": [], "memories": [], "lang": "", "schooled": [], "address": "", "model": ""}
+        self.s = {"next": 0, "scripts": [], "memories": [], "lang": "", "schooled": [], "given": [], "address": "", "model": ""}
         self.s.update({k: v for k, v in got.items() if v is not None})
         for w in WORDS.values():
             school(self.s, w)
+        newcomers(self.dir, self.s)
         self.save()
 
     def save(self):
@@ -887,7 +934,7 @@ class App:
             text, most = "", 0
             for heat in (0.8, 1.0):
                 raw = ask(b, model, system, user, heat, form=scene_form(w, names, lines))
-                t, n = read_scene(w, raw, names, spoken(examples))
+                t, n = read_scene(w, raw, names, spoken(examples), signatures(figs))
                 if n > most:
                     text, most = t, n
                 if most >= max(4, lines // 2):
@@ -1004,6 +1051,7 @@ class App:
         def put(line, more={}):
             script.append(line)
             send({"piece": line + "\n", **more})
+        own, used = signatures(figs), set()
         waited = {n: i - len(names) for i, n in enumerate(names)}
         last, words, quiet = "", "", False
         for i in range(turns):
@@ -1023,11 +1071,14 @@ class App:
                     continue
                 t = v
                 known = " ".join([place] + seen + names)
-                if not (not t["says"] and quiet) and not stale(t["says"], said) and not leaks(t["says"], notes[n]["hides"], known):
+                again = n in used and parrots(t["says"], own[n])
+                if not (not t["says"] and quiet) and not stale(t["says"], said) and not leaks(t["says"], notes[n]["hides"], known) and not again:
                     good = True
                     break
             if not good:
                 t["says"] = ""  # better silent than the same again, or the secret
+            if t["says"] and parrots(t["says"], own[n]):
+                used.add(n)
             if stale(t["does"], did):
                 t["does"] = ""
             more = {"name": n, "thought": t["thought"]}

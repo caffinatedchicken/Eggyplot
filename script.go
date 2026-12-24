@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"regexp"
 	"strings"
+	"unicode"
 )
 
 func buildPrompt(w *Words, figs []Figure, mem []Memory, firms []Firm, examples []string, idea string, lines int) (system, user string) {
@@ -270,8 +271,9 @@ var reItem = regexp.MustCompile(`\{[^{}]*\}`)
 // readScene turns the form into a script. It goes item by item, so an answer
 // that was cut off in the middle can still be used.
 // Lines that are only a name, or copied from the scenes it has learned from, are left out.
-func readScene(w *Words, raw string, names, taught []string) (string, int) {
+func readScene(w *Words, raw string, names, taught []string, own map[string][]string) (string, int) {
 	var out, said []string
+	used := map[string]bool{}
 	for _, x := range reItem.FindAllString(reThink.ReplaceAllString(raw, ""), -1) {
 		var v struct{ Who, Feeling, Says string }
 		if json.Unmarshal([]byte(x), &v) != nil {
@@ -284,6 +286,9 @@ func readScene(w *Words, raw string, names, taught []string) (string, int) {
 				v.Feeling = f
 			}
 		}
+		if strings.TrimSpace(v.Feeling) == "" {
+			v.Feeling = w.moods[0]
+		}
 		switch {
 		case v.Who == "pause":
 			if len(out) > 0 && !strings.HasPrefix(out[len(out)-1], "[pause") {
@@ -295,6 +300,12 @@ func readScene(w *Words, raw string, names, taught []string) (string, int) {
 		default:
 			for _, n := range names {
 				if strings.EqualFold(n, v.Who) {
+					if parrots(says, own[n]) {
+						if used[n] {
+							break
+						}
+						used[n] = true
+					}
 					said = append(said, says)
 					out = append(out, clean(w, n+" ("+v.Feeling+"): "+says, names))
 				}
@@ -305,6 +316,43 @@ func readScene(w *Words, raw string, names, taught []string) (string, int) {
 		return "", 0
 	}
 	return strings.Join(out, "\n"), len(said)
+}
+
+// signatures are the example lines in the character files. "Where panther?" is
+// funny once: each may use one of their own per scene.
+func signatures(figs []Figure) map[string][]string {
+	m := map[string][]string{}
+	for _, f := range figs {
+		for _, l := range strings.Split(f.Text, "\n") {
+			if x, ok := strings.CutPrefix(strings.TrimSpace(l), "- "); ok {
+				m[f.Name] = append(m[f.Name], strings.TrimSpace(x))
+			}
+		}
+	}
+	return m
+}
+
+var reSentence = regexp.MustCompile(`[.!?…]+`)
+
+func bareWords(s string) (string, int) {
+	f := strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
+	return " " + strings.Join(f, " ") + " ", len(f)
+}
+
+// parrots tells whether a line is, or holds, one of the character's own examples.
+func parrots(says string, own []string) bool {
+	all, _ := bareWords(says)
+	for _, x := range own {
+		if stale(says, []string{x}) {
+			return true
+		}
+		for _, part := range reSentence.Split(x, -1) {
+			if p, n := bareWords(part); n > 0 && (n > 2 && strings.Contains(all, p) || all == p) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func copied(says string, names, taught []string) bool {

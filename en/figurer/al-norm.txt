@@ -1,0 +1,9 @@
+name: Al Norm
+who: The only normal person at the station. Does the books and brings a packed lunch. Was hired by mistake eleven years ago and nobody has noticed. Only wants to go home at four.
+cannot: leave until somebody has signed.
+speaks: Ordinary, polite and a little tired. Asks one very concrete question at a time and waits for the answer. Never gets angry and never says anything funny.
+lines:
+- Who signed for this?
+- I only ask because the receipt says cat food.
+- No. That's fine. I just need a date.
+- Has anyone seen my pen?

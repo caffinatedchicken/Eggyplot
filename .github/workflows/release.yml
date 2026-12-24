@@ -85,7 +85,7 @@ jobs:
           p figur '{"text":"navn: Con\nhvem: en, Windows ikke kan lide"}'
           taskkill //F //IM Eggyplot.exe; sleep 1
           try/Eggyplot.exe -stille & up
-          curl -sf $u/api/state | python -c "import json,sys;d=json.load(sys.stdin);s=d['state'];assert d['lang']=='da' and len(d['figures'])==8 and len(s['scripts'])==15 and any(m['what']=='sofa af pizza' for m in s['memories']) and 'PostNok' in d['bible']"
+          curl -sf $u/api/state | python -c "import json,sys;d=json.load(sys.stdin);s=d['state'];assert d['lang']=='da' and len(d['figures'])==9 and len(s['scripts'])==17 and any(m['what']=='sofa af pizza' for m in s['memories']) and 'PostNok' in d['bible']"
           taskkill //F //IM Eggyplot.exe
           cp README.md CHANGELOG.md LICENSE out/Eggyplot/
           mkdir -p out/python/Eggyplot
@@ -101,7 +101,7 @@ jobs:
           python -m zipfile -e "out/$PYZIP" try2
           python try2/Eggyplot/eggyplot.py -stille &
           for i in $(seq 20); do curl -sf http://127.0.0.1:3691/api/state >/dev/null && break; sleep 1; done
-          curl -sf http://127.0.0.1:3691/api/state | python -c "import json,sys;assert len(json.load(sys.stdin)['state']['scripts'])==15"
+          curl -sf http://127.0.0.1:3691/api/state | python -c "import json,sys;assert len(json.load(sys.stdin)['state']['scripts'])==17"
           curl -sf http://127.0.0.1:3691/ | grep -q 'Satire Bible'
           kill %1
       - name: Write release text

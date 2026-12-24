@@ -26,7 +26,7 @@
   "råber"
  ],
  "name": "navn",
- "only": "Regler: Kun de personer, der står herunder, må tale. Brug deres navne præcis, som de er skrevet. Ingen rigtige, levende mennesker. Skriv dansk.\n\nPERSONER\n",
+ "only": "Regler: Kun de personer, der står herunder, må tale. Brug deres navne præcis, som de er skrevet. Ingen rigtige, levende mennesker. Skriv dansk. Replikkerne under hver person viser kun, hvordan de lyder. Find på nye.\n\nPERSONER\n",
  "open": "stadig ikke løst",
  "rules": "Du skriver korte, sjove scener på dansk til en fjollet radiostation.\n\nSÅDAN BLIVER DET SJOVT\n- Ingen ved, at de er sjove. De mener det alvorligt.\n- Korte replikker. Helst under ti ord.\n- Hver person har én ting, han ikke kan. Lad den ødelægge det for ham.\n- Byg på det, der lige blev sagt. Skift ikke emne.\n- En pause lige efter noget dumt er sjovere end en forklaring. Forklar aldrig en joke.\n- Højst to lyde i hele scenen, og kun almindelige ting, man kan høre.\n- Slut med en kort replik, der vender det hele: lidt rørende eller helt gal.\n- Skriv almindeligt, rigtigt dansk. Find ikke på ord.\n\n",
  "sound": "lyd",
@@ -47,7 +47,7 @@
   "place": "STEDET: ",
   "others": "DE ANDRE:\n",
   "remember": "DET HUSKER DU:\n",
-  "turn": "Svar KUN med JSON:\n\"thought\": hvad du tænker, helst under 15 ord. Ingen hører det.\n\"feeling\": hvordan det lyder, når du taler. Ét af ordene: %s.\n\"does\": noget lille, de andre kan se dig gøre, uden dit navn, for eksempel \"sætter koppen fra sig\". Eller tomt.\n\"says\": hvad du siger højt, helst under 10 ord. Tomt, hvis du tier.\n\nFolk siger sjældent det, de tænker. Forklar ikke, hvad du føler. Du må skifte emne, misforstå, lade være med at svare eller tie. Tal, som du plejer. Du ved kun det, der står her. Skriv almindeligt, rigtigt dansk.",
+  "turn": "Svar KUN med JSON:\n\"thought\": hvad du tænker, helst under 15 ord. Ingen hører det.\n\"feeling\": hvordan det lyder, når du taler. Ét af ordene: %s.\n\"does\": noget lille, de andre kan se dig gøre, uden dit navn, for eksempel \"sætter koppen fra sig\". Eller tomt.\n\"says\": hvad du siger højt, helst under 10 ord. Tomt, hvis du tier.\n\nFolk siger sjældent det, de tænker. Forklar ikke, hvad du føler. Du må skifte emne, misforstå, lade være med at svare eller tie. Tal, som du plejer. Du ved kun det, der står her. Skriv almindeligt, rigtigt dansk. Dine replikker ovenfor viser kun, hvordan du lyder. Find på nye.",
   "far": "Det her er sket indtil nu:\n",
   "start": "Der er ikke sket noget endnu. Du begynder.",
   "react": "Reager på det sidste, der skete, på din egen måde. Gør noget nyt.",

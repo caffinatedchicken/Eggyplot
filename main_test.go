@@ -23,7 +23,7 @@ func app(t *testing.T) *App {
 
 func TestCast(t *testing.T) {
 	a := app(t)
-	if f := figures(a.dir, "da"); len(f) != 7 {
+	if f := figures(a.dir, "da"); len(f) != 8 {
 		t.Fatal(len(f))
 	}
 	if _, n := a.cast("da", []string{"grog"}); len(n) != 1 || n[0] != "Grog" {
@@ -35,7 +35,7 @@ func TestCast(t *testing.T) {
 		}
 	}
 	es, _ := os.ReadDir(filepath.Dir(a.dir))
-	if len(es) != 1 || len(figures(a.dir, "da")) != 11 {
+	if len(es) != 1 || len(figures(a.dir, "da")) != 12 {
 		t.Fatal("a file landed outside, or is missing", es, len(figures(a.dir, "da")))
 	}
 	if _, e := a.act(nil, "figur", request{Lang: "da", Text: "navn: GROG"}); e == nil {
@@ -69,7 +69,7 @@ func TestSchool(t *testing.T) {
 		n := len(s.Scripts)
 		school(&s, w)
 		school(&s, w)
-		if len(s.Scripts) != n+map[string]int{"da": 8, "en": 7}[w.code] || len(figures(a.dir, w.code)) != 7 {
+		if len(s.Scripts) != n+map[string]int{"da": 9, "en": 8}[w.code] || len(figures(a.dir, w.code)) != 8 {
 			t.Fatal(w.code, len(s.Scripts), len(figures(a.dir, w.code)))
 		}
 		if len(teach(s.Scripts, w.code, []string{"New"}, 2)) != 2 {
@@ -93,7 +93,7 @@ func TestSchool(t *testing.T) {
 	if got := teach(s.Scripts, "da", []string{"Grog", "Trog"}, 2); len(got) != 2 || got[0] != "MIN EGEN" {
 		t.Error("the user's own scene must come first", got)
 	}
-	if got := teach(s.Scripts, "en", []string{"Grog"}, 9); strings.Contains(strings.Join(got, ""), "MIN EGEN") || len(got) != 7 {
+	if got := teach(s.Scripts, "en", []string{"Grog"}, 9); strings.Contains(strings.Join(got, ""), "MIN EGEN") || len(got) != 8 {
 		t.Error("the languages must not mix", got)
 	}
 }
@@ -299,7 +299,7 @@ func TestStoryBecomesScript(t *testing.T) {
 		t.Fatal("story")
 	}
 	taught := spoken([]string{"GROG (rolig): Hvor panter?\n[pause 2]\nNØRDEN (sur): Som jeg sagde, i 1992-"})
-	got, count := readScene(&danish, `{"lines":[{"who":"Grog","feeling":"sur","says":"Kop så lille."},{"who":"Grog","says":"Trog!"},{"who":"Trog","says":"Hvor panter"},{"who":"Trog","says":"Som jeg sagde i 1992."},{"who":"pause","says":""},{"who":"lyd","says":"en dør"},{"who":"Trog","feeling":"stolt","says":"Trog har ret."},{"who":"Gr`, n, taught)
+	got, count := readScene(&danish, `{"lines":[{"who":"Grog","feeling":"sur","says":"Kop så lille."},{"who":"Grog","says":"Trog!"},{"who":"Trog","says":"Hvor panter"},{"who":"Trog","says":"Som jeg sagde i 1992."},{"who":"pause","says":""},{"who":"lyd","says":"en dør"},{"who":"Trog","feeling":"stolt","says":"Trog har ret."},{"who":"Gr`, n, taught, nil)
 	if got != "GROG (sur): Kop så lille.\n[pause 2]\n[lyd: en dør]\nTROG (stolt): Trog har ret." || count != 2 {
 		t.Fatal(got, count)
 	}
@@ -312,7 +312,7 @@ func TestNamedTwice(t *testing.T) {
 	if got := clean(&english, in, n); got != want || clean(&english, got, n) != got {
 		t.Fatal(got)
 	}
-	got, _ := readScene(&english, `{"lines":[{"who":"Grog","feeling":"happy","says":"Grog (proud): We found it."},{"who":"Trog","feeling":"angry","says":"TROG (shouts): Impossible."}]}`, n, nil)
+	got, _ := readScene(&english, `{"lines":[{"who":"Grog","feeling":"happy","says":"Grog (proud): We found it."},{"who":"Trog","feeling":"angry","says":"TROG (shouts): Impossible."}]}`, n, nil, nil)
 	if got != "GROG (proud): We found it.\nTROG (shouts): Impossible." {
 		t.Fatal(got)
 	}
@@ -356,5 +356,33 @@ func TestCarry(t *testing.T) {
 	}
 	if _, e = b.unpack(Copy{}, &english); e == nil {
 		t.Fatal("anything goes")
+	}
+}
+
+func TestOneCatchphraseEach(t *testing.T) {
+	a := app(t)
+	figs, names := a.cast("en", []string{"Grog", "Brian"})
+	own := signatures(figs)
+	if !parrots("Where panther", own["Grog"]) || !parrots("Oh. Grog not touch! No.", own["Grog"]) || parrots("Grog lost the cup.", own["Grog"]) || parrots("Where panther?", own["Brian"]) {
+		t.Fatal(own)
+	}
+	got, n := readScene(&english, `{"lines":[{"who":"Grog","says":"Where panther?"},{"who":"Brian","says":"There is no panther."},{"who":"Grog","says":"Cup so small."},{"who":"Grog","says":"Grog sit now."}]}`, names, nil, own)
+	if n != 3 || strings.Contains(got, "small") {
+		t.Fatal(got)
+	}
+}
+
+func TestNewcomerComesOnce(t *testing.T) {
+	a := app(t)
+	os.Remove(filepath.Join(a.dir, "da", "figurer", "al-norm.txt"))
+	s := State{Scripts: []Script{{School: true, Text: "old"}}}
+	for i := 0; i < 2; i++ {
+		if e := newcomers(a.dir, &s); e != nil || len(s.Scripts) != 3 || len(figures(a.dir, "da")) != 8 {
+			t.Fatal(e, len(s.Scripts), len(figures(a.dir, "da")))
+		}
+	}
+	os.Remove(filepath.Join(a.dir, "da", "figurer", "al-norm.txt"))
+	if newcomers(a.dir, &s); len(figures(a.dir, "da")) != 7 {
+		t.Fatal("he was fired")
 	}
 }

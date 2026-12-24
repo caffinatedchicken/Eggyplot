@@ -191,7 +191,7 @@ func (a *App) write(w http.ResponseWriter, r *http.Request, q request) {
 				say("error", e.Error())
 				return
 			}
-			if t, n := readScene(l, raw, names, spoken(examples)); n > most {
+			if t, n := readScene(l, raw, names, spoken(examples), signatures(figs)); n > most {
 				text, most = t, n
 			}
 			if most >= max(4, q.Lines/2) {
@@ -497,6 +497,9 @@ func main() {
 	if e == nil {
 		school(&a.s, &danish)
 		school(&a.s, &english)
+		if e = newcomers(a.dir, &a.s); e != nil {
+			fmt.Println(e)
+		}
 		e = a.save()
 	}
 	if e != nil {
