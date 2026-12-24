@@ -13,7 +13,7 @@ for i in range(3):
         show(k,f"== again={a} {time.time()-t:.0f}s "+str([x["error"] for x in v if "error" in x])); 
         x="".join(x.get("text","") for x in v); show(k,x)
         show(k,"CHECK "+post("tjek",{"lang":l,"who":who,"text":x}))
-if n==1:
+if 0:
     r=json.loads(post("forbered",{"lang":"da","who":["Grog","Brian"],"idea":"Grog har fået en lyserød tutu"})); show("LIVE",json.dumps(r,ensure_ascii=False)); 
     if "plan" in r:
         for x in post("lev",{"lang":"da","who":["Grog","Brian"],"idea":"","plan":r["plan"],"lines":8}).splitlines():
