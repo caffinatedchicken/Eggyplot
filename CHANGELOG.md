@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+- A cook and a waiter from an example inside the program kept walking into scenes. They have been let go
+- Clearer message when someone speaks who was not picked for the scene
+
+*Dansk: kokken og tjeneren er væk, og beskeden om figurer, der ikke er valgt, er til at forstå.*
+
 ## 0.5.1
 - A small brain sometimes writes a short story instead of a script, with nobody named. The program now notices after a few lines, stops it, and asks again in a form where every line must have a name
 

@@ -1,0 +1,781 @@
+qwen3.5:2b da A 0 [Brian sætter koppen fra sig på bordet]
+qwen3.5:2b da A 0 BRIAN (rolig): Det er fint. Jeg skal have nøglerne.  <<Jeg har ventet tidligt om morgenen, og nu er den udfordring klar.>>
+qwen3.5:2b da A 0 [Grog kigger hen til sin proteinbøtte]
+qwen3.5:2b da A 0 GROG (håb): Grog... Grog ikke røre  <<Han holder nøglerne i hånden. Hvad hvis han snerker?>>
+qwen3.5:2b da A 0 [Trog volder ikke nogen skade på koppen, selvom Brian tager den fra sig]
+qwen3.5:2b da A 0 TROG (håb): Det hedder femogfyrre-femten.  <<Han siger det som et krav om nøglerne? Det giver mig en tankegang i øjnene.>>
+qwen3.5:2b da A 0 [Brian tvinger Trog at sætte koppen på bordet igen]
+qwen3.5:2b da A 0 BRIAN (rolig): Fem og fire. Nu er det fem og fem.  <<Måske såg de ikke efter nøglerne i starten.>>
+qwen3.5:2b da A 0 [Grog rører proteinbøttet en smule foran siden af maven]
+qwen3.5:2b da A 0 GROG (håb): Næu. Så bliver det så.  <<Det her giver ham stor panik.>>
+qwen3.5:2b da A 0 [Trog lader koppen stå på bordet med Brian's hånd under]
+qwen3.5:2b da A 0 TROG (håb): Troværdige  <<Hvis de taler om nøgler i dag, er de ikke ved at låse op, men vi skal bare lade være med at se dem.>>
+qwen3.5:2b da A 0 [Brian vækker Trog op fra proteinbøttet med en knibe i halsen]
+qwen3.5:2b da A 0 BRIAN (håb): Han har set, hvad de andre tænker.  <<Han har set troverden og håbet som et vågende hus for at få nøglerne.>>
+qwen3.5:2b da A 0 [Grog sætter proteinbøttet i maven, men sidder stille]
+qwen3.5:2b da A 0 GROG (råber): Grog! Grog!  <<Kunne ikke talte femtal ord over fire. Brian er ked af ham.>>
+qwen3.5:2b da A 0 [Trog tager koppen fra sig igen]
+qwen3.5:2b da A 0 TROG (håb): Trog... Trog har ret.  <<Han har set Brian's hån og gik i panik over proteinbøtten, selvom han ved det er en dum idé.>>
+qwen3.5:2b da A 0 [Brian kigger på timeren med et knækket øjeblik]
+qwen3.5:2b da A 0 BRIAN (bange): Nå, så ser det ud.  <<Han er en dum kedelig mand som ikke kan springe én detalje over.>>
+qwen3.5:2b da A 0 [Grog stikker hovedet i en side af maven]
+qwen3.5:2b da A 0 GROG (bange): Stille  <<Hvad sker der nu?>>
+qwen3.5:2b da A 0 [Trog kigger op på Brian's tøj]
+qwen3.5:2b da A 0 TROG (håb): Dug. Nu er det fem og fjerde.  <<Han ser ud til at blive klam for den nye logik om hundrede-talet.>>
+qwen3.5:2b da A 0 SCORE repeated=0.09 retries=3 blocked=0 actions=12 said=12 time=182s
+qwen3.5:2b da A 1 [Brian sætter koppen fra sig og venter på, hvad det giver mig at gøre næste gang]
+qwen3.5:2b da A 1 BRIAN (rolig): Jeg bemærkede en ny lampe. Den er af samme type som den gamle.  <<Værdenes tider går ud i øjnene. Jeg holder fast ved mit plan.>>
+qwen3.5:2b da A 1 [Grog sætter koppen fra sig]
+qwen3.5:2b da A 1 GROG (rolig): Grog!  <<Hun hører ikke om mig? Så kan jeg bare gå ud og køre i parken.>>
+qwen3.5:2b da A 1 [Trog sætter koppen fra sig og tænder lysene på skrivebordet for at se om noget sker]
+qwen3.5:2b da A 1 TROG (rolig): Det hedder femogfyrre-femten, Grog.  <<Han ser bare ham som en ny lampe? Det er dumt men det gør jeg godt til.>>
+qwen3.5:2b da A 1 [Grog tigger for nysgerrighed af at se mine øjne]
+qwen3.5:2b da A 1 GROG (råber): Fem og Fyrre-Fems? Grog har ikke set det.  <<Han tror han skal smide mig i botten.>>
+qwen3.5:2b da A 1 [Brian ryster hånden og kigger på tidsureren]
+qwen3.5:2b da A 1 BRIAN (sur): Det er fyrtent minutter efter otte. Jeg har set det.  <<De andre mener klokken helt forkert, mens jeg ved præcis tidspunktet for nøglerne.>>
+qwen3.5:2b da A 1 [Trog når Grog griner så højt]
+qwen3.5:2b da A 1 [Grog sætter en ny tøjende kop ned i bagved på bordet så den ikke sidder tyngre over kinden. Kigger på Brian med hvide øjne og skraver hårdt]
+qwen3.5:2b da A 1 GROG (rolig): Jeg! Jeg skal have munden fuldstændig tom af alt dette forvredes om tid. Grog har aldrig set time!  <<Hvisker i panik over at blive spurgt om timer, der kun er fem minutter tilbage. Trænger til en stor, mættelig kop af mad for at fjerne ubehaget.>>
+qwen3.5:2b da A 1 [Brian stikker hænderne ind i boksens håndtag og kigger efter nøgleren]
+qwen3.5:2b da A 1 BRIAN (håb): Hvis du mener Grog, så må han være der.  <<Grog er klar til at tage det for svaret, men han kan være en stakkels bodybuilder i situationer.>>
+qwen3.5:2b da A 1 GROG (håb): Grog!  <<Han tror ikke om tid. Han føler sig forvredet af Brian. Han er nervøs over for de andre.>>
+qwen3.5:2b da A 1 [Trog sætter sig ned ved siden af Brian og starter at kigge i tidsureren med en ny knivformet håndflade]
+qwen3.5:2b da A 1 TROG (glad): Hvad er du der for?  <<Han tror ikke, han kan vide noget om nøglerne.>>
+qwen3.5:2b da A 1 [Brian kigger ned i boksens håndtag om lidt]
+qwen3.5:2b da A 1 BRIAN (sur): Jeg kan ikke lide denne gætting.  <<De andre ser jo ud til at kunne se time, så hvorfor tror jeg ikke på dem?>>
+qwen3.5:2b da A 1 [Grog tigger om nøgleren igen]
+qwen3.5:2b da A 1 GROG (bange): hvor panter?  <<Det er roligt med dem begge. Brian og Trog er klar til at gå af sted. Jeg kan ikke tale højt nok så de forstår mig.>>
+qwen3.5:2b da A 1 SCORE repeated=0.0 retries=5 blocked=1 actions=11 said=11 time=210s
+qwen3.5:2b da A 2 [Brian sætter koppen fra sig med et smil på læben]
+qwen3.5:2b da A 2 BRIAN (rolig): Vær ikke så dum, Grog. Jeg har brugt tid.  <<Grog har ladet sig sultne af proteinpulver og er forvirret over nøglerne.>>
+qwen3.5:2b da A 2 [Grog sætter proteinbøttet fra bordet og kaster den i luften, så den flyver op til himmelen]
+qwen3.5:2b da A 2 GROG (hån): Grog ikke.  <<Brian siger han er værd tiden? Hvorfor?>>
+qwen3.5:2b da A 2 [Trog lader proteinbøtte falne ned fra sofabordet]
+qwen3.5:2b da A 2 TROG (sur): Det hedder femogfyrre-femten.  <<Hårde for Brian at kaste pulvern i luften. Det ser ud til, han vil have et svar uden for de normale rammer.>>
+qwen3.5:2b da A 2 [Brian piger en glass hvide mælk, og trækker op med koppen frem til næsen for at teste luftstrømmen i hovedet]
+qwen3.5:2b da A 2 BRIAN (rolig): Held. En god tid.  <<Trog er ude af kontrol over tid. Hans overspisningssyge får ham selv med.>>
+qwen3.5:2b da A 2 [Grog sætter proteinbøtte fra sig igen]
+qwen3.5:2b da A 2 GROG (håb): Grog.  <<Han er sur? Noe kan jeg ikke høre.>>
+qwen3.5:2b da A 2 [Trog sætter sig fra sofabordet med et klogt blik]
+qwen3.5:2b da A 2 TROG (rolig): Håb. Vi har nok.  <<Han kan ikke mærke smidigheden ved at give en hvid mælkekasse til Brian.>>
+qwen3.5:2b da A 2 [Brian sætter koppen fra sig for sidde lidt mere,]
+qwen3.5:2b da A 2 BRIAN (sur): 14.50.  <<Når de begynder at tale om klokken igen, kan jeg ikke ignorere det.>>
+qwen3.5:2b da A 2 [Grog banger hovedkærliggørendets øer op]
+qwen3.5:2b da A 2 GROG (hån): Kop!  <<De andre ser ud til at have fundet en ny måde på at teste dem.>>
+qwen3.5:2b da A 2 [Trog kigger i Grogens øjne og holder tungen fast lidt langsomt]
+qwen3.5:2b da A 2 TROG (sur): Kop.  <<Brian tester luftstrømmen og siger noget om 'femog-ti-fyrre'. Jeg skal kigge på det med et nysgerrigt, forvirret blik.>>
+qwen3.5:2b da A 2 [Brian vinder sig et glas mælk]
+qwen3.5:2b da A 2 BRIAN (stolt): Håb.  <<Lækker. Jeg vil ikke kigge på dem.>>
+qwen3.5:2b da A 2 GROG (hån): Fem og fire.  <<Han har prøvet at sige 'krop'. Han tror ikke nok på sig selv.>>
+qwen3.5:2b da A 2 TROG (forvirret): Trog har ret.  <<Han mener ikke, at han skal vinde eller være klar over hvad der sker>>
+qwen3.5:2b da A 2 SCORE repeated=0.0 retries=5 blocked=0 actions=10 said=12 time=201s
+qwen3.5:2b da A 3 [Brian rytter med bussen og går op ad trappen, men det er en almindelig gang]
+qwen3.5:2b da A 3 BRIAN (rolig): Der er ikke sket noget endnu.  <<Jeg vil finde nøglerne til senderen. Jeg har gået hen i rummet.>>
+qwen3.5:2b da A 3 [Grog når han går op ad trappen uden at skubbe mig i vejret]
+qwen3.5:2b da A 3 GROG (sur): Han kommer bare for at se på min proteinbøtte.  <<Han kommer her bare for at finde ud af, hvor meget jeg kan lade være med at sige om mit hjerte.>>
+qwen3.5:2b da A 3 [Trog fælder sin kop af på bordet, men trækker ikke sig tilbage i hænderne når han hører det om proteinbøtte]
+qwen3.5:2b da A 3 TROG (råber): Han holder helt op med at være rolig og se ud til også at være sur over for mig  <<Han holder helt op med at være rolig og ser ud til også at være sur over for mig.>>
+qwen3.5:2b da A 3 [Brian sætter koppen fra sig og kigger ned mod den tomme sofa]
+qwen3.5:2b da A 3 BRIAN (rolig): Det er kun en gang i levetid.  <<Hvorfor er de så kedelige? Jeg skal bare finde nøglerne.>>
+qwen3.5:2b da A 3 [Grog lægger sin kop i hænderne som om han vil gå hen til boksen]
+qwen3.5:2b da A 3 GROG (hån): Hvad er for et skit?  <<Han bliver sur over mig og Brian.>>
+qwen3.5:2b da A 3 [Trog sætter bollen på skrivebordet og starter med at kigge rundt i rummet]
+qwen3.5:2b da A 3 TROG (råber): Han er dum. Han har aldrig læst bog.  <<Hårderligt. Brian er ked af at se hans kop, mens Trog bare hader ham for at spilde en guldmedalje.>>
+qwen3.5:2b da A 3 [Brian kigger på boksen, så lægger den ned ved siden af sin bodybuilder]
+qwen3.5:2b da A 3 BRIAN (rolig): Det er bare det.  <<Sådan en idiot med et hjerte af guld og proteinpulver.>>
+qwen3.5:2b da A 3 [Grog gænger ud fra sofaen og kigger rundt i rummet som en båd]
+qwen3.5:2b da A 3 GROG (sur): Så skit.  <<Han vil ikke høre om proteinbøtte.>>
+qwen3.5:2b da A 3 [Trog sætter bollen ned forbi Brian]
+qwen3.5:2b da A 3 TROG (stolt): Trog læser bog en gang.  <<Han er ikke dummenes, han læste bog i dag.>>
+qwen3.5:2b da A 3 [Brian sætter koppen fra sig]
+qwen3.5:2b da A 3 BRIAN (hån): De er alle dumme.  <<Han tror bare om de er dumme.>>
+qwen3.5:2b da A 3 [Grog lægger koppen på gulvet og starter at kigge omkring som om verden er for lille]
+qwen3.5:2b da A 3 GROG (råber): Verden er for lille.  <<Han holder hån over Brian. Jeg skal ikke sige 'grog'. Han tror ikke han kommer til at smide os alle i proteinbøttens indehaver.>>
+qwen3.5:2b da A 3 [Trog sætter bollen ind i hænderne]
+qwen3.5:2b da A 3 TROG (glad): Det hedder femogfyrre-femten.  <<Han tror nu, verden er for lille og han har læst en bog. Han skal prøve at bevise sig selv som den kloge, så de andre må acceptere ham igen.>>
+qwen3.5:2b da A 3 SCORE repeated=0.0 retries=0 blocked=0 actions=12 said=12 time=151s
+qwen3.5:2b da B 0 [Brian sætter koppen fra sig på bordet]
+qwen3.5:2b da B 0 BRIAN (rolig): Jeg skal finde dem.  <<Nøglerne er væk, men jeg kigger bare igen i rummet.>>
+qwen3.5:2b da B 0 [Grog kigger kuglen i øjnene]
+qwen3.5:2b da B 0 GROG (rolig): Grog ikke.  <<Han finder nøglerne til senderen? Skal han låse op?>>
+qwen3.5:2b da B 0 [Trog lader koppen ligge i hånden]
+qwen3.5:2b da B 0 TROG (sur): Bry, der er noget galt. Vi skal bruge dem til at hente Grog fra skattemyndighederne.  <<Tvetes, de taler om nøgler, og jeg ved det bare.>>
+qwen3.5:2b da B 0 [Grog kigger ind i proteinbøtten]
+qwen3.5:2b da B 0 GROG (hån): Grog ikke. Vi skal hente ham fra skattemyndighederne  <<Han tror jeg ikke... Jeg kan ikke røre.>>
+qwen3.5:2b da B 0 [Brian lader koppen fra sig i hænderne]
+qwen3.5:2b da B 0 BRIAN (sur): Jeg har ikke tid til en diskussion.  <<De andre ser sådan ud... jeg tror de har stjålet mine nøgler og vil forsvare sin plan. Jeg skal bare gå hen og hente dem uden deres indflydelse.>>
+qwen3.5:2b da B 0 [Trog sætter en ny kop af vand på bordet]
+qwen3.5:2b da B 0 TROG (sur): Skattemyndighederne har brug for dig, Bry.  <<Han tror bare vi er dumme og skal gå op i skatte. Fisker den samme sabel fra begge sider.>>
+qwen3.5:2b da B 0 [Grog puder koppen ned]
+qwen3.5:2b da B 0 GROG (rolig): Skattemyndighederne kan bare se.  <<De andre er sur? Det er ikke ret. De skal være i orden.>>
+qwen3.5:2b da B 0 [Brian sætter sin nøgle på bordskabet og starter at skifte kursen]
+qwen3.5:2b da B 0 BRIAN (rolig): Jeg bemærker, Grog har fundet en ny lampe.  <<Femten minutter frem. Fjenden er i gang med at lægge en ny kop af samme materiale. Det bliver stadig rolig udenpå.>>
+qwen3.5:2b da B 0 [Grog bryder sig om sin egen kop]
+qwen3.5:2b da B 0 GROG (sur): Hvad skal jeg gøre med den her?  <<Grog går i gang med at ryste hånden og tvinger Brian til at se ham igen.>>
+qwen3.5:2b da B 0 [Trog høver koppen op i luften]
+qwen3.5:2b da B 0 TROG (sur): Det hedder femogfyrre-femten, Grog.  <<Hvis Brian er rolig og uden interesser for mig selv...>>
+qwen3.5:2b da B 0 [Grog liver koppen frem igen og kigger på Brian]
+qwen3.5:2b da B 0 GROG (sur): Femogfyrre-femten er en tom ting. Der må stilles noget.  <<Jeg kan ikke tælle over femten, men jeg føler mig bange for dem.>>
+qwen3.5:2b da B 0 [Brian lader koppen stå på bordet]
+qwen3.5:2b da B 0 BRIAN (sur): Klokken står der nu 14.45.  <<Det her er et af Brian's små øjeblikke, hvor han kan sidde og tælle minutter uden at tale med sig selv.>>
+qwen3.5:2b da B 0 SCORE repeated=0.0 retries=0 blocked=0 actions=12 said=12 time=265s
+qwen3.5:2b da B 1 [Brian sætter koppen fra sig]
+qwen3.5:2b da B 1 BRIAN (rolig): Serveren er oppe.  <<Jeg skal have nøglerne til senderen. Jeg ser dem væk og føler, at de er i fare.>>
+qwen3.5:2b da B 1 [Grog trækker armene om sig selv og tænder]
+qwen3.5:2b da B 1 GROG (rolig): Grog, hvor er de?  <<Grog trækker hårdt ind i benene. Verden forsvinder.>>
+qwen3.5:2b da B 1 [Trog sætter koppen tilbage på bordet]
+qwen3.5:2b da B 1 TROG (råber): Nøglerne er væk. Men Grog har ret, det hedder femogfyrre-femten.  <<Han spørger efter nøglerne - eller måske bare bønnerne?>>
+qwen3.5:2b da B 1 [Grog nårner fra bordskiveren op til hovedet]
+qwen3.5:2b da B 1 GROG (hån): Grog går lige ud.  <<Han tror, jeg bliver spurgt om nøglerne.>>
+qwen3.5:2b da B 1 [Brian bærer koppen til munden]
+qwen3.5:2b da B 1 BRIAN (rolig): Jeg vil ikke lade ham ramme mig.  <<Troe er helt dum med at forsøge at ramme mig for nøglerne. Han tror bare, han kan løse problemet med sin magt som FIST-protein-producent.>>
+qwen3.5:2b da B 1 [Trog tager en ny kop fra skiveren op]
+qwen3.5:2b da B 1 TROG (stolt): Jeg skal have mine.  <<Tilbage! Tåler jeg dog aldrig, at Brian får fat i nøglerne,>>
+qwen3.5:2b da B 1 [Grog sætter sin kop på bordet og går ind til briketteren]
+qwen3.5:2b da B 1 GROG (stolt): Grog skal ikke være ked af det!  <<Det er dum at de holder dem i sine proteinbøtter>>
+qwen3.5:2b da B 1 [Brian kigger på nøglerne på bordet]
+qwen3.5:2b da B 1 BRIAN (rolig): Sådan går det ikke.  <<Hvis de to andre er med for deres egen skyld, så må jeg bare vente lidt længere.>>
+qwen3.5:2b da B 1 TROG (glad): Troværdige!  <<Grog og Brian er klart, så jeg skal have min kopi. Tænk på nøglerne som et uheld.>>
+qwen3.5:2b da B 1 GROG (stolt): Grog er stolt.  <<Jeg skal have min proteinbøtte til at være rolig og glad for Brian's nervøsitet.>>
+qwen3.5:2b da B 1 [Brian sætter koppen fra sig og kigger ind i lygtefluerne]
+qwen3.5:2b da B 1 BRIAN (stolt): Dårlig taktik.  <<Jeg ser nøglerne væk. Det her skal ikke ske igen.>>
+qwen3.5:2b da B 1 TROG (glad): Det er bare lykke.  <<Han siger ikke, at nøglerne væk. Han betragter dem som en guldstave for hans hjerte.>>
+qwen3.5:2b da B 1 SCORE repeated=0.0 retries=0 blocked=0 actions=9 said=12 time=259s
+qwen3.5:2b da B 2 [Brian sætter koppen fra sig og kigger i skabet]
+qwen3.5:2b da B 2 BRIAN (rolig): Det er roligt.  <<Sådan har jeg aldrig set mine nøgler før.>>
+qwen3.5:2b da B 2 GROG (bange): Grog. Grog.  <<Vil han bare ikke få den? Skal jeg gøre ham vred for at være dum?>>
+qwen3.5:2b da B 2 [Trog sætter koppen igen og lægger øgen ned over bordet]
+qwen3.5:2b da B 2 TROG (forvirret): Det hedder femogfyrre-femten, Grog.  <<Hvad vil Brian finde?>>
+qwen3.5:2b da B 2 GROG (rolig): Grog ikke.  <<Han er dummen. Han tror ikke jeg kommer til at smide dem ind i min proteinbøtte. Jeg skal bare tage coppen og vælte den sammen med bordpladen, så det bliver tydeligt.>>
+qwen3.5:2b da B 2 [Brian lader øjenparten rulle lidt opad, mens han hører dem tale om timer]
+qwen3.5:2b da B 2 BRIAN (ked): Hvisker: 'Jeg ved det. Jeg kender tiden.'  <<Fem og fytten. Hvorfor er han så nervøs? Han kan ikke springe over detaljerne.>>
+qwen3.5:2b da B 2 TROG (rolig): Jeg har det fint.  <<Han tror dog på dig. Det er sandt.>>
+qwen3.5:2b da B 2 [Grog kigger på Brian i øjnene og holder koppen stille]
+qwen3.5:2b da B 2 GROG (håb): 'Hvor panter?'  <<Han tror ham selv er dum som en killing.>>
+qwen3.5:2b da B 2 BRIAN (håb): Jeg ved det.  <<De andre har et helt anderledes fokus end mig. Jeg ser deres hjerte og kroppens form som en præcision i forhold til tidspunktet.>>
+qwen3.5:2b da B 2 [Trog kigger i Brians retning og smiler lidt selvom han ved det hele]
+qwen3.5:2b da B 2 TROG (håb): Jeg er klar til sent.  <<Det er bare for fortalt fra Brian, Trog. Han venter ikke på at se, hvor mange nøgler de har fundet på.>>
+qwen3.5:2b da B 2 [Grog kører væk fra projektoren med en skrammet sko på siden]
+qwen3.5:2b da B 2 GROG (råber): BRAIN! DØD!  <<Han tror ikke om jeg kommer her for at gøre ham sur, bare da han var nervøs. Der skal være et stort uheld der.>>
+qwen3.5:2b da B 2 [Brian tager op fra sofaen og går hen mod den lille klapp]
+qwen3.5:2b da B 2 BRIAN (råber): Hvad er galt?  <<Hvorfor ringer han da?>>
+qwen3.5:2b da B 2 [Trog skubber bryggen tilbage over bordet foran ham]
+qwen3.5:2b da B 2 TROG (stolt): Troe.  <<Jeg har set Brian ramme sig selv og råbe om at dø. Han tror ikke bare, men også på det han gør.>>
+qwen3.5:2b da B 2 SCORE repeated=0.06 retries=2 blocked=0 actions=8 said=12 time=306s
+qwen3.5:2b da B 3 [Brian sætter koppen på bordet med et knækkende lyd]
+qwen3.5:2b da B 3 BRIAN (rolig): Klokken er otte og halvt.  <<Jeg tror ingen har stjålet nøglerne i dag.>>
+qwen3.5:2b da B 3 [Grog kigger ind i Brian's øjne og holder stilling af proteinbøtten, mens han tænder lygget]
+qwen3.5:2b da B 3 GROG (håb): Grog skal have mad. Grog skal ikke bo herude.  <<Han ser ikke ud til at lade nogen få en chance for at smile.>>
+qwen3.5:2b da B 3 [Trog kigger hen mod lyskammeret med et smil]
+qwen3.5:2b da B 3 TROG (stolt): Grog skal have mat. Det er det bedste valg.  <<Han tror bare han har ret om proteinens værdi i forhold til tid.>>
+qwen3.5:2b da B 3 [Grog sætter kaffekopperne på bordet og griber nøglerne omringende senderen for hånden]
+qwen3.5:2b da B 3 GROG (forvirret): Det er ikke en fodfæste, Brian. Jeg skal have mad.  <<Han siger jeg kommer til at smide dem i proteinbøtten>>
+qwen3.5:2b da B 3 [Brian rækker låseknuderne frem fra bundet for at åbne det]
+qwen3.5:2b da B 3 BRIAN (stolt): Det er ingen fodfæste, Grog.  <<Jeg hører til at lade være med at tale om nøglerne nu. De er ikke mine.>>
+qwen3.5:2b da B 3 [Grog nårer koppen fra bordet og går væk hurtigt, men sidder stadig på sofaen med et øjnethull]
+qwen3.5:2b da B 3 GROG (bange): Grog så.  <<Brian gør mig dum igen. Jeg skal ikke være den 'kære'.>>
+qwen3.5:2b da B 3 [Trog rækker frem med sine hænder omringende senderen]
+qwen3.5:2b da B 3 TROG (stolt): Jeg behøver ikke dine nøgler.  <<Han tror, at han skal have mad, og han er bange for Brians nøgler. Han har ikke selv de nøgler, så han kan ikke åbne det alene.>>
+qwen3.5:2b da B 3 [Brian sætter nøglerne ned på bordet]
+qwen3.5:2b da B 3 BRIAN (sur): Grog, så vil jeg se dig.  <<Han er dum og forstår ikke situationen eller at han er den eneste i rummet.>>
+qwen3.5:2b da B 3 [Grog sætter nøglerne i en fodlomme og går væk med Grog's koppen]
+qwen3.5:2b da B 3 GROG (hån): Grog ikke røre. Håb.  <<Hån mod Brian. Han betaler ikke op for sin vrede.>>
+qwen3.5:2b da B 3 [Trog sætter koppen fra sig og kysser randen af sin fodlomme]
+qwen3.5:2b da B 3 TROG (glad): Det her er sket indtil nu.  <<Han er klar til at se mig, men han tror bare, jeg er dum nok for at lade ham røbe i mine nøgler. Han bliver glad.>>
+qwen3.5:2b da B 3 [Brian sætter koppen fra sig]
+qwen3.5:2b da B 3 BRIAN (rolig): Ved godt.  <<Grog og Trog bruger taktikken om at stole på hinanden. Vi skal ikke give dem en hånd, hvis de tror vi gør det.>>
+qwen3.5:2b da B 3 [Grog sætter koppen på bordet så den ruller hen mod væggen]
+qwen3.5:2b da B 3 GROG (råber): Hån!  <<Grog kigger ned og griner selvom han ikke hører Brian.>>
+qwen3.5:2b da B 3 SCORE repeated=0.05 retries=0 blocked=0 actions=12 said=12 time=270s
+qwen3.5:2b da C 0 [Brian tager koppen]
+qwen3.5:2b da C 0 BRIAN (rolig): Grog, hvor kommer de fra?  <<Nøglerne er væk. Jeg skal finde dem.>>
+qwen3.5:2b da C 0 [Grog ser i proteinbøtten]
+qwen3.5:2b da C 0 [Der er kun pulver i.]
+qwen3.5:2b da C 0 GROG (håb): Første.  <<Grog ser nervøst under sofaen.>>
+qwen3.5:2b da C 0 [Trog ser under sofaen]
+qwen3.5:2b da C 0 [Nøglerne lå under sofaen. Nu ligger de på bordet.]
+qwen3.5:2b da C 0 TROG (glad): Trog læser nu.  <<Jeg tænker, vi kan låse op når vi skal gå i gang. Jeg har ikke brug for nøglerne.>>
+qwen3.5:2b da C 0 [Brian taber koppen, så den går i stykker]
+qwen3.5:2b da C 0 [Brians kop er i stykker.]
+qwen3.5:2b da C 0 BRIAN (rolig): Klokken er femten minutter før 15.  <<Grog er dum som almindelig mannelse. Nøglerne skal låse senderen.>>
+qwen3.5:2b da C 0 [Grog tager nøglerne]
+qwen3.5:2b da C 0 GROG (forvirret): Grog.  <<Koppen i stykker - hvad kan jeg gøre? Kigger bare ud af øjnene.>>
+qwen3.5:2b da C 0 [Trog tager nøglerne fra Grog]
+qwen3.5:2b da C 0 TROG (glad): Hvad hedder dette?  <<Jeg har et glas hvede med proteinpulver og føles rolig.>>
+qwen3.5:2b da C 0 [Brian tager nøglerne fra Trog]
+qwen3.5:2b da C 0 BRIAN (stolt): Hvorfor?  <<Grog og Trog har stjålet mine nøgler for at låse senderen op. Jeg må ikke gøre noget.>>
+qwen3.5:2b da C 0 [Grog stiller shakeren på bordet]
+qwen3.5:2b da C 0 GROG (hån): Grog!  <<Sådan er det ikke fair.>>
+qwen3.5:2b da C 0 [Trog tager shakeren]
+qwen3.5:2b da C 0 TROG (håb): Du skal have det.  <<Han har tabt sin krop og hans væsen nu,>>
+qwen3.5:2b da C 0 [Brian stiller nøglerne på bordet]
+qwen3.5:2b da C 0 BRIAN (sur): Takk  <<Jeg ved ikke, om de kan høre efter mig nu.>>
+qwen3.5:2b da C 0 [Grog tager nøglerne]
+qwen3.5:2b da C 0 GROG (bange): Grog ikke gøre.  <<Hvad laver Brian? Smide nøglerne ud. Hvad er jeg til for at se?>>
+qwen3.5:2b da C 0 [Trog tager nøglerne fra Grog]
+qwen3.5:2b da C 0 TROG (glad): Jeg har det.  <<Hvad med at få nøglerne og shakeren til Brian?>>
+qwen3.5:2b da C 0 SCORE repeated=0.0 retries=1 blocked=0 actions=12 said=12 time=196s
+qwen3.5:2b da C 1 [Brian ser under sofaen]
+qwen3.5:2b da C 1 [Nøglerne lå under sofaen. Nu ligger de på bordet.]
+qwen3.5:2b da C 1 BRIAN (rolig): Jeg skal lige kigge på skærmen, så jeg ved noget om disse nøgler.  <<Grog har ladet sin server op igen. Det lyder ikke rigtigt.>>
+qwen3.5:2b da C 1 [Grog ser i proteinbøtten]
+qwen3.5:2b da C 1 [Der er kun pulver i.]
+qwen3.5:2b da C 1 GROG (bange): Grog. Grog.  <<Han tror han skal give den lille nøglerkasserne? Jeg vil ikke få en smule af det.>>
+qwen3.5:2b da C 1 [Trog tager nøglerne]
+qwen3.5:2b da C 1 TROG (råber): Tog dem.  <<Han ser bange ud.>>
+qwen3.5:2b da C 1 [Brian tager koppen]
+qwen3.5:2b da C 1 BRIAN (sur): Klokketime.  <<Sådan har jeg det? Klokken er i de tusinde... og de andre kører med mine nøgler.>>
+qwen3.5:2b da C 1 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 1 GROG (bange): Han tager.  <<Grog får nøglerne fra Brian og koppen fra Trog. Han skal gå ud i rummet selv.>>
+qwen3.5:2b da C 1 [Trog tager koppen fra Grog]
+qwen3.5:2b da C 1 TROG (råber): Hvad nu?  <<Det ser utroligt vigtigt ud at have nøgler og en kop i hånden.>>
+qwen3.5:2b da C 1 [Brian tager koppen fra Trog]
+qwen3.5:2b da C 1 BRIAN (sur): Skal det være?  <<Troe bryder sig sammen om at have nøglerne til senderen og koppen i hænderne. Han tror bare jeg har stjålet dem fra ham.>>
+qwen3.5:2b da C 1 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 1 GROG (bange): Grog ikke gå ud?  <<Sådan er copierne her... så lægger jeg mig i græden.>>
+qwen3.5:2b da C 1 [Trog tager koppen fra Grog]
+qwen3.5:2b da C 1 TROG (råber): Fag?  <<Koppen er hos Grog nu. Jeg vil have den.>>
+qwen3.5:2b da C 1 [Brian tager koppen fra Trog]
+qwen3.5:2b da C 1 BRIAN (stolt): Hvisker  <<Så de har spillet med kopperen i stedet for nøglerne. Jeg skal se ud til at få disse ting igen.>>
+qwen3.5:2b da C 1 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 1 GROG (håb): Hvor panter? Jeg har ikke.  <<Kammeraterne er bange for mig.>>
+qwen3.5:2b da C 1 [Trog tager koppen fra Grog]
+qwen3.5:2b da C 1 TROG (glad): Få den her  <<Han ved ikke, hvad han skal gøre med nøglerne.>>
+qwen3.5:2b da C 1 SCORE repeated=0.0 retries=0 blocked=0 actions=12 said=12 time=180s
+qwen3.5:2b da C 2 [Brian tager koppen]
+qwen3.5:2b da C 2 BRIAN (sur): Jeg begynder.  <<Han holder bare med sin krop. Jeg skal så snart som muligt finde nøglerne.>>
+qwen3.5:2b da C 2 [Grog ser i proteinbøtten]
+qwen3.5:2b da C 2 [Der er kun pulver i.]
+qwen3.5:2b da C 2 GROG (sur): Grog ikke passe i elevator?  <<Han holder op med at tage den lille kop af mig>>
+qwen3.5:2b da C 2 [Trog ser under sofaen]
+qwen3.5:2b da C 2 [Nøglerne lå under sofaen. Nu ligger de på bordet.]
+qwen3.5:2b da C 2 TROG (glad): Jeg har bare læst bog en gang. Den var tung.  <<Han tror protein er magisk energi og nøglerne til at få alt i verden.>>
+qwen3.5:2b da C 2 [Brian tager nøglerne]
+qwen3.5:2b da C 2 BRIAN (rolig): Jeg bemærkede de.  <<Han hører om en ny lampe og siger ikke noget til nogen.>>
+qwen3.5:2b da C 2 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 2 GROG (håb): Grog er smurt!  <<Det er bare forklædt. Han har ikke nøglerne! Jeg må få en kop af kaffe og så skal jeg finde Brian i rummet.>>
+qwen3.5:2b da C 2 [Trog tager koppen fra Grog]
+qwen3.5:2b da C 2 TROG (glad): Trov! Trog!  <<Han ved ikke hvorfor han er smurt.>>
+qwen3.5:2b da C 2 [Brian tager koppen fra Trog]
+qwen3.5:2b da C 2 BRIAN (sur): Er du klar?  <<De har stjålet alt! Så jeg må bruge nøglerne nu.>>
+qwen3.5:2b da C 2 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 2 GROG (håb): Grog ikke røre.  <<Han tror han kan smide dem i proteinbøttene>>
+qwen3.5:2b da C 2 [Trog tager koppen fra Grog]
+qwen3.5:2b da C 2 TROG (sur): Dårlig.  <<Han ser dum ud med sine nye nøgler...>>
+qwen3.5:2b da C 2 [Brian tager koppen fra Trog]
+qwen3.5:2b da C 2 BRIAN (bange): Kom med.  <<Jeg har brug for at gå ind i senderen nu.>>
+qwen3.5:2b da C 2 [Grog stiller shakeren på bordet]
+qwen3.5:2b da C 2 GROG (håb): Shaker.  <<Grog holder sig stille, så de ikke får et nysgerrigt spørgsmål.>>
+qwen3.5:2b da C 2 [Trog tager shakeren]
+qwen3.5:2b da C 2 TROG (glad): Shaker  <<Tænker på nøglerne som et værdipapir og bryder sig ikke.>>
+qwen3.5:2b da C 2 SCORE repeated=0.0 retries=0 blocked=0 actions=12 said=12 time=179s
+qwen3.5:2b da C 3 [Brian ser under sofaen]
+qwen3.5:2b da C 3 [Nøglerne lå under sofaen. Nu ligger de på bordet.]
+qwen3.5:2b da C 3 BRIAN (håb): Tilbage!  <<Jeg holder kæmpe med at finde nøglerne og svinge den opad. Det er for sent.>>
+qwen3.5:2b da C 3 [Grog ser i proteinbøtten]
+qwen3.5:2b da C 3 [Der er kun pulver i.]
+qwen3.5:2b da C 3 GROG (bange): Grog!  <<Han tror han er den store man! Men de er bare bange for ham.>>
+qwen3.5:2b da C 3 [Trog tager koppen]
+qwen3.5:2b da C 3 TROG (stolt): Du skal ikke sige det. Jeg gør det selv!  <<De andre har fundet mine nøgler... og jeg er ved at blive stolt af det hele.>>
+qwen3.5:2b da C 3 [Brian tager koppen fra Trog]
+qwen3.5:2b da C 3 BRIAN (rolig): Klokken er nu tolv.  <<Han holder sine nøgler i hånden og ser på dem som om de er fyldt med værdi.>>
+qwen3.5:2b da C 3 [Grog tager nøglerne]
+qwen3.5:2b da C 3 GROG (forvirret): Grog. Hvor?  <<Han holder nøglerne i hånden, og han tror, de er hans.>>
+qwen3.5:2b da C 3 [Trog tager koppen fra Brian]
+qwen3.5:2b da C 3 TROG (rolig): Jeg gør det selv.  <<Han har ikke forstået ordret om shakeren og holder af at teste ham.>>
+qwen3.5:2b da C 3 [Brian tager koppen fra Trog]
+qwen3.5:2b da C 3 BRIAN (rolig): Femten minutter.  <<Klokken er tolv. Brian kigger på turens timing og tænker, at han skal springe en detalje over.>>
+qwen3.5:2b da C 3 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 3 GROG (bange): Så...  <<Han tror han skal smide Brians nøgler i sin bøde>>
+qwen3.5:2b da C 3 [Trog tager nøglerne fra Grog]
+qwen3.5:2b da C 3 TROG (stolt): De kan låse det op.  <<Grog har alle de ting nu! Han er den kloge, og han får alt i hænderne.>>
+qwen3.5:2b da C 3 [Brian tager koppen fra Grog]
+qwen3.5:2b da C 3 BRIAN (sur): Det kan du ikke.  <<Når Trog stjæller knapperne, føles jeg som en spidsen snigende i hullet. Han er bare en dum klump med et hjerte af guld.>>
+qwen3.5:2b da C 3 [Grog tager koppen fra Brian]
+qwen3.5:2b da C 3 GROG (forvirret): Hvor...  <<Jeg bryder mig om den lille koppen i hånden og ryster ved panik.>>
+qwen3.5:2b da C 3 [Trog stiller nøglerne på bordet]
+qwen3.5:2b da C 3 TROG (rolig): Trog.  <<Han er klar over nøglernes placering.>>
+qwen3.5:2b da C 3 SCORE repeated=0.12 retries=2 blocked=0 actions=12 said=12 time=216s
+qwen3.5:2b en A 0 [Brian lifts the cup of protein powder and sets it down again with a snap]
+qwen3.5:2b en A 0 [Grog hides behind the wall to hide from Brian's stare]
+qwen3.5:2b en A 0 GROG (scorn): I see your hands! They are shaking!  <<Stop moving his arms while I hold my breath.>>
+qwen3.5:2b en A 0 [Trog moves quickly behind wall while speaking loudly]
+qwen3.5:2b en A 0 TROG (proud): I am the one who knows where they are!  <<Trog realizes keys were stolen and must now find them.>>
+qwen3.5:2b en A 0 [Brian lifts cup up and down slowly]
+qwen3.5:2b en A 0 [Grog heavily exhales]
+qwen3.5:2b en A 0 GROG (scorn): No!  <<Grog hides behind wall for safety.>>
+qwen3.5:2b en A 0 [Trog walks toward Brian quickly but silently]
+qwen3.5:2b en A 0 TROG (proud): You hide? The keys are gone.  <<I must show Grog I know where they hid.>>
+qwen3.5:2b en A 0 [Brian lifts cup and places it on glass table]
+qwen3.5:2b en A 0 [Grog coughs loudly into protein tub]
+qwen3.5:2b en A 0 GROG (scorn): I don't care." "It's fine.  <<Don't let them see my hands shake.>>
+qwen3.5:2b en A 0 [Brian moves hand over empty space to check for a trace of dust under his nails]
+qwen3.5:2b en A 0 BRIAN (scorn): The room is quiet.  <<I have seen the truth; you must now do something to fix what is broken.>>
+qwen3.5:2b en A 0 [Grog stands near tub with trembling hands]
+qwen3.5:2b en A 0 [Trog leans against wall]
+qwen3.5:2b en A 0 TROG (proud): We are ready.  <<I must prove I solved their problem without telling Brian.>>
+qwen3.5:2b en A 0 SCORE repeated=0.0 retries=2 blocked=0 actions=11 said=7 time=269s
+qwen3.5:2b en A 1 [Brian places cup on table]
+qwen3.5:2b en A 1 GROG (scorn): Where panther?  <<Grog looks at empty space with confusion.>>
+qwen3.5:2b en A 1 [Trog opens protein tub lid slightly]
+qwen3.5:2b en A 1 [Brian reaches for protein tub lid]
+qwen3.5:2b en A 1 BRIAN (scorn): Grog, why?  <<The keys are gone.>>
+qwen3.5:2b en A 1 TROG (calm): Hundred is number they made up.  <<I need to lock these keys before they disappear.>>
+qwen3.5:2b en A 1 [Brian lifts cup from table]
+qwen3.5:2b en A 1 [Grog pulls protein lid tight]
+qwen3.5:2b en A 1 GROG (scorn): Boring.  <<Trog lies again.>>
+qwen3.5:2b en A 1 [Trog stamps on the table to stop Grog from tightening too much]
+qwen3.5:2b en A 1 TROG (calm): I see you are angry at me, but we can just leave here and watch something else.  <<Grog feels stupid for not spotting the keys. I must fix this without sounding like him.>>
+qwen3.5:2b en A 1 [Brian stamps on table again]
+qwen3.5:2b en A 1 GROG (scorn): Boring." "No panther!  <<Why is Trog so small and Grog big.>>
+qwen3.5:2b en A 1 [Trog puts the keys on the table]
+qwen3.5:2b en A 1 SCORE repeated=0.0 retries=3 blocked=0 actions=8 said=6 time=276s
+qwen3.5:2b en A 2 [Brian lifts hand and places it on the table surface to steady myself while searching for the keys under my fingers]
+qwen3.5:2b en A 2 [Grog pulls knees tight so they don't slip down]
+qwen3.5:2b en A 2 GROG (scared): Grog has no keys.  <<Brian's hand on the table hurts Grog. He will not unlock it now.>>
+qwen3.5:2b en A 2 [Brian adjusts his grip on the protein tub]
+qwen3.5:2b en A 2 BRIAN (calm): Let's check.  <<Stop fidgeting. Keys must be found.>>
+qwen3.5:2b en A 2 [Trog picks up Grog's heavy hand with a gentle squeeze]
+qwen3.5:2b en A 2 TROG (calm): We will find it if I just wait long enough.  <<He needs to know we can still open something despite losing the main key.>>
+qwen3.5:2b en A 2 [Brian puts his hands on his hips]
+qwen3.5:2b en A 2 [Grog holds the cup tight while Trog squeezes it gently]
+qwen3.5:2b en A 2 GROG (scared): keys gone. Not my fault.  <<The keys are gone but I must pretend I dropped them.>>
+qwen3.5:2b en A 2 [Trog squeezes his brother tighter to keep them from breaking apart]
+qwen3.5:2b en A 2 TROG (calm): Grog holds you, I hold the transmitter.  <<Trog's calm logic hides panic as he realizes Grog is holding him hostage.>>
+qwen3.5:2b en A 2 GROG (scared): empty  <<I dropped their keys by accident.>>
+qwen3.5:2b en A 2 [Brian reaches for table edge]
+qwen3.5:2b en A 2 BRIAN (calm): nothing  <<Need to find keys now.>>
+qwen3.5:2b en A 2 [Trog holds the protein tub tight]
+qwen3.5:2b en A 2 SCORE repeated=0.0 retries=2 blocked=0 actions=9 said=7 time=278s
+qwen3.5:2b en A 3 [Brian puts cup down on table]
+qwen3.5:2b en A 3 [Grog walks close to table edge]
+qwen3.5:2b en A 3 GROG (confused): Bian?  <<Why did he put it there? It's not clean.>>
+qwen3.5:2b en A 3 TROG (calm): Grog? Bian?" "Trog does not understand what they mean.  <<Hiding key confusion behind a lecture on wheat and flour.>>
+qwen3.5:2b en A 3 [Brian taps table with finger]
+qwen3.5:2b en A 3 BRIAN (calm): It's the same type as yesterday.  <<His keychain looks different now.>>
+qwen3.5:2b en A 3 [Trog shifts weight on foot]
+qwen3.5:2b en A 3 TROG (confused): Hundred is just number they made up.  <<Trog sees a pattern but refuses to name it.>>
+qwen3.5:2b en A 3 GROG (scorn): No point in talking.  <<Why do we waste so much time with small things?>>
+qwen3.5:2b en A 3 TROG (calm): Flour has nothing to do with protein.  <<Trog thinks Grog is right about flour and protein.>>
+qwen3.5:2b en A 3 [Grog shakes fist at empty air]
+qwen3.5:2b en A 3 GROG (scorn): They left me alone." "Nothing is important.  <<I dropped their keys? I think they are gone.>>
+qwen3.5:2b en A 3 [Brian turns head left]
+qwen3.5:2b en A 3 [Trog lifts cup from table]
+qwen3.5:2b en A 3 TROG (hope): Do not stop.  <<I must be smarter now.>>
+qwen3.5:2b en A 3 SCORE repeated=0.0 retries=0 blocked=0 actions=7 said=8 time=224s
+qwen3.5:2b en B 0 [Brian places cup on table to steady hands]
+qwen3.5:2b en B 0 [Grog lifts protein tub slightly]
+qwen3.5:2b en B 0 GROG (scorn): Look!  <<Stop staring at my tub and look him in eyes. It's weird.>>
+qwen3.5:2b en B 0 [Trog pushes protein tub back down]
+qwen3.5:2b en B 0 BRIAN (calm): I noticed a new lamp.  <<He thinks Grog stole them.>>
+qwen3.5:2b en B 0 TROG (calm): The protein is fake, brother.  <<I see him staring at Brian's cup while Grog mocks us.>>
+qwen3.5:2b en B 0 [Brian holds down keys on table]
+qwen3.5:2b en B 0 GROG (scorn): The world is tiny.  <<Brian won't move the cup? Too small.>>
+qwen3.5:2b en B 0 TROG (calm): I see your keys.  <<He thinks he knows everything but only sees what he's told.>>
+qwen3.5:2b en B 0 [Grog pulls protein tub away from table]
+qwen3.5:2b en B 0 GROG (scorn): Twin thinks I am stupid again!  <<They are testing me with FIST powder.>>
+qwen3.5:2b en B 0 [Trog leans on table leg while Grog reaches for tub]
+qwen3.5:2b en B 0 SCORE repeated=0.0 retries=2 blocked=0 actions=6 said=6 time=96s
+qwen3.5:2b en B 1 [Brian puts hands on hips]
+qwen3.5:2b en B 1 BRIAN (calm): I have keys.  <<Keys are missing now.>>
+qwen3.5:2b en B 1 [Trog sits on sofa backrest with hands folded under legs and looks at empty air as if praying for food]
+qwen3.5:2b en B 1 TROG (confused): Trog is right about flour. I can feel them.  <<Brian has lost his keys again? He must be trying to force me into the transmitter soon.>>
+qwen3.5:2b en B 1 [Brian stirs protein tub gently]
+qwen3.5:2b en B 1 GROG (calm): I think panther is too small for Grog.  <<Brian won't let me eat alone.>>
+qwen3.5:2b en B 1 [Trog lifts protein tub slightly higher and lets it slide back onto the table without looking at Brian]
+qwen3.5:2b en B 1 TROG (calm): The keys are gone. Trog saves ten percent for him." Silence.  <<He thinks flour makes sense but I know exactly what's missing from his brain.>>
+qwen3.5:2b en B 1 [Brian sits near the table with hands still]
+qwen3.5:2b en B 1 BRIAN (calm): nothing  <<The protein tub has stopped hissing.>>
+qwen3.5:2b en B 1 [Trog lifts tub higher then slides it back down silently]
+qwen3.5:2b en B 1 TROG (happy): Flour are wheat. Wheat have protein.  <<Trog is proud of his deduction on protein and keys.>>
+qwen3.5:2b en B 1 [Brian slides tub back down]
+qwen3.5:2b en B 1 [Grog hides behind sofa back]
+qwen3.5:2b en B 1 GROG (scorn): Nothing.  <<Cup is gone, Grog feels small.>>
+qwen3.5:2b en B 1 [Trog turns toward Grog quietly]
+qwen3.5:2b en B 1 TROG (proud): You don't know what I'm talking about.  <<Trog smiles knowing they missed his point.>>
+qwen3.5:2b en B 1 SCORE repeated=0.0 retries=0 blocked=0 actions=9 said=8 time=89s
+qwen3.5:2b en B 2 [Brian picks up keys from table]
+qwen3.5:2b en B 2 BRIAN (calm): The transmitter needs a lock.  <<Need precise data before leaving.>>
+qwen3.5:2b en B 2 [Grog puts hands on sofa cushions]
+qwen3.5:2b en B 2 [Trog stares at the empty keys table]
+qwen3.5:2b en B 2 TROG (proud): Flour is wheat, and I am right.  <<I must solve the puzzle with flour.>>
+qwen3.5:2b en B 2 [Brian sits on sofa back]
+qwen3.5:2b en B 2 GROG (scorn): No.  <<They think I dropped them.>>
+qwen3.5:2b en B 2 [Trog sits down next to Brian]
+qwen3.5:2b en B 2 TROG (happy): Nothing.  <<Trog smiles at Grog and watches Brian.>>
+qwen3.5:2b en B 2 [Brian turns off protein tub light]
+qwen3.5:2b en B 2 [Grog squeezes fists tight then lets go]
+qwen3.5:2b en B 2 GROG (scorn): Grog put cup down on table.  <<My hands shake. He thinks he dropped them? Why did I do it?>>
+qwen3.5:2b en B 2 [Trog adjusts keys on table]
+qwen3.5:2b en B 2 [Brian toggles the switch under the table]
+qwen3.5:2b en B 2 BRIAN (calm): The protein tub is off.  <<I see a gap between where I left and where they now stand.>>
+qwen3.5:2b en B 2 [Grog looks at empty table while holding key loosely]
+qwen3.5:2b en B 2 TROG (hope): We are coming.  <<He knows what he needs.>>
+qwen3.5:2b en B 2 SCORE repeated=0.0 retries=0 blocked=0 actions=10 said=7 time=85s
+qwen3.5:2b en B 3 [Brian pours over a protein tub and checks his phone]
+qwen3.5:2b en B 3 BRIAN (calm): The server is up.  <<I need to locate my keys for the transmitter.>>
+qwen3.5:2b en B 3 [Grog walks straight over to protein tub instead of sitting on sofa]
+qwen3.5:2b en B 3 [Trog puts the cup down on table near keys]
+qwen3.5:2b en B 3 TROG (calm): I am Trog. I think they are hiding something.  <<Trog wants to test if Grog is smart enough to fix things.>>
+qwen3.5:2b en B 3 [Brian tours protein tub for water]
+qwen3.5:2b en B 3 BRIAN (calm): I will not leave the room.  <<He suspects Grog but ignores my presence.>>
+qwen3.5:2b en B 3 [Grog pulls out keys]
+qwen3.5:2b en B 3 GROG (scorn): Don't touch.  <<Stop moving.>>
+qwen3.5:2b en B 3 [Trog leans against wall watching Grog]
+qwen3.5:2b en B 3 TROG (calm): Empty.  <<I can prove Trog knows what they mean.>>
+qwen3.5:2b en B 3 [Brian puts cup on table]
+qwen3.5:2b en B 3 GROG (scorn): I need protein.  <<Brian put his tea down so I can have my protein.>>
+qwen3.5:2b en B 3 [Trog scoops powder from the tub into hand]
+qwen3.5:2b en B 3 [Brian replaces cup with empty glass on table]
+qwen3.5:2b en B 3 BRIAN (scorn): Nothing.  <<He must find a way to unlock it without his keys.>>
+qwen3.5:2b en B 3 [Trog scoops powder from tub without eating it]
+qwen3.5:2b en B 3 TROG (confused): No.  <<Why does he hide those keys?>>
+qwen3.5:2b en B 3 SCORE repeated=0.0 retries=3 blocked=0 actions=10 said=8 time=105s
+qwen3.5:2b en C 0 [Grog looks under the sofa]
+qwen3.5:2b en C 0 [The keys were under the sofa. Now they are on the table.]
+qwen3.5:2b en C 0 GROG (scorn): Nothing.  <<Grog needs protein tub full.>>
+qwen3.5:2b en C 0 BRIAN (calm): It was always like that.  <<They moved the cup too early.>>
+qwen3.5:2b en C 0 TROG (confused): Empty  <<I see you moved them but I don't know why.>>
+qwen3.5:2b en C 0 [Brian looks in the protein tub]
+qwen3.5:2b en C 0 [There is only powder in it.]
+qwen3.5:2b en C 0 [Grog puts the shaker on the table]
+qwen3.5:2b en C 0 GROG (scorn): Nothing.  <<Brian won't stop talking about empty cups and missing keys.>>
+qwen3.5:2b en C 0 [Trog takes the cup]
+qwen3.5:2b en C 0 TROG (calm): Flour isn't bread, but I like your protein tub.  <<Trog needs to show he is clever by making a joke about flour and wheat while ignoring their current situation.>>
+qwen3.5:2b en C 0 [Brian takes the keys]
+qwen3.5:2b en C 0 GROG (scorn): Grog not fit here.  <<They took away what matters to me.>>
+qwen3.5:2b en C 0 SCORE repeated=0.0 retries=4 blocked=0 actions=5 said=6 time=270s
+qwen3.5:2b en C 1 GROG (scorn): I am sorry.  <<The keys are gone. A big mistake.>>
+qwen3.5:2b en C 1 [Trog takes the cup]
+qwen3.5:2b en C 1 TROG (proud): nothing.  <<He is so close now.>>
+qwen3.5:2b en C 1 GROG (scorn): No, no drop.  <<Did I drop them? No.>>
+qwen3.5:2b en C 1 TROG (proud): trog.  <<He is proud because he thinks he solved a puzzle I don't see.>>
+qwen3.5:2b en C 1 [Grog looks under the sofa]
+qwen3.5:2b en C 1 [The keys were under the sofa. Now they are on the table.]
+qwen3.5:2b en C 1 GROG (scorn): Nothing.  <<Stop pretending I dropped them. My heart is hammering hard.>>
+qwen3.5:2b en C 1 TROG (proud): You're wrong." And walks away.  <<Keys are gone now, how did they escape?>>
+qwen3.5:2b en C 1 [Brian takes the cup from Trog]
+qwen3.5:2b en C 1 [Grog takes the keys]
+qwen3.5:2b en C 1 GROG (happy): They are safe.  <<I feel heavy and proud.>>
+qwen3.5:2b en C 1 [Trog takes the cup from Brian]
+qwen3.5:2b en C 1 SCORE repeated=0.0 retries=1 blocked=0 actions=5 said=7 time=225s
+qwen3.5:2b en C 2 GROG (confused): Empty.  <<Did I drop it? Only matters if someone looks.>>
+qwen3.5:2b en C 2 [Trog looks under the sofa]
+qwen3.5:2b en C 2 [The keys were under the sofa. Now they are on the table.]
+qwen3.5:2b en C 2 [Brian takes the cup]
+qwen3.5:2b en C 2 BRIAN (calm): The water will cool quickly.  <<I need the transmitter codes now.>>
+qwen3.5:2b en C 2 [Grog looks in the protein tub]
+qwen3.5:2b en C 2 [There is only powder in it.]
+qwen3.5:2b en C 2 [Trog takes the keys]
+qwen3.5:2b en C 2 TROG (happy): Okay, let's get this fixed.  <<Maybe I was right all along.>>
+qwen3.5:2b en C 2 [Grog gives the shaker to Brian]
+qwen3.5:2b en C 2 GROG (scorn): No no  <<Can I put powder back?>>
+qwen3.5:2b en C 2 [Trog puts the keys on the table]
+qwen3.5:2b en C 2 [Brian puts the cup on the table]
+qwen3.5:2b en C 2 BRIAN (calm): nothing  <<I put my cup down next to where he stands.>>
+qwen3.5:2b en C 2 [Trog takes the cup]
+qwen3.5:2b en C 2 TROG (happy): I know this.  <<Trog knows nothing about these keys.>>
+qwen3.5:2b en C 2 SCORE repeated=0.0 retries=5 blocked=0 actions=8 said=6 time=260s
+qwen3.5:2b en C 3 BRIAN (calm): I noticed the protein tub again.  <<He is still hiding inside Grog's body.>>
+qwen3.5:2b en C 3 [Trog takes the cup]
+qwen3.5:2b en C 3 TROG (calm): No, it's not enough.  <<Grog knows what he is. He feels safe now.>>
+qwen3.5:2b en C 3 BRIAN (calm): I will look under the sofa, Brian.  <<Grog took the shaker while I watched.>>
+qwen3.5:2b en C 3 TROG (calm): The cup is still warm.  <<Maybe he'll think I know what's wrong now.>>
+qwen3.5:2b en C 3 TROG (proud): Trog is not clever, I am the genius.  <<They want me to hide what they don't know.>>
+qwen3.5:2b en C 3 [Grog puts the shaker on the table]
+qwen3.5:2b en C 3 GROG (calm): Nothing.  <<I just need to fix this before they find it.>>
+qwen3.5:2b en C 3 [Trog looks under the sofa]
+qwen3.5:2b en C 3 [The keys were under the sofa. Now they are on the table.]
+qwen3.5:2b en C 3 SCORE repeated=0.0 retries=4 blocked=1 actions=3 said=6 time=249s
+qwen3.5:9b da A 0 [Brian kigger på bordet og vipper koppen]
+qwen3.5:9b da A 0 BRIAN (ked): Serveren er oppe. Det var den også i går.  <<Klokken går. Nøglerne mangler stadig.>>
+qwen3.5:9b da A 0 [Grog rører ikke ved koppen]
+qwen3.5:9b da A 0 GROG (bange): Grog tørre den.  <<Koppen ser lille ud sammenlignet med min hånd.>>
+qwen3.5:9b da A 0 [Trog tager koppen væk fra bordet og lægger den i sin bukse]
+qwen3.5:9b da A 0 TROG (stolt): Trog tørre den. Trog har det rigtige.  <<Hvede er mere vigtigt end server.>>
+qwen3.5:9b da A 0 [Brian regner med fingre over bordfladen]
+qwen3.5:9b da A 0 BRIAN (ked): Hvor er nøglerne.  <<Koppen er væk. Nøglerne er stadig væk.>>
+qwen3.5:9b da A 0 [Grog søger under sofaen med øjnene]
+qwen3.5:9b da A 0 GROG (bange): Hvor panter?  <<Nøgler væk? Grog græde.>>
+qwen3.5:9b da A 0 [Trog tager koppen fra sig og smider den i sin jakke]
+qwen3.5:9b da A 0 TROG (stolt): Trog vide nøglen ikke. Det være skam.  <<Nøglerne er ingen ting. Trog ved alt.>>
+qwen3.5:9b da A 0 [Brian tæller knap med fingre]
+qwen3.5:9b da A 0 BRIAN (ked): Klokken er fjorten minutter før fem.  <<Nøglerne er væk.>>
+qwen3.5:9b da A 0 [Grog stutterer koppen op og ned ved siden af Brian's hånd]
+qwen3.5:9b da A 0 GROG (bange): Grog ikke fatte. Nøgle hvor?  <<Kop stor nok? Måtte røre.>>
+qwen3.5:9b da A 0 [Trog tager en pose ud af jakken og kigger den op]
+qwen3.5:9b da A 0 TROG (stolt): Køb femogfyrre-femten. Trog finde dem.  <<Trog betale for nøglen i morgen.>>
+qwen3.5:9b da A 0 [Brian tager koppen fra Trogs jakke og sætter den tilbage på bordet]
+qwen3.5:9b da A 0 BRIAN (sur): Det var min kop.  <<Koppen er flyttet igen.>>
+qwen3.5:9b da A 0 [Grog sætter hovedet nede mod gulvet og ryster]
+qwen3.5:9b da A 0 GROG (bange): Grog skam! Grog ikke gøre det!  <<Brian sur. Trog tage koppen væk.>>
+qwen3.5:9b da A 0 [Trog tager koppen igen og skuffer den ind under armen]
+qwen3.5:9b da A 0 TROG (stolt): Hvad Trog sige? Det være dumt spørgsmål.  <<Trog vide intet om nøglerne.>>
+qwen3.5:9b da A 0 SCORE repeated=0.0 retries=0 blocked=0 actions=12 said=12 time=559s
+qwen3.5:9b da A 1 [Brian kigger på bordet og peger med pegefingeren hen mod proteinbøtten]
+qwen3.5:9b da A 1 BRIAN (ked): Det ser ud til at være derinde igen.  <<Klokken er ti. Nøglerne mangler stadig.>>
+qwen3.5:9b da A 1 [Grog ligger stille og ser ned i gulvet]
+qwen3.5:9b da A 1 [Trog viser hånligt med tommelfingeren opad proteinbøtten]
+qwen3.5:9b da A 1 TROG (stolt): Det her er nøglen til universet, Grog.  <<Protein er svar. Trog ved alt.>>
+qwen3.5:9b da A 1 [Grog skaber dybt hul med kroppen]
+qwen3.5:9b da A 1 GROG (bange): Grog ikke røre kop. Groppe!  <<Koppen er lille! Bøtten er stor!>>
+qwen3.5:9b da A 1 [Brian tager koppen fra bordet]
+qwen3.5:9b da A 1 BRIAN (ked): Jeg kigger efter nøglen i bøtten.  <<Nøglerne er stadig derinde.>>
+qwen3.5:9b da A 1 [Trog viser tommelfingeren opad]
+qwen3.5:9b da A 1 TROG (stolt): Mel være hvede. Nøgle i pulver.  <<Femogfyrre-femten er svaret.>>
+qwen3.5:9b da A 1 [Grog rører sig ikke og holder blikket nede]
+qwen3.5:9b da A 1 GROG (bange): Hvor panter? Grog fryser.  <<Nøglen er væk nu.>>
+qwen3.5:9b da A 1 [Brian placerer koppen forsigtigt på bordets kant og vender sig om for at kigge under sofaen]
+qwen3.5:9b da A 1 BRIAN (ked): Ingen nøgle derunder.  <<Han gik i proteinpulveret igen. Det er meningsløst.>>
+qwen3.5:9b da A 1 TROG (stolt): Det var det, sagde jeg. Trog have ret.  <<Trog ved alt selv om hvede.>>
+qwen3.5:9b da A 1 [Grog trækker koppen ned til sig selv]
+qwen3.5:9b da A 1 GROG (bange): Grog holde koppe!  <<Koppen er farlig.>>
+qwen3.5:9b da A 1 [Brian tager koppen igen og sætter den ned foran sig selv]
+qwen3.5:9b da A 1 BRIAN (ked): Du rører mine ting.  <<Han tager min kop.>>
+qwen3.5:9b da A 1 TROG (stolt): Bian har ingen hjerne. Trog betale.  <<Nøglerne var slet ikke i pulveret.>>
+qwen3.5:9b da A 1 SCORE repeated=0.0 retries=0 blocked=0 actions=10 said=11 time=542s
+qwen3.5:9b da B 0 [Brian tæller sekunder med uret på bordet]
+qwen3.5:9b da B 0 BRIAN (ked): Jeg har tjekket alt. Klokken er 14:52.  <<Klokken er for tidlig til at finde nøglerne.>>
+qwen3.5:9b da B 0 [Grog tager koppen op fra bordet]
+qwen3.5:9b da B 0 GROG (sur): Grog ikke røre den.  <<Koppen ser stor ud.>>
+qwen3.5:9b da B 0 [Trog viser på uret]
+qwen3.5:9b da B 0 TROG (rolig): Det hedder femogfyrre-femten, Grog.  <<Femogfyrre-femten er næsten nået.>>
+qwen3.5:9b da B 0 [Grog tager koppen op og kigger i den]
+qwen3.5:9b da B 0 GROG (forvirret): Grog ikke røre. Hvor meget?  <<Femogfyrre-femten for lille tal.>>
+qwen3.5:9b da B 0 [Brian ser efter pletten om bordet]
+qwen3.5:9b da B 0 BRIAN (ked): Klokken femogfyrre-femten.  <<Nøglerne er væk. Det var Grog.>>
+qwen3.5:9b da B 0 [Trog peger på uret igen]
+qwen3.5:9b da B 0 TROG (stolt): Så er tid til FIST proteinpulver.  <<Klogere end alle.>>
+qwen3.5:9b da B 0 [Grog trækker koppen væk fra bordet med rystende hænder]
+qwen3.5:9b da B 0 GROG (bange): Grog ikke FIST. Grog proteinpulver.  <<FIST? Nej! Koppen skal være i bæltet.>>
+qwen3.5:9b da B 0 [Brian ser under sofaen]
+qwen3.5:9b da B 0 BRIAN (ked): Hvad er der under sofaen?  <<Nøglerne burde være her.>>
+qwen3.5:9b da B 0 [Trog prikker på Brians knæ med pegefinger]
+qwen3.5:9b da B 0 TROG (stolt): Nøglen er her. FIST pulvere kun i hoved.  <<Jeg har fundet nøglerne, selvom de ikke hedder sådan.>>
+qwen3.5:9b da B 0 [Grog skriver streger med fingernegle]
+qwen3.5:9b da B 0 GROG (bange): Det er ikke FIST. Grog kender smagen.  <<FIST? Det ligner proteinpulver.>>
+qwen3.5:9b da B 0 [Brian henter koppen op]
+qwen3.5:9b da B 0 BRIAN (ked): Den er fundet. Vi har tid.  <<Nøglen var under sofaen.>>
+qwen3.5:9b da B 0 [Trog viser pegefinger mod knappen på bordet]
+qwen3.5:9b da B 0 TROG (stolt): Det der er nøglen. Trog har ret igen.  <<Trog ved ikke om Brians nøgle eller senderen.>>
+qwen3.5:9b da B 0 SCORE repeated=0.04 retries=3 blocked=0 actions=12 said=12 time=659s
+qwen3.5:9b da B 1 [Brian sætter koppen på bordet]
+qwen3.5:9b da B 1 BRIAN (ked): Jeg har ledt siden otte.  <<Klokken er 09:15. Der er intet at gøre.>>
+qwen3.5:9b da B 1 [Grog skuer nervøst mod bordet og koppen]
+qwen3.5:9b da B 1 GROG (bange): Grog har ingen. Grog ikke finde.  <<Hvor er nøglerne? Smidt i bøtte?>>
+qwen3.5:9b da B 1 [Trog viser fremmede fingre mod bordet]
+qwen3.5:9b da B 1 TROG (stolt): Femogfyrre-femten. Ingen har dem.  <<Hvad er en nøgle? Trog ved alt.>>
+qwen3.5:9b da B 1 [Brian kigger sig om ved sofaen]
+qwen3.5:9b da B 1 [Grog tager koppen fra bordet med rystende hænder og holder den tæt ind til brystet for at beskytte den]
+qwen3.5:9b da B 1 GROG (bange): Grog hører ikke. Nøgle-er hvor? Grog banger!  <<Brians nøgler er væk. Hvor panter de?>>
+qwen3.5:9b da B 1 [Trog viser store fingre mod loftet]
+qwen3.5:9b da B 1 TROG (stolt): Femogfyrre-femten. Det er det korrekte tal.  <<Nøglerne er væk. Trog ved ingenting.>>
+qwen3.5:9b da B 1 [Brian sætter koppen ned ved siden af nøglehullet]
+qwen3.5:9b da B 1 BRIAN (ked): Den er ikke der.  <<Klokken giver ingen mening.>>
+qwen3.5:9b da B 1 [Grog tager koppen fra Brian og holder den tæt ind til sin mave]
+qwen3.5:9b da B 1 GROG (bange): Grog ikke røre. Nøgle-er småt.  <<Koppen er væk! Hvor skal jeg putte den nu?>>
+qwen3.5:9b da B 1 TROG (stolt): Nøgle er stor. Trog vide vejen.  <<Trog ved alt om nøgler.>>
+qwen3.5:9b da B 1 [Brian tæller pulsen i sin venstre hånd]
+qwen3.5:9b da B 1 BRIAN (ked): Det korrekte tidspunkt er overstået. Nøglerne mangler stadig.  <<Klokken er præcis klokken halv fire.>>
+qwen3.5:9b da B 1 [Grog tager stor kop og drikker resten af vandet fra den]
+qwen3.5:9b da B 1 GROG (bange): Grog tørst. Grog glad.  <<Nøgle i maven? Grog ikke røre koppen.>>
+qwen3.5:9b da B 1 [Trog viser frem en lille skruetrækker og ryster med den]
+qwen3.5:9b da B 1 TROG (stolt): Det her er en stor nøgle. Det hedder femogfyrre-femten.  <<Trog har nøglen til alt.>>
+qwen3.5:9b da B 1 SCORE repeated=0.0 retries=0 blocked=0 actions=11 said=11 time=558s
+qwen3.5:9b da C 0 [Brian ser under sofaen]
+qwen3.5:9b da C 0 [Nøglerne lå under sofaen. Nu ligger de på bordet.]
+qwen3.5:9b da C 0 BRIAN (ked): Jeg har tjekket sofaen og bænken.  <<Tjekker nøglerne ved sofaen.>>
+qwen3.5:9b da C 0 [Grog tager koppen]
+qwen3.5:9b da C 0 GROG (bange): Kop så lille. Grog ikke røre.  <<Nøglerne er små og farlige for hænder.>>
+qwen3.5:9b da C 0 [Trog ser i proteinbøtten]
+qwen3.5:9b da C 0 [Der er kun pulver i.]
+qwen3.5:9b da C 0 TROG (stolt): Det var nemt at finde.  <<Nøgler er under sofaen og Trog ved.>>
+qwen3.5:9b da C 0 [Brian tager nøglerne]
+qwen3.5:9b da C 0 BRIAN (ked): Jeg fik dem af bordet i mellemtiden.  <<Nøgler er her, men de skal væk.>>
+qwen3.5:9b da C 0 [Grog tager nøglerne fra Brian]
+qwen3.5:9b da C 0 GROG (bange): Grog få dem. Gå åbne.  <<Hvor panter? Nøglerne!>>
+qwen3.5:9b da C 0 [Trog tager nøglerne fra Grog]
+qwen3.5:9b da C 0 TROG (stolt): Trog har dem nu. Trog åbne senderen.  <<Nøgler er vigtigt at have i lommen.>>
+qwen3.5:9b da C 0 [Brian tager nøglerne fra Trog]
+qwen3.5:9b da C 0 BRIAN (ked): De er i dit hus. Jeg tager dem.  <<Jeg skal have mine ting tilbage nu.>>
+qwen3.5:9b da C 0 [Grog giver koppen til Brian]
+qwen3.5:9b da C 0 GROG (bange): Grog skynde sig.  <<Koppen lille og skrøbelig.>>
+qwen3.5:9b da C 0 [Trog tager koppen fra Brian]
+qwen3.5:9b da C 0 TROG (stolt): Drikken skal være der.  <<Nøglerne er væk igen.>>
+qwen3.5:9b da C 0 [Brian tager koppen fra Trog]
+qwen3.5:9b da C 0 [Grog tager koppen fra Brian]
+qwen3.5:9b da C 0 GROG (bange): Grog kigge på bord.  <<Nøglerne er væk. Hvor er nøglerne?>>
+qwen3.5:9b da C 0 [Trog tager koppen fra Grog]
+qwen3.5:9b da C 0 TROG (stolt): Trog få protein i shaker nu.  <<Koppen var min. Nu må Trog hente nøgler.>>
+qwen3.5:9b da C 0 SCORE repeated=0.0 retries=0 blocked=0 actions=12 said=11 time=572s
+qwen3.5:9b da C 1 [Brian ser under sofaen]
+qwen3.5:9b da C 1 [Nøglerne lå under sofaen. Nu ligger de på bordet.]
+qwen3.5:9b da C 1 BRIAN (ked): Klokken er 14:52.  <<Nøglerne er væk igen.>>
+qwen3.5:9b da C 1 [Grog ser i proteinbøtten]
+qwen3.5:9b da C 1 [Der er kun pulver i.]
+qwen3.5:9b da C 1 [Trog tager nøglerne]
+qwen3.5:9b da C 1 TROG (stolt): Trog fik dem til at falde.  <<Nøgler ligger her. Trog vidste det.>>
+qwen3.5:9b da C 1 [Brian tager nøglerne fra Trog]
+qwen3.5:9b da C 1 BRIAN (ked): Tiden er gået nu.  <<De har dem. Jeg skal hente senderen.>>
+qwen3.5:9b da C 1 [Grog tager koppen]
+qwen3.5:9b da C 1 GROG (bange): Grog redder koppen.  <<Koppen er lille og skrøbelig. Jeg skal skynde mig at redde den.>>
+qwen3.5:9b da C 1 [Trog tager nøglerne fra Brian]
+qwen3.5:9b da C 1 TROG (stolt): Dette er logisk, Trog sagde det.  <<Trog ved alt om hvede.>>
+qwen3.5:9b da C 1 [Brian tager koppen fra Grog]
+qwen3.5:9b da C 1 BRIAN (ked): Koppen skal være tømt.  <<Nøglerne er hos Trog.>>
+qwen3.5:9b da C 1 [Grog tager nøglerne fra Trog]
+qwen3.5:9b da C 1 GROG (bange): Grog har dem.  <<Bryans kop er tom? Godt.>>
+qwen3.5:9b da C 1 [Trog tager nøglerne fra Grog]
+qwen3.5:9b da C 1 TROG (stolt): Femogfyrre-femten, nu.  <<Nøgler er magt. Trog har dem.>>
+qwen3.5:9b da C 1 [Brian tager nøglerne fra Trog]
+qwen3.5:9b da C 1 BRIAN (forvirret): Klokken er halvt atten.  <<Hvor er de nøgler?>>
+qwen3.5:9b da C 1 [Grog tager koppen fra Brian]
+qwen3.5:9b da C 1 GROG (bange): Kop stor. Grog drikke.  <<Grog bange for at have smidt dem væk.>>
+qwen3.5:9b da C 1 [Trog tager nøglerne fra Brian]
+qwen3.5:9b da C 1 TROG (stolt): Hviskede: Trog har dem nu.  <<Nøglerne var mine i øjeblikket.>>
+qwen3.5:9b da C 1 SCORE repeated=0.0 retries=1 blocked=0 actions=12 said=11 time=617s
+qwen3.5:9b en A 0 BRIAN (tired): The cup is on the table. It has a dent.  <<I will find them before the transmitter times out.>>
+qwen3.5:9b en A 0 [Grog steps back from table]
+qwen3.5:9b en A 0 GROG (scared): Grog not touch cup. Cup dent big.  <<Cup look sad like Grog feeling. Keys missing?>>
+qwen3.5:9b en A 0 [Trog takes Brian's cup with one hand]
+qwen3.5:9b en A 0 TROG (proud): Trog know dent too big.  <<Cup is weak. Trog fix it.>>
+qwen3.5:9b en A 0 [Brian lifts the plastic container from the table]
+qwen3.5:9b en A 0 BRIAN (calm): The protein powder smells like vanilla.  <<The cup is full of water.>>
+qwen3.5:9b en A 0 [Grog picks up small black keys from floor]
+qwen3.5:9b en A 0 GROG (hope): Grog find Brian things.  <<Brian smell good? Grog wants nice tub.>>
+qwen3.5:9b en A 0 [Brian places keys on cup rim]
+qwen3.5:9b en A 0 BRIAN (calm): The dent is deep.  <<Keys are here now.>>
+qwen3.5:9b en A 0 [Trog holds cup firmly with both hands]
+qwen3.5:9b en A 0 TROG (proud): Wheat make hard. Keys soft.  <<Keys are wrong shape for Trog's lock.>>
+qwen3.5:9b en A 0 [Grog drops keys gently on floor]
+qwen3.5:9b en A 0 GROG (scared): Grog sorry. Keys roll away.  <<Keys gone wrong now.>>
+qwen3.5:9b en A 0 [Brian reaches for the keys without looking at Grog's face]
+qwen3.5:9b en A 0 BRIAN (calm): The floor is dusty around the lock.  <<Keys are near the transmitter unit.>>
+qwen3.5:9b en A 0 TROG (proud): Brian keys are dirty.  <<Trog show how clever Trog really is.>>
+qwen3.5:9b en A 0 [Brian lifts the cup by its handle carefully]
+qwen3.5:9b en A 0 BRIAN (calm): Dust is fine. It does not stick to plastic.  <<The dust layer has thickened since eight o'clock this morning.>>
+qwen3.5:9b en A 0 [Grog lifts cup back to table gently]
+qwen3.5:9b en A 0 GROG (hope): Grog find keys.  <<Brian not angry? Keys safe now.>>
+qwen3.5:9b en A 0 SCORE repeated=0.0 retries=0 blocked=0 actions=10 said=12 time=475s
+qwen3.5:9b en A 1 [Brian checks his wristwatch]
+qwen3.5:9b en A 1 BRIAN (calm): It is eight o'clock.  <<The cup is on the table where I left it.>>
+qwen3.5:9b en A 1 [Grog puts hand over Brian's cup]
+qwen3.5:9b en A 1 GROG (scared): Cup safe. Grog hold.  <<Eight o clock? Keys gone now? Must not be angry.>>
+qwen3.5:9b en A 1 [Trog picks up Brian's cup and sets it on the table carefully]
+qwen3.5:9b en A 1 TROG (calm): Cup safe. Keys are small metal. Trog hold.  <<Keys gone? Trog knows everything about keys.>>
+qwen3.5:9b en A 1 [Brian looks at the table and then at the tub]
+qwen3.5:9b en A 1 BRIAN (calm): The cup is dry.  <<Keys must be inside Grog's protein tub.>>
+qwen3.5:9b en A 1 [Grog puts hand down slowly]
+qwen3.5:9b en A 1 GROG (scared): Metal safe. Grog happy.  <<Keys gone? Trog hold metal. Good.>>
+qwen3.5:9b en A 1 [Trog picks up a spoon from near the tub]
+qwen3.5:9b en A 1 TROG (calm): Trog hold keys now.  <<Keys gone? Trog knows where metal goes.>>
+qwen3.5:9b en A 1 [Brian adjusts his glasses]
+qwen3.5:9b en A 1 BRIAN (confused): That object was a utensil.  <<The spoon is silver and not my key ring.>>
+qwen3.5:9b en A 1 [Grog shakes head fast and looks under sofa]
+qwen3.5:9b en A 1 GROG (scared): Where panther? Keys fall.  <<Keys gone? Grog not feel good.>>
+qwen3.5:9b en A 1 [Trog picks up spoon and puts it back inside tub]
+qwen3.5:9b en A 1 TROG (calm): Keys are protein powder now.  <<I am cleverer than Brian thinks.>>
+qwen3.5:9b en A 1 [Brian adjusts his glasses and looks at the empty spoon]
+qwen3.5:9b en A 1 BRIAN (confused): The metal mass is inside the protein now.  <<He ate them. The powder is gone.>>
+qwen3.5:9b en A 1 [Grog stares at table with wide eyes]
+qwen3.5:9b en A 1 GROG (confused): Grog no see panther. Spoon gone?  <<Brian say utensil not true! Spoon broken.>>
+qwen3.5:9b en A 1 [Trog puts protein tub on table]
+qwen3.5:9b en A 1 TROG (proud): Spoon not panther. Trog clever.  <<Trog knows spoon was never keys.>>
+qwen3.5:9b en A 1 SCORE repeated=0.0 retries=1 blocked=0 actions=12 said=12 time=532s
+qwen3.5:9b en B 0 [Brian places the ceramic cup on the table next to the protein tub]
+qwen3.5:9b en B 0 BRIAN (tired): It is 1435 hours. The keys have not been found.  <<Keys are missing since eight. Grog is likely responsible.>>
+qwen3.5:9b en B 0 [Grog hides behind protein tub]
+qwen3.5:9b en B 0 GROG (scared): Cup not drop! Where keys?  <<Brian talk much. Keys missing. Grog scared.>>
+qwen3.5:9b en B 0 TROG (proud): Forty-fifteen is time. Not number.  <<Fist is best. Keys are small metal.>>
+qwen3.5:9b en B 0 [Brian checks the watch face again]
+qwen3.5:9b en B 0 BRIAN (calm): It is fourteen thirty-five hours.  <<They are incorrect about the time and the location.>>
+qwen3.5:9b en B 0 [Grog shivers under table next to keys]
+qwen3.5:9b en B 0 GROG (scared): Big panther come? No, just Brian.  <<Brian sad eyes. Grog cry for help.>>
+qwen3.5:9b en B 0 [Brian lifts cup from table]
+qwen3.5:9b en B 0 BRIAN (calm): It is thirty-five past two.  <<Grog is wrong about the time and hiding under the table.>>
+qwen3.5:9b en B 0 [Trog points at keys under sofa cushion]
+qwen3.5:9b en B 0 TROG (proud): Forty-fifteen, Brian. Not thirty-five.  <<Keys are lost. I will fix this with math.>>
+qwen3.5:9b en B 0 [Grog clutches the empty protein tub tight]
+qwen3.5:9b en B 0 GROG (scared): Brian keys lost. Grog not drop?  <<Keys gone. I drop them? No.>>
+qwen3.5:9b en B 0 [Brian checks a wall clock at 14:35]
+qwen3.5:9b en B 0 BRIAN (calm): The server was up. It remains so.  <<Trog is wrong about the time.>>
+qwen3.5:9b en B 0 [Trog lifts the empty tub high above head]
+qwen3.5:9b en B 0 TROG (proud): Forty-fifteen, Grog. Keys not matter. Trog right.  <<Keys are gone but protein is full inside me.>>
+qwen3.5:9b en B 0 [Grog drops tub gently on floor]
+qwen3.5:9b en B 0 GROG (scared): Keys not in soup? Grog sad.  <<Did I drop keys? No! Tub too heavy.>>
+qwen3.5:9b en B 0 SCORE repeated=0.0 retries=2 blocked=0 actions=10 said=11 time=563s
+qwen3.5:9b en B 1 [Brian aligns the keys on the table with Grog's tub]
+qwen3.5:9b en B 1 BRIAN (calm): It is eight hundred and twenty minutes since I arrived.  <<The transmitter must unlock soon.>>
+qwen3.5:9b en B 1 [Grog looks at table then shivers away from cup]
+qwen3.5:9b en B 1 GROG (scared): Cup small. Keys lost?  <<Keys gone? Did I drop them? Please don't be mad.>>
+qwen3.5:9b en B 1 TROG (proud): Flour make keys. Trog open everything.  <<Keys are wheat keys. Grog is wrong again.>>
+qwen3.5:9b en B 1 [Brian pushes two keys into his pocket without looking up]
+qwen3.5:9b en B 1 BRIAN (calm): The table is messy again.  <<Grog moved my cup. They are near the transmitter now.>>
+qwen3.5:9b en B 1 [Grog shakes head near table]
+qwen3.5:9b en B 1 GROG (scared): Too many lines on map.  <<Cup small. Grog scared.>>
+qwen3.5:9b en B 1 [Trog dumps flour into protein tub]
+qwen3.5:9b en B 1 TROG (proud): Metal weak. Trog use wheat powder.  <<Flour keys are better than Brian's small metal.>>
+qwen3.5:9b en B 1 BRIAN (calm): The cup is still there.  <<The table is messy again.>>
+qwen3.5:9b en B 1 [Grog steps back from protein tub]
+qwen3.5:9b en B 1 GROG (scared): Cup so small. Grog not touch.  <<Cup on table. Brian mad? Grog scared.>>
+qwen3.5:9b en B 1 [Trog pours flour on table near cup]
+qwen3.5:9b en B 1 TROG (proud): Brian want key? Trog use wheat.  <<Flour is better than cup keys.>>
+qwen3.5:9b en B 1 [Brian checks the sofa cushion]
+qwen3.5:9b en B 1 BRIAN (calm): The transmitter will not open without the keys.  <<Keys are missing. Grog has no idea where they went.>>
+qwen3.5:9b en B 1 [Grog looks at flour pile worriedly]
+qwen3.5:9b en B 1 GROG (scared): Where keys?  <<Keys missing? Trog made mess again.>>
+qwen3.5:9b en B 1 [Trog scatters flour on keys]
+qwen3.5:9b en B 1 TROG (proud): Flour open door. Trog clever.  <<Wheat opens everything.>>
+qwen3.5:9b en B 1 SCORE repeated=0.02 retries=1 blocked=0 actions=10 said=12 time=512s
+qwen3.5:9b en C 0 [Brian looks under the sofa]
+qwen3.5:9b en C 0 [The keys were under the sofa. Now they are on the table.]
+qwen3.5:9b en C 0 BRIAN (calm): The cup is on the table.  <<Keys are gone.>>
+qwen3.5:9b en C 0 [Grog looks in the protein tub]
+qwen3.5:9b en C 0 [There is only powder in it.]
+qwen3.5:9b en C 0 GROG (confused): Cup on table now? Where keys go?  <<Brian moved the cup. Keys too? Grog confused.>>
+qwen3.5:9b en C 0 [Trog takes the cup]
+qwen3.5:9b en C 0 TROG (proud): Forty-fifteen is better than hundred.  <<I knew it! Simple math proves my cleverness.>>
+qwen3.5:9b en C 0 [Brian takes the keys]
+qwen3.5:9b en C 0 BRIAN (calm): It is time to go.  <<Keys are on table. They were not stolen by Grog.>>
+qwen3.5:9b en C 0 [Grog puts the shaker on the table]
+qwen3.5:9b en C 0 GROG (scared): Powder only left.  <<Keys gone? Shaker empty now?>>
+qwen3.5:9b en C 0 [Trog takes the keys from Brian]
+qwen3.5:9b en C 0 TROG (proud): Forty-fifteen is key.  <<I know everything about this room now.>>
+qwen3.5:9b en C 0 [Brian takes the keys from Trog]
+qwen3.5:9b en C 0 BRIAN (calm): I have them.  <<He has them now.>>
+qwen3.5:9b en C 0 [Grog takes the cup from Trog]
+qwen3.5:9b en C 0 GROG (scared): Cup so small. Grog not touch.  <<Keys gone! Cup small. Must hide tub.>>
+qwen3.5:9b en C 0 [Trog takes the cup from Grog]
+qwen3.5:9b en C 0 TROG (calm): Wheat have protein. Trog right.  <<Flour is protein. Keys are wrong.>>
+qwen3.5:9b en C 0 [Brian puts the keys on the table]
+qwen3.5:9b en C 0 BRIAN (calm): It is time to open the box.  <<The transmitter needs unlocking before anyone eats.>>
+qwen3.5:9b en C 0 [Grog takes the cup from Trog]
+qwen3.5:9b en C 0 GROG (sad): Cup too small again.  <<Did I drop them? Oh no.>>
+qwen3.5:9b en C 0 [Trog takes the keys]
+qwen3.5:9b en C 0 TROG (proud): Keys are metal. Trog knows.  <<They look at me for wisdom.>>
+qwen3.5:9b en C 0 SCORE repeated=0.08 retries=0 blocked=0 actions=12 said=12 time=786s
+qwen3.5:9b en C 1 [Brian looks under the sofa]
+qwen3.5:9b en C 1 [The keys were under the sofa. Now they are on the table.]
+qwen3.5:9b en C 1 BRIAN (tired): The cup remains there. The keys are not here.  <<Grog has them. He thinks it is a gift.>>
+qwen3.5:9b en C 1 [Grog looks in the protein tub]
+qwen3.5:9b en C 1 [There is only powder in it.]
+qwen3.5:9b en C 1 GROG (confused): No keys there.  <<Keys here now? Why did they move them?>>
+qwen3.5:9b en C 1 [Trog takes the keys]
+qwen3.5:9b en C 1 TROG (proud): Table wrong place. Keys belong to FIST.  <<Keys are on table. Trog knows best.>>
+qwen3.5:9b en C 1 [Brian takes the keys from Trog]
+qwen3.5:9b en C 1 BRIAN (calm): The keys are mine.  <<Trog holds them wrong. Must retrieve keys before transmitter fails.>>
+qwen3.5:9b en C 1 GROG (scared): My keys gone too.  <<Brian got my cup? No! FIST!>>
+qwen3.5:9b en C 1 [Trog takes the cup]
+qwen3.5:9b en C 1 TROG (proud): FIST protect us now.  <<I know FIST is superior to their boring keys.>>
+qwen3.5:9b en C 1 [Brian puts the keys on the table]
+qwen3.5:9b en C 1 BRIAN (calm): It is 2:46. The transmitter needs unlocking.  <<The shaker is missing. FIST protein powder must be spilled.>>
+qwen3.5:9b en C 1 [Grog takes the keys]
+qwen3.5:9b en C 1 GROG (scared): Keys on table now.  <<Trog took cup? Grog sad. Keys here.>>
+qwen3.5:9b en C 1 [Trog puts the cup on the table]
+qwen3.5:9b en C 1 TROG (proud): Forty-fifteen unlock door now.  <<FIST powder is best. Keys are boring.>>
+qwen3.5:9b en C 1 [Brian takes the keys from Grog]
+qwen3.5:9b en C 1 [Grog takes the cup]
+qwen3.5:9b en C 1 GROG (scared): Too small! Drop!  <<Cup small again. Must hide keys now.>>
+qwen3.5:9b en C 1 [Trog takes the keys from Brian]
+qwen3.5:9b en C 1 TROG (proud): Keys in my hand now. I know way.  <<Keys gone. Must explain where they are.>>
+qwen3.5:9b en C 1 SCORE repeated=0.03 retries=0 blocked=0 actions=11 said=11 time=785s

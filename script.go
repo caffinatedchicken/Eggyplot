@@ -38,7 +38,13 @@ func buildPrompt(w *Words, figs []Figure, mem []Memory, firms []Firm, examples [
 		}
 		b.WriteString("---\n\n")
 	}
-	fmt.Fprintf(&b, w.format, strings.Join(w.moods, ", "))
+	// The example uses the names in this scene. With invented ones, a cook and a
+	// waiter kept walking into other people's scenes.
+	one, two := "GROG", "BRIAN"
+	if len(figs) > 0 {
+		one, two = strings.ToUpper(figs[0].Name), strings.ToUpper(figs[len(figs)-1].Name)
+	}
+	b.WriteString(strings.NewReplacer("{A}", one, "{B}", two).Replace(fmt.Sprintf(w.format, strings.Join(w.moods, ", "))))
 	if strings.Contains(idea, w.mark) {
 		idea += w.engine
 	}
@@ -157,7 +163,7 @@ func check(w *Words, text string, names []string) (lines int, odd []string) {
 			ok = ok || strings.EqualFold(m[1], n)
 		}
 		if !ok {
-			odd = append(odd, fmt.Sprintf(w.t("Linje %d: %s er ikke med på holdet", "Line %d: %s is not in the scene"), i+1, m[1]))
+			odd = append(odd, fmt.Sprintf(w.t("Linje %d: %s er ikke valgt til scenen", "Line %d: %s is not in the scene"), i+1, m[1]))
 			continue
 		}
 		lines++

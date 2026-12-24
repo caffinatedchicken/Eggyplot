@@ -24,7 +24,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 HERE = Path(__file__).resolve().parent
 
 
@@ -324,7 +324,10 @@ def build_prompt(w, figs, mem, firms, examples, idea, lines):
         b += w["before"] + memory_lines(w, mem) + "\n"
     if examples:
         b += w["examples"] + "".join("---\n" + x + "\n" for x in examples) + "---\n\n"
-    b += w["format"] % ", ".join(w["moods"])
+    # The example uses the names in this scene. With invented ones, a cook and a
+    # waiter kept walking into other people's scenes.
+    one, two = (figs[0]["name"].upper(), figs[-1]["name"].upper()) if figs else ("GROG", "BRIAN")
+    b += (w["format"] % ", ".join(w["moods"])).replace("{A}", one).replace("{B}", two)
     if w["mark"] in idea:
         idea += w["engine"]
     return b, w["write"] % (lines, idea)
@@ -370,7 +373,7 @@ def check(w, text, names):
         if not m:
             odd.append(tr(w, "Linje %d har ingen, der siger den", "Nobody says line %d") % i)
         elif not any(same(m[1], n) for n in names):
-            odd.append(tr(w, "Linje %d: %s er ikke med på holdet", "Line %d: %s is not in the scene") % (i, m[1]))
+            odd.append(tr(w, "Linje %d: %s er ikke valgt til scenen", "Line %d: %s is not in the scene") % (i, m[1]))
         else:
             lines += 1
     return lines, odd
