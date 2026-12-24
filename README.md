@@ -11,6 +11,11 @@ Throw in a few words, get a scene, fix it, keep it, and let the characters remem
    - **Does Windows block the exe?** Get the python zip instead. With [Python](https://www.python.org/downloads/) 3.9 or newer installed, open a terminal in the folder and write `py eggyplot.py`. On Linux and Mac: `python3 eggyplot.py`.
 3. Write an idea, pick who is in it, and press **Write a scene**.
 
+## Living scene
+An ordinary scene is written in one go by a brain that knows everything. In a **living scene** each character answers alone, with a private note about today, what they want and what they hide. The others only see what is said and done. It is slower, and the characters keep their secrets. Two to four at a time.
+
+Tick **Show what they are thinking** to see what they did not say.
+
 ## The Satire Bible
 One company per line, edited on the page or in a text file:
 

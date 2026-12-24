@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+- **Living scene**: a new button. Each character answers alone, one at a time, and only knows what that character knows. Each has a note: how today is, what they want, and what they hide. The brain suggests the notes and you can change them all
+- Things happen along the way, and characters can do something, or say nothing at all
+- The program itself stops them from saying the same again or blurting out what they hide
+- **Show what they are thinking** under the script. The thoughts are never part of the script
+- It takes several times longer than an ordinary scene, which works as before
+- New lines in scripts: `[does: ...]` and `[happens: ...]`, in Danish `[gør: ...]` and `[sker: ...]`. A voice should not read them aloud
+
+*Dansk: Levende scene. Hver figur svarer for sig selv, har sit eget humør og ønske og skjuler noget for de andre.*
+
 ## 0.4.0
 - **Python version** for computers where Windows blocks the exe ("blocked by your organization's Device Guard policy"). Same page, same characters, same data folder. It needs Python and nothing else
 - Both versions are run side by side before each release and must give the same answers

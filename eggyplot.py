@@ -593,6 +593,8 @@ def read_turn(raw, w, name, firms):
     if same(t["does"][:len(name)], name) and t["does"][len(name):len(name) + 1] == " ":
         t["does"] = t["does"][len(name):].strip()
     t["does"] = SELF.sub("", t["does"]).rstrip(". ")
+    if t["does"][:1].isupper() and t["does"][1:2].islower():
+        t["does"] = t["does"][0].lower() + t["does"][1:]
     for k in ("does", "says"):
         if not speech(t[k]):
             t[k] = ""
