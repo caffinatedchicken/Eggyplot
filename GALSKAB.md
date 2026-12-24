@@ -52,3 +52,8 @@ Ikke kanon. Det er ikke sket endnu, og måske sker det aldrig.
 - Mænd i sort leder efter Al Norm og hans kuglepenne. Grog sælger dem tre for 32 kroner. De kommer tilbage og siger, de kun fik to.
 - Grog kan kun tælle til femten. Hvem har fortalt ham tallet 32?
 - To ting på bordet: læg en gammel idé ved siden af en ny, og spørg, om de hører sammen.
+- Væggen slår igen (stikkontakten). Grog tror, det er sådan, man reparerer lys. Væggen er den eneste, han har respekt for.
+- Grogs reparationer: forsøg 1 og 2 er at slå. Forsøg 7 er en følsom sokkedukke.
+- Sok: ondt geni, der vil have verdensherredømmet, men Grog er for dum til at blive styret, så Sok er deprimeret. Kan kun tale, når Grog har ham på. Al Norm kalder ham "kollega".
+- Grene: Grog -> væggen -> Sok -> Al Norm. En ny gren må gerne vokse ud af en gammel.
+- Reflekser: hver person har én ting, de gør, før de tænker, og én sjælden ting, der slår den fra.
