@@ -1,0 +1,24 @@
+name: Lab
+on:
+  push:
+    branches: [figur-test]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, da]
+        n: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /dev/null 2>&1 &) ; sleep 5; for i in 1 2 3; do ollama pull qwen3.5:9b > /dev/null 2>&1 && break; sleep 20; done
+          python3 eggyplot.py -stille & sleep 2
+          python3 .github/lab.py ${{ matrix.lang }} ${{ matrix.n }}
